@@ -1,0 +1,63 @@
+{
+  "id": 1768,
+  "title": "Merge Strings Alternately",
+  "difficulty": "Easy",
+  "description": [
+    "You are given two strings, `word1` and `word2`. Combine them into one string by picking characters from the two strings in turn, **beginning with `word1`**: first character of `word1`, then first character of `word2`, then the second character of `word1`, and so on.",
+    "When one string runs out of characters before the other, place all of the **remaining characters** of the longer string at the end of the result, in their original order.",
+    "Return the combined string."
+  ],
+  "examples": [
+    {
+      "input": "word1 = \"abc\", word2 = \"pqr\"",
+      "output": "\"apbqcr\"",
+      "explanation": "Both strings have 3 characters, so they interleave completely:\nword1:  a   b   c\nword2:    p   q   r\nresult: a p b q c r"
+    },
+    {
+      "input": "word1 = \"ab\", word2 = \"pqrs\"",
+      "output": "\"apbqrs\"",
+      "explanation": "After pairing a-p and b-q, word1 has nothing left, so the extra characters \"rs\" of word2 are added at the end:\nword1:  a   b\nword2:    p   q   r s\nresult: a p b q r s"
+    },
+    {
+      "input": "word1 = \"abcd\", word2 = \"pq\"",
+      "output": "\"apbqcd\"",
+      "explanation": "After pairing a-p and b-q, word2 is used up, so the leftover \"cd\" of word1 is added at the end:\nword1:  a   b   c d\nword2:    p   q\nresult: a p b q c d"
+    }
+  ],
+  "constraints": [
+    "`1 <= word1.length, word2.length <= 100`",
+    "`word1` and `word2` contain only lowercase English letters."
+  ],
+  "function": "mergeAlternately",
+  "params": [
+    "word1",
+    "word2"
+  ],
+  "starterCode": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["abc","pqr"],"expected":"apbqcr","hidden":false},
+    {"args":["ab","pqrs"],"expected":"apbqrs","hidden":false},
+    {"args":["abcd","pq"],"expected":"apbqcd","hidden":false},
+    {"args":["a","b"],"expected":"ab","hidden":true},
+    {"args":["z","z"],"expected":"zz","hidden":true},
+    {"args":["a","bcdefg"],"expected":"abcdefg","hidden":true},
+    {"args":["abcdefg","z"],"expected":"azbcdefg","hidden":true},
+    {"args":["aa","aa"],"expected":"aaaa","hidden":true},
+    {"args":["ab","ba"],"expected":"abba","hidden":true},
+    {"args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"],"expected":"xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy","hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","b"],"expected":"abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","hidden":true},
+    {"args":["c","dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"],"expected":"cdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","hidden":true},
+    {"args":["abcde","fghij"],"expected":"afbgchdiej","hidden":true},
+    {"args":["hello","world"],"expected":"hweolrllod","hidden":true},
+    {"args":["aaaa","bbbbbbbb"],"expected":"ababababbbbb","hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyz","zyxwvutsrqponmlkjihgfedcba"],"expected":"azbycxdwevfugthsirjqkplomnnmolpkqjrishtgufvewdxcybza","hidden":true},
+    {"args":["q","qq"],"expected":"qqq","hidden":true},
+    {"args":["mm","m"],"expected":"mmm","hidden":true},
+    {"args":["cmjqyfcizsmothawpytstdmwonllzhqsqtuslwoapgzxnutxacwndtgcwkcblliawhymsljiwkexlgwsktotxjfnotgbwgnnzhwg","spjonawcrtzkvprpqbbofdudwqqjcavaqrwnlaxildtuexepdumtcebhtkctkvafbfjpgzzbpztuwlhdygkgkooeqpitvafhfsmp"],"expected":"csmpjjqoynfacwiczrstmzoktvhparwppqybtbsotfddmuwdownqlqljzchaqvsaqqtruwsnllwaoxaiplgdztxuneuxtexpadcuwmntdctegbchwtkkccbtlklviaafwbhfyjmpsglzjzibwpkzetxulwglwhsdkytgoktgxkjofoneoqtpgibtwvganfnhzfhswmgp","hidden":true},
+    {"args":["bfogiailrlbazalzcrkkbmfakjxvpzeldisfrokoghypwjalnpcxderkvvvkdfwohiehhecxidgsfivvacregqblmfqrjutpgcnh","condvpglbwourebdvdkllzmptmizfxydxfvqc"],"expected":"bcfoongdivapigllrblwboauzraelbzdcvrdkkklblmzfmapktjmxivzpfzxeylddxifsvfqrcokoghypwjalnpcxderkvvvkdfwohiehhecxidgsfivvacregqblmfqrjutpgcnh","hidden":true},
+    {"args":["i","qfvxutmxvixgjmfhohwapbikolrxmltnzrknyblcgpuqpohjwgzuldsvgoxcudurgtepqjhumqueasaxtjmcwjhzpvbjkbwvyckd"],"expected":"iqfvxutmxvixgjmfhohwapbikolrxmltnzrknyblcgpuqpohjwgzuldsvgoxcudurgtepqjhumqueasaxtjmcwjhzpvbjkbwvyckd","hidden":true},
+    {"args":["tcweblokwpykprtfkyeduholqmdztfqekjdzilhfumqbhtkdjuffrumzsmuajdsbzmoeaxsau","sgvispyaqgfgdubsavvkvbknlikbnpxlmbvxbrcnyiqvkkkyisisecrjdnoezqwnskldyujaprkgtlxinluluumrlbhgjmpjieh"],"expected":"tscgwveibslpoykawqpgyfkgpdrutbfskayvevdkuvhboklnqlmidkzbtnfpqxelkmjbdvzxiblrhcfnuymiqqbvhktkkkdyjiusfifsreucmrzjsdmnuoaejzdqswbnzsmkoledayxusjaauprkgtlxinluluumrlbhgjmpjieh","hidden":true}
+
+  ]
+}

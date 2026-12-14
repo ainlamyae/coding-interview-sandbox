@@ -1,0 +1,62 @@
+{
+  "id": 1049,
+  "title": "Last Stone Weight II",
+  "difficulty": "Medium",
+  "description": [
+    "You are given an integer array `stones`, where `stones[i]` is the weight of the `i`-th stone.",
+    "The game is played in turns. On every turn, you may pick **any two** stones and smash them against each other. Call their weights `x` and `y`, with `x <= y`. Then:",
+    "- If `x == y`, both stones are destroyed.\n- If `x != y`, the stone of weight `x` is destroyed and the other stone now weighs `y - x`.",
+    "The game ends when **at most one** stone is left. Return the **smallest** weight that the remaining stone can have, choosing the pairs as well as possible. If no stone is left, return `0`."
+  ],
+  "examples": [
+    {
+      "input": "stones = [2,7,4,1,8,1]",
+      "output": "1",
+      "explanation": "Smash 2 and 4 to get 2; the pile becomes [2,7,1,8,1].\nSmash 7 and 8 to get 1; the pile becomes [2,1,1,1].\nSmash 2 and 1 to get 1; the pile becomes [1,1,1].\nSmash 1 and 1, which destroys both; the pile becomes [1].\nOne stone of weight 1 is left, and no order of smashes can do better, so the answer is 1."
+    },
+    {
+      "input": "stones = [31,26,33,21,40]",
+      "output": "5",
+      "explanation": "Smash 31 and 40 to get 9; the pile becomes [26,33,21,9].\nSmash 26 and 33 to get 7; the pile becomes [21,9,7].\nSmash 21 and 9 to get 12; the pile becomes [12,7].\nSmash 7 and 12 to get 5; the pile becomes [5].\nThe total weight 151 is odd, and no order of smashes leaves a lighter stone, so the answer is 5."
+    }
+  ],
+  "constraints": [
+    "`1 <= stones.length <= 30`",
+    "`1 <= stones[i] <= 100`"
+  ],
+  "function": "lastStoneWeightII",
+  "params": [
+    "stones"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[[2,7,4,1,8,1]],"expected":1,"hidden":false},
+    {"args":[[31,26,33,21,40]],"expected":5,"hidden":false},
+    {"args":[[1]],"expected":1,"hidden":true},
+    {"args":[[100]],"expected":100,"hidden":true},
+    {"args":[[1,2]],"expected":1,"hidden":true},
+    {"args":[[5,5]],"expected":0,"hidden":true},
+    {"args":[[1,1,1]],"expected":1,"hidden":true},
+    {"args":[[100,1]],"expected":99,"hidden":true},
+    {"args":[[2,2,3]],"expected":1,"hidden":true},
+    {"args":[[1,2,3]],"expected":0,"hidden":true},
+    {"args":[[3,3,3,3,3]],"expected":3,"hidden":true},
+    {"args":[[10,4,4,2]],"expected":0,"hidden":true},
+    {"args":[[8,6,5,4,3]],"expected":0,"hidden":true},
+    {"args":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],"expected":0,"hidden":true},
+    {"args":[[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]],"expected":0,"hidden":true},
+    {"args":[[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]],"expected":100,"hidden":true},
+    {"args":[[99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100,99,100]],"expected":1,"hidden":true},
+    {"args":[[1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100]],"expected":85,"hidden":true},
+    {"args":[[3,8,8,9,10]],"expected":0,"hidden":true},
+    {"args":[[7,7,7,7,1]],"expected":1,"hidden":true},
+    {"args":[[91,57,13,49,2,88,30]],"expected":4,"hidden":true},
+    {"args":[[1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"expected":1,"hidden":true},
+    {"args":[[97,97,97,97,97,97,97,97,97,97,97,97,97,97,97,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89]],"expected":8,"hidden":true},
+    {"args":[[88,86,75,58,8,31,62,43,71,34,75,23,7,2,12,15,40,16,25,27,3,45,87,81,51,81,75,77,74,88]],"expected":0,"hidden":true},
+    {"args":[[100,6,43,69,67,14,71,63,28,15,94,48,78,44,45,90,53,84,93,44,90,2,16,9,17,43,73,55,83,85]],"expected":0,"hidden":true},
+    {"args":[[37,67,45,80,3,35,21,68,40,30,32,45,23,36,4,47,10,88,4,86,30,71,77,64,74,12,31,62]],"expected":0,"hidden":true},
+    {"args":[[81,72,57,86,86,56,96,97,65,60,97,85,59,53,68,85,60,76,75,81,83,87,51,99,77,70,83,71,93,50]],"expected":1,"hidden":true}
+  ]
+}

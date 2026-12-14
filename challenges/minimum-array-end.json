@@ -1,0 +1,60 @@
+{
+  "id": 3133,
+  "title": "Minimum Array End",
+  "difficulty": "Medium",
+  "description": [
+    "You are given two integers `n` and `x`. Build an array `nums` of `n` **positive** integers that is strictly increasing (so `nums[i + 1] > nums[i]` for every `0 <= i < n - 1`) and whose elements, combined with bitwise `AND`, give exactly `x`.",
+    "Among all such arrays, return the **smallest possible** value of the last element, `nums[n - 1]`."
+  ],
+  "examples": [
+    {
+      "input": "n = 3, x = 4",
+      "output": "6",
+      "explanation": "Take `nums = [4,5,6]`. Then `4 AND 5 AND 6 = 4`, and no valid array of length 3 can end below 6."
+    },
+    {
+      "input": "n = 2, x = 7",
+      "output": "15",
+      "explanation": "Take `nums = [7,15]`. Then `7 AND 15 = 7`; every number between 8 and 14 is missing one of the bits of 7, so 15 is the smallest possible last element."
+    }
+  ],
+  "constraints": [
+    "`1 <= n, x <= 10^8`"
+  ],
+  "function": "minEnd",
+  "params": [
+    "n",
+    "x"
+  ],
+  "starterCode": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[3,4],"expected":6,"hidden":false},
+    {"args":[2,7],"expected":15,"hidden":false},
+    {"args":[1,1],"expected":1,"hidden":true},
+    {"args":[1,100000000],"expected":100000000,"hidden":true},
+    {"args":[2,1],"expected":3,"hidden":true},
+    {"args":[100000000,1],"expected":199999999,"hidden":true},
+    {"args":[100000000,100000000],"expected":409632367103,"hidden":true},
+    {"args":[1,67108863],"expected":67108863,"hidden":true},
+    {"args":[2,67108863],"expected":134217727,"hidden":true},
+    {"args":[100000000,67108863],"expected":6710886399999999,"hidden":true},
+    {"args":[5,1],"expected":9,"hidden":true},
+    {"args":[4,2],"expected":7,"hidden":true},
+    {"args":[7,7],"expected":55,"hidden":true},
+    {"args":[8,8],"expected":15,"hidden":true},
+    {"args":[16,15],"expected":255,"hidden":true},
+    {"args":[3,5],"expected":13,"hidden":true},
+    {"args":[6,10],"expected":27,"hidden":true},
+    {"args":[1024,1023],"expected":1048575,"hidden":true},
+    {"args":[99999999,33554432],"expected":200663294,"hidden":true},
+    {"args":[12345678,87654321],"expected":1618225233915,"hidden":true},
+    {"args":[2,100000000],"expected":100000001,"hidden":true},
+    {"args":[100000000,2],"expected":199999999,"hidden":true},
+    {"args":[3641050,48611925],"expected":29846658007,"hidden":true},
+    {"args":[45313404,24361002],"expected":371212418031,"hidden":true},
+    {"args":[56387455,89810133],"expected":923912863741,"hidden":true},
+    {"args":[40959915,22072553],"expected":167772151277,"hidden":true}
+
+  ]
+}

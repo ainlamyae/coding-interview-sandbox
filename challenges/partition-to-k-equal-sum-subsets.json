@@ -1,0 +1,63 @@
+{
+  "id": 698,
+  "title": "Partition to K Equal Sum Subsets",
+  "difficulty": "Medium",
+  "description": [
+    "You are given an integer array `nums` and an integer `k`. Decide whether the elements of `nums` can be split into `k` **non-empty** subsets so that every subset has the same sum.",
+    "Return `true` if such a split exists, and `false` if it does not. Every element must go into exactly one subset."
+  ],
+  "examples": [
+    {
+      "input": "nums = [4,3,2,3,5,2,1], k = 4",
+      "output": "true",
+      "explanation": "The total is 20, so each of the 4 subsets must add up to 5. One valid split is [5], [1,4], [2,3] and [2,3]."
+    },
+    {
+      "input": "nums = [1,2,3,4], k = 3",
+      "output": "false",
+      "explanation": "The total is 10, which cannot be divided evenly among 3 subsets."
+    }
+  ],
+  "constraints": [
+    "`1 <= k <= nums.length <= 16`",
+    "`1 <= nums[i] <= 10^4`",
+    "Each distinct value appears between `1` and `4` times in `nums`."
+  ],
+  "function": "canPartitionKSubsets",
+  "params": [
+    "nums",
+    "k"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[[4,3,2,3,5,2,1],4],"expected":true,"hidden":false},
+    {"args":[[1,2,3,4],3],"expected":false,"hidden":false},
+    {"args":[[1],1],"expected":true,"hidden":true},
+    {"args":[[10000],1],"expected":true,"hidden":true},
+    {"args":[[5,5],2],"expected":true,"hidden":true},
+    {"args":[[1,2],2],"expected":false,"hidden":true},
+    {"args":[[1,2,3],1],"expected":true,"hidden":true},
+    {"args":[[2,2,2,2],4],"expected":true,"hidden":true},
+    {"args":[[1,1,1,1,2,2,2,2],4],"expected":true,"hidden":true},
+    {"args":[[3,3,3,3,4],3],"expected":false,"hidden":true},
+    {"args":[[1,1,1,1,2,2,2,2,3,3,3,3],3],"expected":true,"hidden":true},
+    {"args":[[2,2,2,2,3,4,5],4],"expected":false,"hidden":true},
+    {"args":[[10,10,10,7,7,7,7,6,6,6,4,4],3],"expected":true,"hidden":true},
+    {"args":[[4,4,6,2,3,8,10,2,10,7],4],"expected":true,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],16],"expected":false,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],8],"expected":true,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],4],"expected":true,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],3],"expected":false,"hidden":true},
+    {"args":[[10000,10000,10000,10000,9999,9999,9999,9999,1,1,1,1,2,2,2,2],4],"expected":true,"hidden":true},
+    {"args":[[10000,10000,10000,10000,9999,9999,9999,9999,1,1,1,1,2,2,2,2],2],"expected":true,"hidden":true},
+    {"args":[[5,5,5,5,1,1,1,1,9],3],"expected":true,"hidden":true},
+    {"args":[[11,9,12,5,8,7,12,5,6,6],3],"expected":true,"hidden":true},
+    {"args":[[8,3,3,4,8,2,7,7],2],"expected":true,"hidden":true},
+    {"args":[[8,11,5,3,5,6,2,12,11,9],3],"expected":true,"hidden":true},
+    {"args":[[486,1151,25,161,238,662,445,137,911,197,1128,353,1754,853,3078,733],4],"expected":true,"hidden":true},
+    {"args":[[494,5291,6147,1432,1519,362,977,348,6147,2455,3428,5799,6147,3651,4715,264],8],"expected":true,"hidden":true},
+    {"args":[[262,213,900,1547,129,137,415,2433,394,801,1290,54,156,688,2069,920],2],"expected":true,"hidden":true},
+    {"args":[[2499,9628,7561,7744,3815,7033,1673,2361,7791,5995,439,9664,4814,2536,6390,1917],5],"expected":false,"hidden":true}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": 767,
+  "title": "Reorganize String",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `s`. Rearrange its characters so that no two neighboring characters are the same.",
+    "Return **any** such rearrangement. If no rearrangement can satisfy this rule, return the empty string `\"\"`."
+  ],
+  "examples": [
+    {
+      "input": "s = \"aab\"",
+      "output": "\"aba\"",
+      "explanation": "The two `'a'`s must be split apart by the `'b'`, which gives `\"aba\"`."
+    },
+    {
+      "input": "s = \"aaab\"",
+      "output": "\"\"",
+      "explanation": "Three `'a'`s would need at least two other characters between them, but only one `'b'` exists, so no valid arrangement is possible."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 500`",
+    "`s` contains only lowercase English letters."
+  ],
+  "function": "reorganizeString",
+  "params": [
+    "s"
+  ],
+  "starterCode": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        pass\n",
+  "timeLimitMs": 5000,
+  "checker": "def check(args, result, expected):\n    s = args[0]\n    if not isinstance(result, str):\n        return False\n    if expected == \"\":\n        return result == \"\"\n    if sorted(result) != sorted(s):\n        return False\n    return all(result[i] != result[i + 1] for i in range(len(result) - 1))\n",
+  "testcases": [
+    {"args":["aab"],"expected":"aba","hidden":false},
+    {"args":["aaab"],"expected":"","hidden":false},
+    {"args":["a"],"expected":"a","hidden":true},
+    {"args":["z"],"expected":"z","hidden":true},
+    {"args":["aa"],"expected":"","hidden":true},
+    {"args":["ab"],"expected":"ab","hidden":true},
+    {"args":["aba"],"expected":"aba","hidden":true},
+    {"args":["aaa"],"expected":"","hidden":true},
+    {"args":["aabb"],"expected":"abab","hidden":true},
+    {"args":["vvvlo"],"expected":"vlvov","hidden":true},
+    {"args":["abbabbaaab"],"expected":"ababababab","hidden":true},
+    {"args":["aaabbbccc"],"expected":"abcabcabc","hidden":true},
+    {"args":["zzzzzyyyy"],"expected":"zyzyzyzyz","hidden":true},
+    {"args":["zzzzzzyyyy"],"expected":"","hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyz"],"expected":"abcdefghijklmnopqrstuvwxyz","hidden":true},
+    {"args":["baaba"],"expected":"ababa","hidden":true},
+    {"args":["eqmeyggvp"],"expected":"egegmpqvy","hidden":true},
+    {"args":["kkkkzrkatkwpkkkktrq"],"expected":"krktkakpkqkrktkwkzk","hidden":true},
+    {"args":["todrnphcamnomskfrhe"],"expected":"hmnoracdefhkmnoprst","hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"expected":"abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab","hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"expected":"","hidden":true},
+    {"args":["qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqxddupgwojelsztznpkkrihroreomrmemwbxxukzwagmzdpguanbcpyheoripnbroulrwgwikusidjfxvmcpkazcrkwixmwrlzlmdnmoumygbjcgpyzwracxpajpwbrjuxwgjrfrrkeocvlwrzgodsecsxeioebkralrmrckeppkyaczagmcrxukciolypxghzdlfbogxlttfvzsybsakmspsbzwnlyhrfkwbvmjlkxhkhktchpjrxkwau"],"expected":"qrqrqrqrqkqrqkqrqkqrqkqpqrqwqkqmqpqrqwqxqcqkqmqpqrqwqxqzqcqgqkqlqmqoqpqrqwqxqzqaqbqcqgqkqlqmqoqpqrqwqxqzqaqbqcqeqgqkqlqmqoqpqrquqwqxqzqaqbqcqeqgqjqkqlqmqoqpqrqsquqwqxqzqaqbqcqdqeqgqhqiqjqkqlqmqoqpqrqsquqwqxqyqzqaqbqcqdqeqgqhqiqjqkqlqmqoqpqrqsquqwqxqyqzqaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqrqsquqwqxqyqzqaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqrqsqtquqvqwqxqyqzqaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqrqsqtquqvqwqxqyqzqaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqrqsqtquqvqwqxqyqzqaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqrqsqtquqvqwqxqyqzq","hidden":true},
+    {"args":["hrrlxgwtudrgcdmfgbcukzjwxqdrfqbqlwrrsedrcsdmbboenqwboyyntvxprfhulygbgncldbfbfilaxgnzydeiazfexizgqenwsrzrcmnbgmcjquoizkjohgdcfrwkngmjuuzscwqhaxaajcxvmikzjfrvyymvfgjwdcupaqpwurcvatyvigrlqvjjsgavdmopmngiriaegejgmryrsabusytadawunxeorlnqpjjottxmjoewjqojiohecedmyqvbqvsdwyfyyytezbrberielzpowpaffcrrdxtjjeucpzmwuuzxnaneinumfrtnwkyafawkxnxlqhymbkmznfxeqmphogxdygkhsbvsuditvkybjdpxjfuxftycgqcxivglokfrtiphrpwpmatangmrxnsvvktavaebxqxgnjilmpotlqizwuzinhvvcmacrgttbxxxhsblbruigiasrrsdpdxxwbyycxiswzfrtjssrxjdpabu"],"expected":"rxrxrxrxrgrxrargrxrabgjrxabgjmrxyabdgijmnrwxyabcdfgijmnruwxyabcdefgijmnqrtuvwxyabcdefgijmnqrstuvwxyabcdefgijmnpqrstuvwxyzabcdefgijmnpqrstuvwxyzabcdefgijmnopqrstuvwxyzabcdefgijlmnopqrstuvwxyzabcdefgijlmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz","hidden":true},
+    {"args":["eexxzexeeyeexxxxxyxxxzxzeeezyxyzeeexzexyyyxezeyzxyyyeezyeexezxeeexeeeeezeyxzzzzexeeyzxyeyxezzeeeeeexxzeeezyezyezzeeeezezexyxeeexeeyezeeeexyeyxzyzxeeyxeyyeeyeyzeexezxezezyezyzyzzeyeeeeeyxyxxzyzeezyeeyeeeyxzzxexzzxezyyeyezexexxeezyyeexxeezexeyeexxyxxxeyyexyyyeezzexexzeyeexexzyyeyyexexyexzxyyxeyxxyxxzzeyezyxxeeezyyzeyyyexeeezyxexexezezxyexyeyzzyxxxxeeyxeeyeeeeeyeexzyezyxyyyyyyeexezeeeexxzezexxeeexxeyyxyezeyzxeexezexyxezeeexxeeyzeezeyzxexezexeezxyexyxeeezezeezyexyyyezxzeyxxxxzxeexzeexxeexzxezexeeyxx"],"expected":"exexexexexexexexexexexexexexexexexexexexeyexeyexeyexeyexeyexeyexeyexeyexeyexeyexeyexeyexeyexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexeyezexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyzexyz","hidden":true},
+    {"args":["bbbabbabaabaaababababaabbbbabaaaabbbaabaababbbabbaababababbabbbababaababbaaaababababaaababbaababbaaaaabaaabbbbbbbbaaabaaaaaaababbabaaabbbbabbbaaabbbbbababababbbaabbbbbababaabbabbbbbbabbbabaaaabababbbaabaabbbbbababaabaabbbaaabababbbaabbbbbbabbbbbbbbbabaabbbbababbabbaaaabbaabbbbabaaaaabbbbaaaababbbabaababbabbaabbbabababaaabbbbabaaaaabbaabaabbaaaaabaabbbabbaaaaabababababababbababbbababaaaababbaabaabbbbbbaabbaabaabbabbbbaaaababbbabaabbabbabbaababbbaabbaaabbabbabaabbbabababbbaaaaabbabbbbbbaabbbbaabb"],"expected":"","hidden":true}
+  ]
+}

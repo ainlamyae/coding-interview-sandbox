@@ -1,0 +1,172 @@
+{
+  "id": 1137,
+  "title": "N-th Tribonacci Number",
+  "difficulty": "Easy",
+  "description": [
+    "The Tribonacci sequence `T` starts with `T0 = 0`, `T1 = 1` and `T2 = 1`. After that, every term is the sum of the three terms just before it: `Tn+3 = Tn + Tn+1 + Tn+2` for every `n >= 0`.",
+    "Given an integer `n`, return the value of `Tn`."
+  ],
+  "examples": [
+    {
+      "input": "n = 4",
+      "output": "4",
+      "explanation": "`T3 = 0 + 1 + 1 = 2`\n`T4 = 1 + 1 + 2 = 4`"
+    },
+    {
+      "input": "n = 25",
+      "output": "1389537"
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 37`",
+    "The answer is guaranteed to fit in a 32-bit integer, that is, `answer <= 2^31 - 1`."
+  ],
+  "function": "tribonacci",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def tribonacci(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": 4,
+      "hidden": false
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": 1389537,
+      "hidden": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 2,
+      "hidden": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 7,
+      "hidden": true
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 13,
+      "hidden": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 24,
+      "hidden": true
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 149,
+      "hidden": true
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": 3136,
+      "hidden": true
+    },
+    {
+      "args": [
+        20
+      ],
+      "expected": 66012,
+      "hidden": true
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": 29249425,
+      "hidden": true
+    },
+    {
+      "args": [
+        33
+      ],
+      "expected": 181997601,
+      "hidden": true
+    },
+    {
+      "args": [
+        35
+      ],
+      "expected": 615693474,
+      "hidden": true
+    },
+    {
+      "args": [
+        36
+      ],
+      "expected": 1132436852,
+      "hidden": true
+    },
+    {
+      "args": [
+        37
+      ],
+      "expected": 2082876103,
+      "hidden": true
+    },
+    {
+      "args": [
+        14
+      ],
+      "expected": 1705,
+      "hidden": true
+    },
+    {
+      "args": [
+        16
+      ],
+      "expected": 5768,
+      "hidden": true
+    },
+    {
+      "args": [
+        26
+      ],
+      "expected": 2555757,
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": 279,
+  "title": "Perfect Squares",
+  "difficulty": "Medium",
+  "description": [
+    "You are given an integer `n`. Return the **smallest** count of perfect square numbers whose sum is exactly `n`.",
+    "A **perfect square** is an integer equal to some integer multiplied by itself. For instance, `1`, `4`, `9` and `16` are perfect squares, while `3` and `11` are not. The same perfect square may be used more than once."
+  ],
+  "examples": [
+    {
+      "input": "n = 12",
+      "output": "3",
+      "explanation": "Three squares are enough: 12 = 4 + 4 + 4. No way of writing 12 with fewer squares exists."
+    },
+    {
+      "input": "n = 13",
+      "output": "2",
+      "explanation": "13 = 4 + 9, so two squares suffice."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 10^4`"
+  ],
+  "function": "numSquares",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def numSquares(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[12],"expected":3,"hidden":false},
+    {"args":[13],"expected":2,"hidden":false},
+    {"args":[1],"expected":1,"hidden":true},
+    {"args":[2],"expected":2,"hidden":true},
+    {"args":[3],"expected":3,"hidden":true},
+    {"args":[4],"expected":1,"hidden":true},
+    {"args":[5],"expected":2,"hidden":true},
+    {"args":[6],"expected":3,"hidden":true},
+    {"args":[7],"expected":4,"hidden":true},
+    {"args":[8],"expected":2,"hidden":true},
+    {"args":[15],"expected":4,"hidden":true},
+    {"args":[18],"expected":2,"hidden":true},
+    {"args":[23],"expected":4,"hidden":true},
+    {"args":[28],"expected":4,"hidden":true},
+    {"args":[32],"expected":2,"hidden":true},
+    {"args":[43],"expected":3,"hidden":true},
+    {"args":[48],"expected":3,"hidden":true},
+    {"args":[50],"expected":2,"hidden":true},
+    {"args":[100],"expected":1,"hidden":true},
+    {"args":[112],"expected":4,"hidden":true},
+    {"args":[192],"expected":3,"hidden":true},
+    {"args":[9999],"expected":4,"hidden":true},
+    {"args":[10000],"expected":1,"hidden":true},
+    {"args":[9998],"expected":3,"hidden":true},
+    {"args":[9975],"expected":4,"hidden":true},
+    {"args":[9997],"expected":2,"hidden":true},
+    {"args":[7724],"expected":3,"hidden":true},
+    {"args":[6818],"expected":3,"hidden":true},
+    {"args":[1854],"expected":3,"hidden":true}
+  ]
+}

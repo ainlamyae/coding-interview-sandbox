@@ -1,0 +1,64 @@
+{
+  "id": 371,
+  "title": "Sum of Two Integers",
+  "difficulty": "Medium",
+  "description": [
+    "Given two integers `a` and `b`, return their sum.",
+    "You must produce the result **without** using the operators `+` and `-` anywhere in your solution."
+  ],
+  "examples": [
+    {
+      "input": "a = 1, b = 2",
+      "output": "3"
+    },
+    {
+      "input": "a = 2, b = 3",
+      "output": "5"
+    }
+  ],
+  "constraints": [
+    "`-1000 <= a, b <= 1000`"
+  ],
+  "function": "getSum",
+  "params": [
+    "a",
+    "b"
+  ],
+  "starterCode": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args": [1, 2], "expected": 3, "hidden": false},
+    {"args": [2, 3], "expected": 5, "hidden": false},
+    {"args": [0, 0], "expected": 0, "hidden": true},
+    {"args": [0, 7], "expected": 7, "hidden": true},
+    {"args": [-9, 0], "expected": -9, "hidden": true},
+    {"args": [1, -1], "expected": 0, "hidden": true},
+    {"args": [-1, 1], "expected": 0, "hidden": true},
+    {"args": [-1, -1], "expected": -2, "hidden": true},
+    {"args": [5, -3], "expected": 2, "hidden": true},
+    {"args": [-5, 3], "expected": -2, "hidden": true},
+    {"args": [1000, 1000], "expected": 2000, "hidden": true},
+    {"args": [-1000, -1000], "expected": -2000, "hidden": true},
+    {"args": [1000, -1000], "expected": 0, "hidden": true},
+    {"args": [-1000, 1000], "expected": 0, "hidden": true},
+    {"args": [1000, 0], "expected": 1000, "hidden": true},
+    {"args": [0, -1000], "expected": -1000, "hidden": true},
+    {"args": [999, 1], "expected": 1000, "hidden": true},
+    {"args": [-999, -1], "expected": -1000, "hidden": true},
+    {"args": [512, 512], "expected": 1024, "hidden": true},
+    {"args": [-512, 511], "expected": -1, "hidden": true},
+    {"args": [341, -682], "expected": -341, "hidden": true},
+    {"args": [-1000, 999], "expected": -1, "hidden": true},
+    {"args": [-962, -909], "expected": -1871, "hidden": true},
+    {"args": [925, 942], "expected": 1867, "hidden": true},
+    {"args": [922, 927], "expected": 1849, "hidden": true},
+    {"args": [981, 977], "expected": 1958, "hidden": true},
+    {"args": [-183, 306], "expected": 123, "hidden": true},
+    {"args": [601, 200], "expected": 801, "hidden": true},
+    {"args": [690, 937], "expected": 1627, "hidden": true},
+    {"args": [648, -917], "expected": -269, "hidden": true},
+    {"args": [112, 771], "expected": 883, "hidden": true},
+    {"args": [488, -810], "expected": -322, "hidden": true}
+
+  ]
+}

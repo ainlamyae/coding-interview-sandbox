@@ -1,0 +1,57 @@
+{
+  "id": 17,
+  "title": "Letter Combinations of a Phone Number",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `digits` made only of the characters `'2'` through `'9'`. On a classic telephone keypad, each of these keys stands for a few letters, as listed below. Build every string that the digits could spell by choosing one letter for each digit, keeping the digits in their original order, and return all of them. The strings may be returned in **any order**.",
+    "The keys map to letters like this: `'2'` -> `\"abc\"`, `'3'` -> `\"def\"`, `'4'` -> `\"ghi\"`, `'5'` -> `\"jkl\"`, `'6'` -> `\"mno\"`, `'7'` -> `\"pqrs\"`, `'8'` -> `\"tuv\"`, `'9'` -> `\"wxyz\"`. The key `'1'` has no letters and never appears in the input."
+  ],
+  "examples": [
+    {
+      "input": "digits = \"23\"",
+      "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]",
+      "explanation": "The first letter comes from `'2'` (a, b or c) and the second from `'3'` (d, e or f), giving 3 x 3 = 9 strings."
+    },
+    {
+      "input": "digits = \"2\"",
+      "output": "[\"a\",\"b\",\"c\"]",
+      "explanation": "A single digit yields one string per letter on its key."
+    }
+  ],
+  "constraints": [
+    "`1 <= digits.length <= 4`",
+    "Each `digits[i]` is a digit between `'2'` and `'9'`, inclusive."
+  ],
+  "function": "letterCombinations",
+  "params": [
+    "digits"
+  ],
+  "compare": "unordered",
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["23"],"expected":["ad","ae","af","bd","be","bf","cd","ce","cf"],"hidden":false},
+    {"args":["2"],"expected":["a","b","c"],"hidden":false},
+    {"args":["3"],"expected":["d","e","f"],"hidden":true},
+    {"args":["4"],"expected":["g","h","i"],"hidden":true},
+    {"args":["5"],"expected":["j","k","l"],"hidden":true},
+    {"args":["6"],"expected":["m","n","o"],"hidden":true},
+    {"args":["7"],"expected":["p","q","r","s"],"hidden":true},
+    {"args":["8"],"expected":["t","u","v"],"hidden":true},
+    {"args":["9"],"expected":["w","x","y","z"],"hidden":true},
+    {"args":["79"],"expected":["pw","px","py","pz","qw","qx","qy","qz","rw","rx","ry","rz","sw","sx","sy","sz"],"hidden":true},
+    {"args":["22"],"expected":["aa","ab","ac","ba","bb","bc","ca","cb","cc"],"hidden":true},
+    {"args":["97"],"expected":["wp","wq","wr","ws","xp","xq","xr","xs","yp","yq","yr","ys","zp","zq","zr","zs"],"hidden":true},
+    {"args":["77"],"expected":["pp","pq","pr","ps","qp","qq","qr","qs","rp","rq","rr","rs","sp","sq","sr","ss"],"hidden":true},
+    {"args":["234"],"expected":["adg","adh","adi","aeg","aeh","aei","afg","afh","afi","bdg","bdh","bdi","beg","beh","bei","bfg","bfh","bfi","cdg","cdh","cdi","ceg","ceh","cei","cfg","cfh","cfi"],"hidden":true},
+    {"args":["999"],"expected":["www","wwx","wwy","wwz","wxw","wxx","wxy","wxz","wyw","wyx","wyy","wyz","wzw","wzx","wzy","wzz","xww","xwx","xwy","xwz","xxw","xxx","xxy","xxz","xyw","xyx","xyy","xyz","xzw","xzx","xzy","xzz","yww","ywx","ywy","ywz","yxw","yxx","yxy","yxz","yyw","yyx","yyy","yyz","yzw","yzx","yzy","yzz","zww","zwx","zwy","zwz","zxw","zxx","zxy","zxz","zyw","zyx","zyy","zyz","zzw","zzx","zzy","zzz"],"hidden":true},
+    {"args":["2345"],"expected":["adgj","adgk","adgl","adhj","adhk","adhl","adij","adik","adil","aegj","aegk","aegl","aehj","aehk","aehl","aeij","aeik","aeil","afgj","afgk","afgl","afhj","afhk","afhl","afij","afik","afil","bdgj","bdgk","bdgl","bdhj","bdhk","bdhl","bdij","bdik","bdil","begj","begk","begl","behj","behk","behl","beij","beik","beil","bfgj","bfgk","bfgl","bfhj","bfhk","bfhl","bfij","bfik","bfil","cdgj","cdgk","cdgl","cdhj","cdhk","cdhl","cdij","cdik","cdil","cegj","cegk","cegl","cehj","cehk","cehl","ceij","ceik","ceil","cfgj","cfgk","cfgl","cfhj","cfhk","cfhl","cfij","cfik","cfil"],"hidden":true},
+    {"args":["7979"],"expected":["pwpw","pwpx","pwpy","pwpz","pwqw","pwqx","pwqy","pwqz","pwrw","pwrx","pwry","pwrz","pwsw","pwsx","pwsy","pwsz","pxpw","pxpx","pxpy","pxpz","pxqw","pxqx","pxqy","pxqz","pxrw","pxrx","pxry","pxrz","pxsw","pxsx","pxsy","pxsz","pypw","pypx","pypy","pypz","pyqw","pyqx","pyqy","pyqz","pyrw","pyrx","pyry","pyrz","pysw","pysx","pysy","pysz","pzpw","pzpx","pzpy","pzpz","pzqw","pzqx","pzqy","pzqz","pzrw","pzrx","pzry","pzrz","pzsw","pzsx","pzsy","pzsz","qwpw","qwpx","qwpy","qwpz","qwqw","qwqx","qwqy","qwqz","qwrw","qwrx","qwry","qwrz","qwsw","qwsx","qwsy","qwsz","qxpw","qxpx","qxpy","qxpz","qxqw","qxqx","qxqy","qxqz","qxrw","qxrx","qxry","qxrz","qxsw","qxsx","qxsy","qxsz","qypw","qypx","qypy","qypz","qyqw","qyqx","qyqy","qyqz","qyrw","qyrx","qyry","qyrz","qysw","qysx","qysy","qysz","qzpw","qzpx","qzpy","qzpz","qzqw","qzqx","qzqy","qzqz","qzrw","qzrx","qzry","qzrz","qzsw","qzsx","qzsy","qzsz","rwpw","rwpx","rwpy","rwpz","rwqw","rwqx","rwqy","rwqz","rwrw","rwrx","rwry","rwrz","rwsw","rwsx","rwsy","rwsz","rxpw","rxpx","rxpy","rxpz","rxqw","rxqx","rxqy","rxqz","rxrw","rxrx","rxry","rxrz","rxsw","rxsx","rxsy","rxsz","rypw","rypx","rypy","rypz","ryqw","ryqx","ryqy","ryqz","ryrw","ryrx","ryry","ryrz","rysw","rysx","rysy","rysz","rzpw","rzpx","rzpy","rzpz","rzqw","rzqx","rzqy","rzqz","rzrw","rzrx","rzry","rzrz","rzsw","rzsx","rzsy","rzsz","swpw","swpx","swpy","swpz","swqw","swqx","swqy","swqz","swrw","swrx","swry","swrz","swsw","swsx","swsy","swsz","sxpw","sxpx","sxpy","sxpz","sxqw","sxqx","sxqy","sxqz","sxrw","sxrx","sxry","sxrz","sxsw","sxsx","sxsy","sxsz","sypw","sypx","sypy","sypz","syqw","syqx","syqy","syqz","syrw","syrx","syry","syrz","sysw","sysx","sysy","sysz","szpw","szpx","szpy","szpz","szqw","szqx","szqy","szqz","szrw","szrx","szry","szrz","szsw","szsx","szsy","szsz"],"hidden":true},
+    {"args":["9999"],"expected":["wwww","wwwx","wwwy","wwwz","wwxw","wwxx","wwxy","wwxz","wwyw","wwyx","wwyy","wwyz","wwzw","wwzx","wwzy","wwzz","wxww","wxwx","wxwy","wxwz","wxxw","wxxx","wxxy","wxxz","wxyw","wxyx","wxyy","wxyz","wxzw","wxzx","wxzy","wxzz","wyww","wywx","wywy","wywz","wyxw","wyxx","wyxy","wyxz","wyyw","wyyx","wyyy","wyyz","wyzw","wyzx","wyzy","wyzz","wzww","wzwx","wzwy","wzwz","wzxw","wzxx","wzxy","wzxz","wzyw","wzyx","wzyy","wzyz","wzzw","wzzx","wzzy","wzzz","xwww","xwwx","xwwy","xwwz","xwxw","xwxx","xwxy","xwxz","xwyw","xwyx","xwyy","xwyz","xwzw","xwzx","xwzy","xwzz","xxww","xxwx","xxwy","xxwz","xxxw","xxxx","xxxy","xxxz","xxyw","xxyx","xxyy","xxyz","xxzw","xxzx","xxzy","xxzz","xyww","xywx","xywy","xywz","xyxw","xyxx","xyxy","xyxz","xyyw","xyyx","xyyy","xyyz","xyzw","xyzx","xyzy","xyzz","xzww","xzwx","xzwy","xzwz","xzxw","xzxx","xzxy","xzxz","xzyw","xzyx","xzyy","xzyz","xzzw","xzzx","xzzy","xzzz","ywww","ywwx","ywwy","ywwz","ywxw","ywxx","ywxy","ywxz","ywyw","ywyx","ywyy","ywyz","ywzw","ywzx","ywzy","ywzz","yxww","yxwx","yxwy","yxwz","yxxw","yxxx","yxxy","yxxz","yxyw","yxyx","yxyy","yxyz","yxzw","yxzx","yxzy","yxzz","yyww","yywx","yywy","yywz","yyxw","yyxx","yyxy","yyxz","yyyw","yyyx","yyyy","yyyz","yyzw","yyzx","yyzy","yyzz","yzww","yzwx","yzwy","yzwz","yzxw","yzxx","yzxy","yzxz","yzyw","yzyx","yzyy","yzyz","yzzw","yzzx","yzzy","yzzz","zwww","zwwx","zwwy","zwwz","zwxw","zwxx","zwxy","zwxz","zwyw","zwyx","zwyy","zwyz","zwzw","zwzx","zwzy","zwzz","zxww","zxwx","zxwy","zxwz","zxxw","zxxx","zxxy","zxxz","zxyw","zxyx","zxyy","zxyz","zxzw","zxzx","zxzy","zxzz","zyww","zywx","zywy","zywz","zyxw","zyxx","zyxy","zyxz","zyyw","zyyx","zyyy","zyyz","zyzw","zyzx","zyzy","zyzz","zzww","zzwx","zzwy","zzwz","zzxw","zzxx","zzxy","zzxz","zzyw","zzyx","zzyy","zzyz","zzzw","zzzx","zzzy","zzzz"],"hidden":true},
+    {"args":["2222"],"expected":["aaaa","aaab","aaac","aaba","aabb","aabc","aaca","aacb","aacc","abaa","abab","abac","abba","abbb","abbc","abca","abcb","abcc","acaa","acab","acac","acba","acbb","acbc","acca","accb","accc","baaa","baab","baac","baba","babb","babc","baca","bacb","bacc","bbaa","bbab","bbac","bbba","bbbb","bbbc","bbca","bbcb","bbcc","bcaa","bcab","bcac","bcba","bcbb","bcbc","bcca","bccb","bccc","caaa","caab","caac","caba","cabb","cabc","caca","cacb","cacc","cbaa","cbab","cbac","cbba","cbbb","cbbc","cbca","cbcb","cbcc","ccaa","ccab","ccac","ccba","ccbb","ccbc","ccca","cccb","cccc"],"hidden":true},
+    {"args":["5678"],"expected":["jmpt","jmpu","jmpv","jmqt","jmqu","jmqv","jmrt","jmru","jmrv","jmst","jmsu","jmsv","jnpt","jnpu","jnpv","jnqt","jnqu","jnqv","jnrt","jnru","jnrv","jnst","jnsu","jnsv","jopt","jopu","jopv","joqt","joqu","joqv","jort","joru","jorv","jost","josu","josv","kmpt","kmpu","kmpv","kmqt","kmqu","kmqv","kmrt","kmru","kmrv","kmst","kmsu","kmsv","knpt","knpu","knpv","knqt","knqu","knqv","knrt","knru","knrv","knst","knsu","knsv","kopt","kopu","kopv","koqt","koqu","koqv","kort","koru","korv","kost","kosu","kosv","lmpt","lmpu","lmpv","lmqt","lmqu","lmqv","lmrt","lmru","lmrv","lmst","lmsu","lmsv","lnpt","lnpu","lnpv","lnqt","lnqu","lnqv","lnrt","lnru","lnrv","lnst","lnsu","lnsv","lopt","lopu","lopv","loqt","loqu","loqv","lort","loru","lorv","lost","losu","losv"],"hidden":true},
+    {"args":["8676"],"expected":["tmpm","tmpn","tmpo","tmqm","tmqn","tmqo","tmrm","tmrn","tmro","tmsm","tmsn","tmso","tnpm","tnpn","tnpo","tnqm","tnqn","tnqo","tnrm","tnrn","tnro","tnsm","tnsn","tnso","topm","topn","topo","toqm","toqn","toqo","torm","torn","toro","tosm","tosn","toso","umpm","umpn","umpo","umqm","umqn","umqo","umrm","umrn","umro","umsm","umsn","umso","unpm","unpn","unpo","unqm","unqn","unqo","unrm","unrn","unro","unsm","unsn","unso","uopm","uopn","uopo","uoqm","uoqn","uoqo","uorm","uorn","uoro","uosm","uosn","uoso","vmpm","vmpn","vmpo","vmqm","vmqn","vmqo","vmrm","vmrn","vmro","vmsm","vmsn","vmso","vnpm","vnpn","vnpo","vnqm","vnqn","vnqo","vnrm","vnrn","vnro","vnsm","vnsn","vnso","vopm","vopn","vopo","voqm","voqn","voqo","vorm","vorn","voro","vosm","vosn","voso"],"hidden":true},
+    {"args":["4632"],"expected":["gmda","gmdb","gmdc","gmea","gmeb","gmec","gmfa","gmfb","gmfc","gnda","gndb","gndc","gnea","gneb","gnec","gnfa","gnfb","gnfc","goda","godb","godc","goea","goeb","goec","gofa","gofb","gofc","hmda","hmdb","hmdc","hmea","hmeb","hmec","hmfa","hmfb","hmfc","hnda","hndb","hndc","hnea","hneb","hnec","hnfa","hnfb","hnfc","hoda","hodb","hodc","hoea","hoeb","hoec","hofa","hofb","hofc","imda","imdb","imdc","imea","imeb","imec","imfa","imfb","imfc","inda","indb","indc","inea","ineb","inec","infa","infb","infc","ioda","iodb","iodc","ioea","ioeb","ioec","iofa","iofb","iofc"],"hidden":true},
+    {"args":["5886"],"expected":["jttm","jttn","jtto","jtum","jtun","jtuo","jtvm","jtvn","jtvo","jutm","jutn","juto","juum","juun","juuo","juvm","juvn","juvo","jvtm","jvtn","jvto","jvum","jvun","jvuo","jvvm","jvvn","jvvo","kttm","kttn","ktto","ktum","ktun","ktuo","ktvm","ktvn","ktvo","kutm","kutn","kuto","kuum","kuun","kuuo","kuvm","kuvn","kuvo","kvtm","kvtn","kvto","kvum","kvun","kvuo","kvvm","kvvn","kvvo","lttm","lttn","ltto","ltum","ltun","ltuo","ltvm","ltvn","ltvo","lutm","lutn","luto","luum","luun","luuo","luvm","luvn","luvo","lvtm","lvtn","lvto","lvum","lvun","lvuo","lvvm","lvvn","lvvo"],"hidden":true}
+  ]
+}

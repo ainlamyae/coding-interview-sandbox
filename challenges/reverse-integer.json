@@ -1,0 +1,68 @@
+{
+  "id": 7,
+  "title": "Reverse Integer",
+  "difficulty": "Medium",
+  "description": [
+    "You receive a signed 32-bit integer `x`. Return the number formed by writing the digits of `x` in the opposite order, keeping its sign. If that reversed number does not fit in the signed 32-bit range `[-2^31, 2^31 - 1]`, return `0` instead.",
+    "**Assume the environment cannot hold 64-bit integers** (signed or unsigned)."
+  ],
+  "examples": [
+    {
+      "input": "x = 123",
+      "output": "321"
+    },
+    {
+      "input": "x = -123",
+      "output": "-321",
+      "explanation": "The digits are reversed and the minus sign stays in front."
+    },
+    {
+      "input": "x = 120",
+      "output": "21",
+      "explanation": "Reversing gives `021`; the leading zero is dropped."
+    }
+  ],
+  "constraints": [
+    "`-2^31 <= x <= 2^31 - 1`"
+  ],
+  "function": "reverse",
+  "params": [
+    "x"
+  ],
+  "starterCode": "class Solution:\n    def reverse(self, x: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[123],"expected":321,"hidden":false},
+    {"args":[-123],"expected":-321,"hidden":false},
+    {"args":[120],"expected":21,"hidden":false},
+    {"args":[0],"expected":0,"hidden":true},
+    {"args":[1],"expected":1,"hidden":true},
+    {"args":[-1],"expected":-1,"hidden":true},
+    {"args":[9],"expected":9,"hidden":true},
+    {"args":[-9],"expected":-9,"hidden":true},
+    {"args":[10],"expected":1,"hidden":true},
+    {"args":[-10],"expected":-1,"hidden":true},
+    {"args":[100],"expected":1,"hidden":true},
+    {"args":[1000000000],"expected":1,"hidden":true},
+    {"args":[-1000000000],"expected":-1,"hidden":true},
+    {"args":[1534236469],"expected":0,"hidden":true},
+    {"args":[-1563847412],"expected":0,"hidden":true},
+    {"args":[2147483647],"expected":0,"hidden":true},
+    {"args":[-2147483648],"expected":0,"hidden":true},
+    {"args":[2147483641],"expected":1463847412,"hidden":true},
+    {"args":[1463847412],"expected":2147483641,"hidden":true},
+    {"args":[-1463847412],"expected":-2147483641,"hidden":true},
+    {"args":[-2147483412],"expected":-2143847412,"hidden":true},
+    {"args":[1463847413],"expected":0,"hidden":true},
+    {"args":[-1463847418],"expected":0,"hidden":true},
+    {"args":[1000000003],"expected":0,"hidden":true},
+    {"args":[1056389759],"expected":0,"hidden":true},
+    {"args":[11],"expected":11,"hidden":true},
+    {"args":[1221],"expected":1221,"hidden":true},
+    {"args":[-900000],"expected":-9,"hidden":true},
+    {"args":[-1499591369],"expected":0,"hidden":true},
+    {"args":[648258640],"expected":46852846,"hidden":true},
+    {"args":[154112043],"expected":340211451,"hidden":true},
+    {"args":[31936245],"expected":54263913,"hidden":true}
+  ]
+}

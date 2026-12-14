@@ -1,0 +1,272 @@
+{
+  "id": 1405,
+  "title": "Longest Happy String",
+  "difficulty": "Medium",
+  "description": [
+    "Call a string `s` **happy** when all of the following hold:",
+    "- `s` is made up only of the letters `'a'`, `'b'` and `'c'`.\n- `s` never contains `\"aaa\"`, `\"bbb\"` or `\"ccc\"` as a substring.\n- `s` uses the letter `'a'` at most `a` times, `'b'` at most `b` times, and `'c'` at most `c` times.",
+    "You are given three integers `a`, `b` and `c`. Return a happy string of the **greatest possible length**. When several happy strings share that length, any one of them is accepted. When no happy string can be built, return the empty string `\"\"`.",
+    "A **substring** is a run of consecutive characters inside a string."
+  ],
+  "examples": [
+    {
+      "input": "a = 1, b = 1, c = 7",
+      "output": "\"ccaccbcc\"",
+      "explanation": "The seven `'c'`s can appear at most two in a row, so the lone `'a'` and lone `'b'` are needed to split them; that allows 6 `'c'`s and a length of 8. Another accepted answer is `\"ccbccacc\"`."
+    },
+    {
+      "input": "a = 7, b = 1, c = 0",
+      "output": "\"aabaa\"",
+      "explanation": "With a single `'b'` to separate them, at most four `'a'`s fit (two on each side). Here this is the only correct answer."
+    }
+  ],
+  "constraints": [
+    "`0 <= a, b, c <= 100`",
+    "`a + b + c > 0`"
+  ],
+  "function": "longestDiverseString",
+  "params": [
+    "a",
+    "b",
+    "c"
+  ],
+  "starterCode": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        pass\n",
+  "timeLimitMs": 5000,
+  "checker": "def check(args, result, expected):\n    a, b, c = args\n    if not isinstance(result, str) or not isinstance(expected, str):\n        return False\n    if len(result) != len(expected):\n        return False\n    if any(ch not in \"abc\" for ch in result):\n        return False\n    if result.count(\"a\") > a or result.count(\"b\") > b or result.count(\"c\") > c:\n        return False\n    return \"aaa\" not in result and \"bbb\" not in result and \"ccc\" not in result\n",
+  "testcases": [
+    {
+      "args": [
+        1,
+        1,
+        7
+      ],
+      "expected": "ccaccbcc",
+      "hidden": false
+    },
+    {
+      "args": [
+        7,
+        1,
+        0
+      ],
+      "expected": "aabaa",
+      "hidden": false
+    },
+    {
+      "args": [
+        1,
+        0,
+        0
+      ],
+      "expected": "a",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        1,
+        0
+      ],
+      "expected": "b",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expected": "c",
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        0,
+        0
+      ],
+      "expected": "aa",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        3,
+        0
+      ],
+      "expected": "bb",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        0,
+        100
+      ],
+      "expected": "cc",
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        0,
+        0
+      ],
+      "expected": "aa",
+      "hidden": true
+    },
+    {
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expected": "abc",
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        2,
+        2
+      ],
+      "expected": "abcabc",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        4,
+        1
+      ],
+      "expected": "bbcbb",
+      "hidden": true
+    },
+    {
+      "args": [
+        5,
+        0,
+        2
+      ],
+      "expected": "aacaaca",
+      "hidden": true
+    },
+    {
+      "args": [
+        6,
+        2,
+        0
+      ],
+      "expected": "aabaabaa",
+      "hidden": true
+    },
+    {
+      "args": [
+        3,
+        1,
+        1
+      ],
+      "expected": "aabac",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        1,
+        9
+      ],
+      "expected": "ccbcc",
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        1,
+        0
+      ],
+      "expected": "aabaa",
+      "hidden": true
+    },
+    {
+      "args": [
+        0,
+        100,
+        49
+      ],
+      "expected": "bbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbbcbb",
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        100,
+        0
+      ],
+      "expected": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        100,
+        100
+      ],
+      "expected": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        50,
+        49
+      ],
+      "expected": "aabaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+      "hidden": true
+    },
+    {
+      "args": [
+        1,
+        100,
+        1
+      ],
+      "expected": "bbabbcbb",
+      "hidden": true
+    },
+    {
+      "args": [
+        30,
+        33,
+        87
+      ],
+      "expected": "ccbccbccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccaccbccacbcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+      "hidden": true
+    },
+    {
+      "args": [
+        72,
+        21,
+        30
+      ],
+      "expected": "aacaacaacaacaacaacaacaacaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacaabaacabcabcabcabcabcabcabcabcabcabc",
+      "hidden": true
+    },
+    {
+      "args": [
+        27,
+        2,
+        94
+      ],
+      "expected": "ccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccbccaccbcc",
+      "hidden": true
+    },
+    {
+      "args": [
+        41,
+        19,
+        79
+      ],
+      "expected": "ccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccaccbccaccbccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+      "hidden": true
+    }
+  ]
+}

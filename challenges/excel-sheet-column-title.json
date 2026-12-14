@@ -1,0 +1,205 @@
+{
+  "id": 168,
+  "title": "Excel Sheet Column Title",
+  "difficulty": "Easy",
+  "description": [
+    "You are given a positive integer `columnNumber`. Return the label that this number has as a column heading in an Excel spreadsheet.",
+    "Columns are labelled with uppercase letters in this order: `1` is `\"A\"`, `2` is `\"B\"`, `3` is `\"C\"`, and so on up to `26`, which is `\"Z\"`. After that the labels use two letters: `27` is `\"AA\"`, `28` is `\"AB\"`, and the sequence keeps going in the same way with longer labels as needed."
+  ],
+  "examples": [
+    {
+      "input": "columnNumber = 1",
+      "output": "\"A\"",
+      "explanation": "The first column is labelled `\"A\"`."
+    },
+    {
+      "input": "columnNumber = 28",
+      "output": "\"AB\"",
+      "explanation": "Columns `1` to `26` are `\"A\"` to `\"Z\"`, column `27` is `\"AA\"`, so column `28` is `\"AB\"`."
+    },
+    {
+      "input": "columnNumber = 701",
+      "output": "\"ZY\"",
+      "explanation": "`701 = 26 * 26 + 25`: the first letter is the 26th (`\"Z\"`) and the second is the 25th (`\"Y\"`)."
+    }
+  ],
+  "constraints": [
+    "`1 <= columnNumber <= 2^31 - 1`"
+  ],
+  "function": "convertToTitle",
+  "params": [
+    "columnNumber"
+  ],
+  "starterCode": "class Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        1
+      ],
+      "expected": "A",
+      "hidden": false
+    },
+    {
+      "args": [
+        28
+      ],
+      "expected": "AB",
+      "hidden": false
+    },
+    {
+      "args": [
+        701
+      ],
+      "expected": "ZY",
+      "hidden": false
+    },
+    {
+      "args": [
+        26
+      ],
+      "expected": "Z",
+      "hidden": true
+    },
+    {
+      "args": [
+        27
+      ],
+      "expected": "AA",
+      "hidden": true
+    },
+    {
+      "args": [
+        52
+      ],
+      "expected": "AZ",
+      "hidden": true
+    },
+    {
+      "args": [
+        53
+      ],
+      "expected": "BA",
+      "hidden": true
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": "B",
+      "hidden": true
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": "Y",
+      "hidden": true
+    },
+    {
+      "args": [
+        676
+      ],
+      "expected": "YZ",
+      "hidden": true
+    },
+    {
+      "args": [
+        677
+      ],
+      "expected": "ZA",
+      "hidden": true
+    },
+    {
+      "args": [
+        702
+      ],
+      "expected": "ZZ",
+      "hidden": true
+    },
+    {
+      "args": [
+        703
+      ],
+      "expected": "AAA",
+      "hidden": true
+    },
+    {
+      "args": [
+        18278
+      ],
+      "expected": "ZZZ",
+      "hidden": true
+    },
+    {
+      "args": [
+        18279
+      ],
+      "expected": "AAAA",
+      "hidden": true
+    },
+    {
+      "args": [
+        475254
+      ],
+      "expected": "ZZZZ",
+      "hidden": true
+    },
+    {
+      "args": [
+        475255
+      ],
+      "expected": "AAAAA",
+      "hidden": true
+    },
+    {
+      "args": [
+        2147483647
+      ],
+      "expected": "FXSHRXW",
+      "hidden": true
+    },
+    {
+      "args": [
+        2147483646
+      ],
+      "expected": "FXSHRXV",
+      "hidden": true
+    },
+    {
+      "args": [
+        1601077119
+      ],
+      "expected": "EDSPMGE",
+      "hidden": true
+    },
+    {
+      "args": [
+        246700909
+      ],
+      "expected": "TSVFDM",
+      "hidden": true
+    },
+    {
+      "args": [
+        1110326852
+      ],
+      "expected": "COKRWHX",
+      "hidden": true
+    },
+    {
+      "args": [
+        379
+      ],
+      "expected": "NO",
+      "hidden": true
+    },
+    {
+      "args": [
+        389
+      ],
+      "expected": "NY",
+      "hidden": true
+    }
+  ]
+}

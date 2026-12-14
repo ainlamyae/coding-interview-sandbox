@@ -1,0 +1,62 @@
+{
+  "id": 5,
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `s`. Find and return the longest contiguous piece of `s` that is a **palindrome**, meaning it reads the same from left to right as from right to left.",
+    "If several palindromic substrings share the greatest length, returning any one of them is accepted."
+  ],
+  "examples": [
+    {
+      "input": "s = \"babad\"",
+      "output": "\"bab\"",
+      "explanation": "Both `\"bab\"` and `\"aba\"` are palindromes of length 3, and no longer one exists, so either answer is correct."
+    },
+    {
+      "input": "s = \"cbbd\"",
+      "output": "\"bb\"",
+      "explanation": "The two middle characters form `\"bb\"`, the only palindrome of length 2; there is none of length 3 or 4."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 1000`",
+    "`s` is made up only of digits and English letters."
+  ],
+  "function": "longestPalindrome",
+  "params": [
+    "s"
+  ],
+  "checker": "def check(args, result, expected):\n    s = args[0]\n    if not isinstance(result, str):\n        return False\n    return len(result) == len(expected) and result == result[::-1] and result in s\n",
+  "starterCode": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["babad"],"expected":"bab","hidden":false},
+    {"args":["cbbd"],"expected":"bb","hidden":false},
+    {"args":["a"],"expected":"a","hidden":true},
+    {"args":["Z"],"expected":"Z","hidden":true},
+    {"args":["7"],"expected":"7","hidden":true},
+    {"args":["ab"],"expected":"a","hidden":true},
+    {"args":["aa"],"expected":"aa","hidden":true},
+    {"args":["aA"],"expected":"a","hidden":true},
+    {"args":["aaa"],"expected":"aaa","hidden":true},
+    {"args":["abb"],"expected":"bb","hidden":true},
+    {"args":["aab"],"expected":"aa","hidden":true},
+    {"args":["abcd"],"expected":"a","hidden":true},
+    {"args":["abacdfgdcaba"],"expected":"aba","hidden":true},
+    {"args":["forgeeksskeegfor"],"expected":"geeksskeeg","hidden":true},
+    {"args":["racecar"],"expected":"racecar","hidden":true},
+    {"args":["noonabbad"],"expected":"noon","hidden":true},
+    {"args":["Aa1aA"],"expected":"Aa1aA","hidden":true},
+    {"args":["12321abc"],"expected":"12321","hidden":true},
+    {"args":["abcba121"],"expected":"abcba","hidden":true},
+    {"args":["bananas"],"expected":"anana","hidden":true},
+    {"args":["aaaabaaa"],"expected":"aaabaaa","hidden":true},
+    {"args":["cbbdbbc"],"expected":"cbbdbbc","hidden":true},
+    {"args":["xyzzyxabcdefgfedcbaq"],"expected":"abcdefgfedcba","hidden":true},
+    {"args":["0123456789"],"expected":"0","hidden":true},
+    {"args":["4WMNIezENjNG10R2zBennNhViArR1WecDmaN6vac2vtiyTsHJmMMsQwN2ffwVhz9Vxe3a15PrDU1YWF2C5KLFNTnvMpwZb7Sl6yRdOO8RAV3uVj8mTilD73rhhh4DLcrbTqVgOWmVNpSofHzJUZAsGtSE50d1MTK4MZHDIOuADs8QhlbjnaPDUchT0Zkrqia0DDuCNIOexqcxXOMp60AYN4aHfh4TGzvyT3aipC6iEhokINAFc1IGSYecWcXllBvZGBLN7TeWrzWHreW0P5fXVvuyNrKo2nYJcCX5opmC09kZWm9QRhkW1LFzgPtURLYAd2CxpCP1WCrP1e1I4MMRs3xA6ZJyRm1llhNV9s83GFUtCtn7RVPAzJ3HvvDdH8BFCuzNNTJ2WSaW84Yj2rnOom9YfpnAL3yyznumycSql2HiBOeiijdtwS8rpl9kNz87hlMHRvYxDP5wINOSGckIRnWdGGhloDgYP8nwpKaDTB6WuvVFJ96D853VFt1EaDxkOZPEGN06x1O3tl62QXZ0aql8Jm9zrRxZtGkg0brujcqlULW3A9Byw9eJldwc0Gftc5BCBKM7oEwdEbXRMO4vmPW4N5kDEPsktEFbeml8z4Z31iK3PE9pIABdCoCBsg2Ubzez2denhxqPhI4gYzLAhBNDMh2tFaW0iEhRM35wpwqt2DvjdYCLPNowJeWYof8MBnzF0qq7Ti3SXw6wZ6S7r85m10JTTNm9hSkd0kHO1PY6v5wHge6jCSonX79aRkvcitDyTsnIpmxbccUdOjUjGeyOxnn09PQkka1eeiB7uEbQgPqbc6jThcNK9Uak2CKtIzvEnW0e6nr1OivJUUqlllw0crXXZrCsF8VpluEhRUGkClGUeg1YIrDXcqO2rMgu7dlP607gMmwPkLij60OfEcud48aYuDBYT3nDvvkO5tsu9v3ooCHrsxeN4GdaD631dIS7lvhQZiBtreDtAoZ1Bz1eTpsc6G7Hcs53O3z"],"expected":"NjN","hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"expected":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","hidden":true},
+    {"args":["baaaaaaabbbababababbaabbbbaabaabaaaaabaaaabababbbaabaabaabaababaaabaabbbbbaaababbaaaaabbbbabbbaabbaabaabbabbbbbaaabaabbaaabaaaababbabbabababbbaabaaabbbabaaabbbaaababbaabbabbbabbbaabbabaaabaabbabbaabbabbbbababbaabaaabaababbaaaaaababbbabbbbaabaaaabaabbbabaabbbabaabaababaabaaabbbbbbbaababbaaababaaabbabbaaabaabaabbaaabaaaabaabbbaabbbbababbbbaaabababbbaaaaaabbbbaabaaababbabbababbbaabaaabaabababaabaaabaaaaabbbbaaaaaaaaaababaabbbbbbaaaabababaaaababbbbaabababaababbaabbbabaabaabbbababababbabbbaaaaababaabbabaaaabaabaaaabbbbbaaabbabaababbabbabbbbababbabbbabbaababaabbababbaaabababbbbaaabbabbabbaabbbaababaababaabbbaabbabbabbaaabbbbababaaabbababbaababaabbabbbabbababbbbabbabbabaababbaaabbbbbaaaabaabaaaababbaababaaaaabbbabbababababbbaabaababbbaabbabaabababaabbbbabaaaabababaaaabbbbbbaababaaaaaaaaaabbbbaaaabababbbaababbbbbaaaaabbbbaababbaaaaabbbbbabbaaabbbabbaaabbaaabaabbaaaabababbabbabbbbabbbbabbbbabbabaabaababababbbbbabbbabbaaaaaaaabbbbbbaababbabbaabbbaaabaaaabbbabbbaababbbbaaaabbaaababbbbabbbababaaab"],"expected":"aaaabbbbaaaaaaaaaababaabbbbbbaaaabababaaaababbbbaabababaababbaabbbabaabaabbbababababbabbbaaaaababaabbabaaaabaabaaaabbbbbaaabbabaababbabbabbbbababbabbbabbaababaabbababbaaabababbbbaaabbabbabbaabbbaababaababaabbbaabbabbabbaaabbbbababaaabbababbaababaabbabbbabbababbbbabbabbabaababbaaabbbbbaaaabaabaaaababbaababaaaaabbbabbababababbbaabaababbbaabbabaabababaabbbbabaaaabababaaaabbbbbbaababaaaaaaaaaabbbbaaaa","hidden":true},
+    {"args":["yyxyyyxxyxyyxyyxxyyxxxyyxxyxyxxxyyxyyyyxyyxyxyxyyxxyyyyyyyxxyxxxxyyyxyxyxxxxyxxyxyxyxyyyxxxyyyyyyxyxyyxyyxyyyxyyyyxxyyyyxyxxxyyyxxxyxxxyxyyxyyxyxyyxxyyyxyyxyyyyyyyyxyyxxxxxyxyxyxyyyyyyyyxyxxxxyxxyyyxyyxyyxyxyxyxyxxyyyyxxyxyxxxxyxxyyxxxxxxyxxyyxxxyxxyyxyyxyyyxxxxxxyxyyxyxxxxyyxyyyyxyxyyyyxxxxyyxyyyxxxyyxxxxxyyxxxyyyyyyxxyyyxxyyyyyyyyyyyxyxyxyyxxyyyxyxxyyyxyxxxxxxyxyyyxyyyxyyyyxyxyyyxyxxxyyyxxxxxxxxxyyxxxyyyxyyyyxyyyxyyyyyyyyxxyxxyxyxxyyxxxxxyyyyyyyyyxyxyyxxyxxyyyyyyyyyxyyyyyxyxxyxxyyyxxxyyyyyyxyxyyyxyyyxyxxyyxyyxxyyxxxyyyyyyxyyxxxyyxxyxyyyyyyyyxyyyyyxyyyyxxyyxxxyxxyyxxyyxyxxxyxyyyxyxxxxyyxyyxyxxxyyxxyxyxyxxyxxyyxxyyyyyyyxxxyyyxxyyyxxxyyyyxxyyxxyxxxyyxxyyyyxyxyyxyyxyxxyxxyyxxyxyxxyyxyyxxyyxyxyyyxyyyxxxyyyxxxxyxxyyyxxyxyyxxyxyxyxyyxyxxyyxyxyxxxyyyxxxyyxyyxxyyxyxxyxyyxyxyxyyyxxyyyyyyxyyxxyxxyxyyyxxxxyyyxxxxxyyyxxxxyyxxyyyyxxyyxxyxxyyyyxxyxyxyxyyyyxxxyxyxyyyyxyyyxyyxyxyyyxyxxxyyyxxxxxxyxyyyxyxxyyyxyyxxyxxxyyxxxxyxyxxyyxxyyyxxyxyyyyyyxxyyxyyyyyyxxxyyxyxyyyyyyxyxyyxyyxyyxyyxyyxxyxyyxyxyxyxxxy"],"expected":"yyxxxxyyyxxxxxyyyxxxxyy","hidden":true}
+  ]
+}

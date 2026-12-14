@@ -1,0 +1,193 @@
+{
+  "id": 343,
+  "title": "Integer Break",
+  "difficulty": "Medium",
+  "description": [
+    "You are given an integer `n`. Split it into a sum of `k` positive integers, where `k >= 2`, choosing the parts so that their product is as large as possible.",
+    "Return the **largest product** that can be obtained."
+  ],
+  "examples": [
+    {
+      "input": "n = 2",
+      "output": "1",
+      "explanation": "The only way to split 2 is 1 + 1, and 1 × 1 = 1."
+    },
+    {
+      "input": "n = 10",
+      "output": "36",
+      "explanation": "Splitting 10 as 3 + 3 + 4 gives 3 × 3 × 4 = 36, and no other split does better."
+    }
+  ],
+  "constraints": [
+    "`2 <= n <= 58`"
+  ],
+  "function": "integerBreak",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        2
+      ],
+      "expected": 1,
+      "hidden": false
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 36,
+      "hidden": false
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 2,
+      "hidden": true
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": 4,
+      "hidden": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 6,
+      "hidden": true
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 9,
+      "hidden": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 12,
+      "hidden": true
+    },
+    {
+      "args": [
+        8
+      ],
+      "expected": 18,
+      "hidden": true
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": 27,
+      "hidden": true
+    },
+    {
+      "args": [
+        11
+      ],
+      "expected": 54,
+      "hidden": true
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": 81,
+      "hidden": true
+    },
+    {
+      "args": [
+        13
+      ],
+      "expected": 108,
+      "hidden": true
+    },
+    {
+      "args": [
+        16
+      ],
+      "expected": 324,
+      "hidden": true
+    },
+    {
+      "args": [
+        19
+      ],
+      "expected": 972,
+      "hidden": true
+    },
+    {
+      "args": [
+        22
+      ],
+      "expected": 2916,
+      "hidden": true
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": 8748,
+      "hidden": true
+    },
+    {
+      "args": [
+        28
+      ],
+      "expected": 26244,
+      "hidden": true
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": 59049,
+      "hidden": true
+    },
+    {
+      "args": [
+        49
+      ],
+      "expected": 57395628,
+      "hidden": true
+    },
+    {
+      "args": [
+        55
+      ],
+      "expected": 516560652,
+      "hidden": true
+    },
+    {
+      "args": [
+        56
+      ],
+      "expected": 774840978,
+      "hidden": true
+    },
+    {
+      "args": [
+        57
+      ],
+      "expected": 1162261467,
+      "hidden": true
+    },
+    {
+      "args": [
+        58
+      ],
+      "expected": 1549681956,
+      "hidden": true
+    }
+  ]
+}

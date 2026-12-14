@@ -1,0 +1,61 @@
+{
+  "id": 647,
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `s`. Count how many of its substrings are **palindromes** and return that count.",
+    "A **palindrome** is a string that is the same when its characters are read in reverse order. A **substring** is any non-empty run of consecutive characters taken from the string.",
+    "Two substrings are counted separately whenever they begin or end at different positions in `s`, even if they spell the same text."
+  ],
+  "examples": [
+    {
+      "input": "s = \"abc\"",
+      "output": "3",
+      "explanation": "Only the single letters `\"a\"`, `\"b\"` and `\"c\"` are palindromes, giving 3."
+    },
+    {
+      "input": "s = \"aaa\"",
+      "output": "6",
+      "explanation": "There are three copies of `\"a\"` (one at each position), two copies of `\"aa\"` (starting at index 0 and at index 1) and one `\"aaa\"`, for 3 + 2 + 1 = 6."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 1000`",
+    "`s` contains only lowercase English letters."
+  ],
+  "function": "countSubstrings",
+  "params": [
+    "s"
+  ],
+  "starterCode": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["abc"],"expected":3,"hidden":false},
+    {"args":["aaa"],"expected":6,"hidden":false},
+    {"args":["a"],"expected":1,"hidden":true},
+    {"args":["z"],"expected":1,"hidden":true},
+    {"args":["ab"],"expected":2,"hidden":true},
+    {"args":["aa"],"expected":3,"hidden":true},
+    {"args":["aba"],"expected":4,"hidden":true},
+    {"args":["abba"],"expected":6,"hidden":true},
+    {"args":["abcba"],"expected":7,"hidden":true},
+    {"args":["abccba"],"expected":9,"hidden":true},
+    {"args":["aab"],"expected":4,"hidden":true},
+    {"args":["baa"],"expected":4,"hidden":true},
+    {"args":["aabaa"],"expected":9,"hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyz"],"expected":26,"hidden":true},
+    {"args":["racecar"],"expected":10,"hidden":true},
+    {"args":["noonabbad"],"expected":13,"hidden":true},
+    {"args":["zzzzzzzzzz"],"expected":55,"hidden":true},
+    {"args":["ababababab"],"expected":30,"hidden":true},
+    {"args":["abacdfgdcaba"],"expected":14,"hidden":true},
+    {"args":["cbbd"],"expected":5,"hidden":true},
+    {"args":["forgeeksskeegfor"],"expected":23,"hidden":true},
+    {"args":["babbbabbabaabbababbabaababbabaaaaaabaabaaaabbababbabaabaaaaa"],"expected":169,"hidden":true},
+    {"args":["pmdkwyuvnqaxaxubgxffugutrsbajdytdhhezgddbnshcpxzqnvpddkbytahrxddpjutvkacjhfmvvtkfafotbdcbzwtgrcaldbgzfabqjwgvyffacpgrjasmdpugoygyjuivgbdaihwebwrfdwcjxsweobiakraukbhaeaeeswhefvlprnfitltmrnncvohmhhmuwfr"],"expected":220,"hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"expected":500500,"hidden":true},
+    {"args":["accbaccbacccccaaacabcbbcbbaccaabcbabcbbabbcbacaccabaccbbbacbbcaabcabcabcaccbcabcabccbbbabcbbcbcbccabcccbccbccaccaaabbabbbbbabbcaaabbccbaaaacbcbccabcbcbbbacbcabccbcbcbabababbacabcbbababcbaaaabbbcccaaabcccbbaacaabbccccaaaabbcccabcbababacacbbcacbbbcaabacccccbbcabcbcbacbbacbbbbaaccaabccaabaaababcbccacabbcbaabbcbccbcccbbaaaababcacbcbbccbcbabbcbbbccbabacbcbabcbaccccbcccaababacccccabaabacbcbaacbabbaaabccccaaccaabbccaccababccccacbcbacaaaabacbcbbbcbacaabababcbbcacaacbabaabcabbbbaabccccaabccabbaccacababbaabbbbacabaaaaacacbaccbbbcbaabcbabcbaabcccbbcaabbaccbacabcaccccacabccaaabbcbacaaaabbabacabacbaacaaababbbabaabbccacaccabbcabcbaaaabcaaaabcbacbaabbabcaabbbcacbbcbaaabbccbcabbabcacaaacaaacbcbbbbbcbaaaabccccabcabbabbcabababbccabbbbabcaccabcbbaabacaaacacaaaaacbaacbbbbbbabaccabaabcbbcbaaccacccbbcccbaacbacbccababcccbacbcbaabbcbaaaacbabcccbacabacbacaaccbccacbbcbcababbcaccacbaabbccabbbbacabbabaaaacacabbabbaaabbbacabaaabcacacbccaabbabbcbcbbacaabcabaaabacbabcbcbccabbbbaababccaabcbbaacaaaccccccbabababbaabbbc"],"expected":2002,"hidden":true},
+    {"args":["xatjivwclsdvzyoycqdvcleezfvewkccrdombvconarokyuuotmyzpymykyfqsmfeogynvfiacfowqybjilbcbcxdhmxtfxllfkfqjaoqsepahbsvwplgtyzxwqsuubmnhjsznmeesumtzqynrtsaqbdynzbbwtaaowblxbbanaftnscjjlkznylaqyxybxuxmvbttizvrtdukqkruqhgqaqmcwcqsarpayfhevhbbwxqhbpxvavzoughmvhzmolfyecsobcxpdsynbmcvdxojegdmmyzmleocisttkvtasfmvfeexdshvjlhutmwwzpwqxtfyfespnvpapnltitjqfehfhyzjcolltobircksbueoxnpyklpbktxbwiwewrcfnsaeqvxamregjnbjptwbitatkiyymthqhqpfvggvpextqfmpbzpbbjzifigfedzixbmkidyeecqgdwypzawultksxpiavgbyzsonnbwxtmhclladlsdqixxxycpnogrjrmvvoytrwanrooxmnhhcoxgtmvbduunwwfjpiyhnffuvotiklswqkdtwsdtywjzdrkzshjulvdsdotrrowtovtnmltgieboncbuiewocspkvuqcsvuehuguqjxrqgrxitjrvdpgturxoaqokkkryycquzbhupzrfataahdmgbopdenqpzpiyntnktftmradgtgevgrdcfrakmklycbzojaksppwqtxydrlvjaplehxhmvferhxerxromhkykxfrptekvnagdzgmaqffxmsuievxngtxxbaqtmanabyaxywvzvvupzytedgfpoeaidbsccejkvbirzatglgmaqssoaoqrdbqhmzyautylrmkurfxcqhewegaeusoklvksudnddjklxkklxkmalhtcvgiwuulvznlvnyiqkujytrwjashtujgmqkfcexsacqbegsehochqibvwzglqzsiivengutnuarefsqsqriqdtg"],"expected":1092,"hidden":true},
+    {"args":["ababbaaaababbbaababababbaaabbbabaaaaaabbabababaaabbabbaabababbbababbabaabbbbbbabbbbbbababbaababaaabaaabaababbbaaaababaaababbaababaaabbbbabaaaabaaaaabaabbaabaabbbaaaaaabbaabbbbabbabbbbbaabaababaaaaaababbbaababbbbbababaaaabbaaaaabaaabbaabbabbaabababaababbaababababbbbbabaaaaabbabbbbbbbbaaababbbbbabbbaaabbaabaaabbbbbbaaaaaaabbbbaaaabbbbabbbbbbaaaabbabbbababbbabaaaabbbbbbaaabaabaabababbaabbabaaaaabaabbabbbbbabbaaaaabbaaabbaababbbbabbabbaaabbabaaababbbaabaaaaabbbabaaaabaabaabaaabaabaaaaaabbaaababbbaabbaabbbabaaabbaaaaaabaabaaabaabaabaaaababbbaaaaabaabbbabaaababbaaabbabbabbbbabaabbaaabbaaaaabbabbbbbabbaabaaaaababbaabbababaabaabaaabbbbbbaaaababbbababbbabbaaaabbbbbbabbbbaaaabbbbaaaaaaabbbbbbaaabaabbaaabbbabbbbbabaaabbbbbbbbabbaaaaababbbbbabababaabbabaabababaabbabbaabbaaabaaaaabbaaaabababbbbbabaabbbabaaaaaababaabaabbbbbabbabbbbaabbaaaaaabbbaabaabbaabaaaaabaaaababbbbaaababaabbabaaababaaaabbbabaabaaabaaababaabbababbbbbbabbbbbbaababbababbbababaabbabbaaababababbaaaaaababbbaaabbabababaabbbabaaaabbaba"],"expected":3446,"hidden":true}
+  ]
+}

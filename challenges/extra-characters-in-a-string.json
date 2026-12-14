@@ -1,0 +1,65 @@
+{
+  "id": 2707,
+  "title": "Extra Characters in a String",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `s` (indexed from `0`) and a list of words `dictionary`. Cut `s` into one or more pieces that do not overlap, where every piece you keep must be a word that appears in `dictionary`. Characters of `s` that end up in none of the kept pieces count as **extra** characters.",
+    "Return the **smallest** possible number of extra characters when `s` is split in the best way."
+  ],
+  "examples": [
+    {
+      "input": "s = \"leetscode\", dictionary = [\"leet\",\"code\",\"leetcode\"]",
+      "output": "1",
+      "explanation": "Keep `\"leet\"` (indices `0` to `3`) and `\"code\"` (indices `5` to `8`). Only the `'s'` at index `4` is left over, so the answer is `1`."
+    },
+    {
+      "input": "s = \"sayhelloworld\", dictionary = [\"hello\",\"world\"]",
+      "output": "3",
+      "explanation": "Keep `\"hello\"` (indices `3` to `7`) and `\"world\"` (indices `8` to `12`). The first three characters, `\"say\"`, belong to no word, giving `3` extra characters."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 50`",
+    "`1 <= dictionary.length <= 50`",
+    "`1 <= dictionary[i].length <= 50`",
+    "`s` and every `dictionary[i]` contain only lowercase English letters.",
+    "The words in `dictionary` are all different."
+  ],
+  "function": "minExtraChar",
+  "params": [
+    "s",
+    "dictionary"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def minExtraChar(self, s: str, dictionary: List[str]) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["leetscode",["leet","code","leetcode"]],"expected":1,"hidden":false},
+    {"args":["sayhelloworld",["hello","world"]],"expected":3,"hidden":false},
+    {"args":["a",["a"]],"expected":0,"hidden":true},
+    {"args":["a",["b"]],"expected":1,"hidden":true},
+    {"args":["abc",["abcd"]],"expected":3,"hidden":true},
+    {"args":["abcde",["abc","bcde"]],"expected":1,"hidden":true},
+    {"args":["aaaa",["aa","aaa"]],"expected":0,"hidden":true},
+    {"args":["aaaaa",["aa"]],"expected":1,"hidden":true},
+    {"args":["abcabc",["abc"]],"expected":0,"hidden":true},
+    {"args":["abcd",["a","b","c","d"]],"expected":0,"hidden":true},
+    {"args":["zzzzzzzz",["y"]],"expected":8,"hidden":true},
+    {"args":["abab",["ab","ba","aba"]],"expected":0,"hidden":true},
+    {"args":["leetcode",["leetcod","code","leet"]],"expected":0,"hidden":true},
+    {"args":["aabbaabb",["aab","baa","bb","a"]],"expected":0,"hidden":true},
+    {"args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]],"expected":0,"hidden":true},
+    {"args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]],"expected":1,"hidden":true},
+    {"args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","y"]],"expected":49,"hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyz",["xyz","abc","mno","defghijkl","bcdefg"]],"expected":8,"hidden":true},
+    {"args":["aaabbaababbbabbbbbaab",["baba","baaa","bbaaa","aabbb","baab"]],"expected":13,"hidden":true},
+    {"args":["baaaaaababaabbabbabbaaaaab",["baab","bab","abaa"]],"expected":16,"hidden":true},
+    {"args":["ababbbbaababbb",["ab","ba","bb","babba","baabb","aaa"]],"expected":0,"hidden":true},
+    {"args":["abbabaaabbbaabb",["abba","baa","ba"]],"expected":5,"hidden":true},
+    {"args":["babaabaabbabaaabbbbaa",["abbbb","ba","ab"]],"expected":4,"hidden":true},
+    {"args":["ababbbbabbabbabbbaaabaabaabab",["ba","bba","ab","bbb","babb"]],"expected":3,"hidden":true},
+    {"args":["abbaaaaabbbabbaaabaabbbbbbbbbbbbbbbbaaaaababbaabab",["aabbabbbabbbbbaabbbabbaaaaab","bbbaaaaaaabaaababbbbbaabbabaabaaaaabbbbabababbab","aabbabbbbbbb","bb","abbbabb","bbbbbbbb","bbb","aa","baabb","aaaabaaaabbbbbbabbabab","aabbbbb","bbaa","bbbaabb","babbbaabaa","abaabbbaaabbbbabb","a","b","aaba","aaaaaabaaaabbbaaabaaaaababaa","bbbaaaaa","baaaabaaaaaaababb","aabbbaabbabaaabbabbaabaabaababbaab","aaabaab","bbab","abbaaba","abaabbb","ababaaaaabaaabaaaaaaabbbbabbbababa","abaaaabbbbbbbbab","aababaaabaaabbbaababbbbbaabbbaaabbba","bbabba","baabbbaaabbbbbaaaaa","ab","baaabbbabaababbabbbba","abbaaaaabbbbabaaaabbaabababababaaab","bbbb","bbaabbaaaabbbababbbbbbbabaa","ababbab","abbaaabaabbababbaaabbababaabbababbaaaaababbaabaaab","bbbbbb","aabababbaabbbaaabaab","aaabaaabbbbbbbaaabbaaaabbbbbaaab","ba","aababb","bbbab","aaaba","baaabbbbbababbbbbbaaabaa","aabaaababbbbbaabbaabaaabaaaa","bbbabbbaaaaaabbbaabaabababaaaaabbbabbaaabbbb","bab","bba"]],"expected":0,"hidden":true},
+    {"args":["abbcabbcacbbbaaabcbacabacccabababaabbacccaaaaabccb",["cacbcccbbcbaccbbcaaccaabccbccccbbcbbaacbc","cb","bc","ababab","aaabcc","bb","cccccbbacabc","ccb","cbca","aa","aabbcaccabcc","aabba","caaaaab","baaab","cbcaabcbaacbaabacabcabacbcacbcabbbbaccbbcaacccbb","abbbcabbaaaabccbbbaacccaac","cab","a","aab","b","abaabba","cbcaababbcccbacaccababccbaabbcbbcbcaaabcaaacc","bbaaab","cabcaaaaacbaaaaaa","ac","bccb","ccbaacabccbccccc","cabbcacb","babaabb","bbbcccccbaaacaaccbbcbaacaabbaaabbccbccbbcacaabbcbb","ababaabb","babaabba","acccaccbccacbaabbabacccabaabacbacabaccbacbaac","aaabc","cabbacbbacbaaaccaacbaccacbababbcbacbb","aabccb","ab","bbaaabcb","ca","acbaaabacbcaa","ba","bacab","baabaccbaba","bcaabcbbbcaacccbbabcccbbaabcbbacabacbc","abc","cacbbba","babcbacccabbaaaaab","ccaaa","cccabcaccabcbbabbbbbcccaaaaabb","bbba"]],"expected":1,"hidden":true},
+    {"args":["beaabbaddbabcecccddbcbbeeaecdaddedaedcadaeecbebdbd",["bea","ecbeadeedce","ebdbd","baddbabc","eea","ecbadddedbadcb","cd","cecaaccbbdaabceccbecdecbccaebbeccdbbebbbcedcccdbd","babcecc","daddcccaebebcdabcdacddddddcbd","d","da","aed","cadaeec","ddbdad","eacabddcabdbdccebdbaadaaeacceaeadcdcdadbbccaece","a","b","dddbbaacadcaeebebbcdaddbbcdcadad","bccddbec","ccddbc","bdcadedbedaedbdaecccbbdadcaedebeddcbeedadbdaad","dd","beadebedecacbceadebccadbbdabcdbdb","beeeacbeebcaaecebaebcdddacacaebec","cdadd","dccdaaaecddbbddccbaebedc","ddabceeeeecaebcaecaeedcaacbaebebccd","aee","edcebbbadacebbcd","dbc","daee","e","ddbcbb","dedaedca","dbdacccbb","aedcada","dec","deeabaaaeabcbcdbdbbcddbcbcccebbbbdabbedcbbbbbebe","abb","addaaeaaaeddadcbaadcdcbdbddbadbabbecab","beeaec","cbebdb","cbebdbd","daedca","dbbeaccaddeaabcebdedeeeaccea","abceccc","beeaecda","eec","bab"]],"expected":0,"hidden":true},
+    {"args":["atdcnmnydugsmwgmgpvevjidcawpsnnitfuwidwxccyvdlszkp",["vgwdoospggggxggfsaubgvpgzpeokfhprpfvtqnzkmyoyxwhff","crtgbeudoysencybqxcruvgfunxclmmnyxqemrjssvztqushpx","xurxyyahcvzwerqglkdjauxaoufqqmztnlzjgohpmeuilatylh","yfngydnprnaygzohhjlzvhoecydpzasutmceivmypawdihrwna","nqikljhemwqxouvuaavksfldhoxsbtjpctadtygzadjiyixeur","njektgasjgahgerdyqilogkibhpokgwaahiwartofqelrygftd","zwtvacqhiojczsklsddpjosqhihwqevhkxvaugfxbelpzxitfb","shlkzncnlallhenhqbzrqcyakjkveewhbxzkaxzacfvmjlfxmn","cctazjsrmbqqaazrthmjchcosupntqxngnrclucmihasvmxwko","nibngtavzdhcwevlrlgfhaytrciqndjyfickgrznwfnnmjeala","xwleswnmvatdxtrtipdftigajvasfileqblpkgnwxytixorxkn","kvqrvnwpshdyuguqzqkyvngsduhdlvlnpiekzlofryjxmiuqja","wucofkqwtkhtefrgtcsqnpqbehtttjvwppokmmrrzqvvhjbwyx","opbqdkersczqtyuccfojxilkqcmhllaghltxjxccavmhwcimyb","awpcncdetuljxqtoajzkkthuxnfeqyrwdaqgipzivesjuaodbh","wtwbyxgbkfuhrzhmljhhkwvvzfkuokgbyrxvsboqafaslpipxu","imehnbgvkhibbcqkcvszqitjxduskbggrnelouelplulfuhivo","hhzppvqjxvpmczwnvisvwyuejsvnbdwlldewgotwaxifrsckte","qzszqxbqppgblotrwlrqzfsmozagsytrpmhzaiidorwybpiwul","xkkgcwhnnkonaomakipdkvikrplqsbjfmmycjafsocdfokcvyt","wvgzhzpjrkiadeuisocugtibfedxvpotgjgaeanrdqzvdvjhjl","xnobtzsgaqcievkupmhhryktmjjvualicbwptuyqsjdikqubnp","akkpijysyqevhhuonpmjgcesxllzjxgpdfxxscbrestmenkfxk","lzvrointscwjesqlcmuplxlikfuqhxueatpxvdyuyzisbodsug","gayjsmkvdctbezgwgzevmfyihxlbziodezglkhwprxkhjyfvtt","gnumiflcxkqaddvznhgfkmjxjvkpphrjrtjqfhmuibtyofsrjs","dxyvvaaqtxwvrsnhnhatmgefyhvhqxwfvfkxxywjklyohlrfoj","hcmcdmjlnnogflswevcquomiwpcjufhslpveqjndaimcdhyxha","ngivzwclgatrsgqlmfhbndkcgzfizzydcxfwpxmmakcimrlmve","xonzysbwzuvbnbbfhmxqsdlcyhwgfvmidtcmaovtkitdryrcrd","vadhuqyqynadwdnutpyudvklimdyjyztdmseecvlsawlyarcmn","tbepnwdrqrrmqokyrugiifcexwxufwahfkokgihbjardhkwcvv","herjnojwvfyvbyuunwbkglbajyrmntogdlkcpkrmsgslupthhp","hiqptkdjgletizhfbmnnmsrphpqdqgqhmtxomjwoixapepnfam","xgbtaiviwudxgtosnvofkfoyaiwzyhuykyxpflybvlbvaahcsb","pzpoqfogkfetorvtmqiotyvpdswzzddtimnvrhctlhrrryizei","gahmisrgjlqkwhphstgvkwiymjjxnjnxmkmveuohrfkikhjybp","bzpoxrwztwvbshsskvsghkjvylfrkcfmigtqcnbmbhgsnwnzah","opxawingzzaffsiuxtegjncgatayjgwqhnmznkozfaigaezmhj","krmkcvapecawnqupeuptlowledqapbolxltnvtabdsltxojndj","xgwutddekaazamtdqcwmgwurvhtkocjtkjewmbhwgjywszdhom","quaejymfisdpbbagtiyihjztrsbbgheewmkffysdogyrcawyqz","whmemcmjaczzrzbmvfehdeoobhyuamowjvmqxxwwovoxkiqxjz","vwtmpgalsqisbsxuwexmcjyslyeevzdlznlgglgeffdjshwmjn","fvqyprbsauopgfoftavfjkclwvkauufyvhjbcriyrdbmmnwisl","pijlsjjvcvyxbclceuambmaehoydvcbfwbsxltkdyznbfsnqqg","nurtsqakxmllexjwldlcgaezozimlfbfzkgghhvouonnmpentu","uwmvcedgdzdvxfztnuhnenkmarvaimlazkxsmloirfjljmqwix","chtyeopjvkuxutkkqifqpmpxwxxdwyhwmgnlibmqxltzdywmso","atdcnmnydugsmwgmgpvevjidcawpsnnitfuwidwxccyvdlszkp"]],"expected":0,"hidden":true}
+  ]
+}

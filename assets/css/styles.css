@@ -4,20 +4,65 @@
   --bg: #1a1a1a; --panel: #262626; --surface: #303030; --control: #4a4a4a;
   --text: #eff1f6; --muted: #9a9a9a;
   --green: #2cbb5d; --red: #ef4743; --accent: #ffa116; --blue: #3b82f6;
-  --text-s: 12px; --text-m: 14px; --text-l: 16px; --text-xl: 52px;   /* the only four font sizes; 52 is for the countdown */
+  --text-s: 12px; --text-m: 14px; --text-l: 16px;   /* the only three font sizes */
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: var(--text-m)/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; }
-#gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+/* the pages before the coding view: one at a time, laid out as the coding view's panels are,
+   with a header bar like its tabs: ← Back at the top left, the title, and the page's main
+   button at the top right */
+#gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; padding: 8px 8px 32px; }
 #gate[hidden], #gate [hidden] { display: none; }
-.gatebox { width: max-content; max-width: 98vw; padding: 32px 40px; background: var(--panel); border-radius: 12px; }
-.gatebox p, .gatebox li { white-space: nowrap; }
-.gatebox h2 { margin: 0 0 12px; font-size: var(--text-l); }
+.gatebox { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; overflow: hidden; }
+.box-head { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; height: 40px; background: var(--surface); border-bottom: 1px solid var(--control); }
+.box-head h2 { margin: 0 0 0 6px; font-size: var(--text-m); font-weight: 600; }
+.box-head h2:focus { outline: none; }
+.box-head .spacer { flex: 1; }
+.box-head .hint { color: var(--muted); margin-right: 6px; }
+.box-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+.box-body.center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+a.btn[hidden] { display: none; }   /* e.g. the coding page's ← Back, which an assessment hides */
 .gatebox ul { margin: 12px 0 16px; }
 .gatebox li { margin-bottom: 8px; }
-.btn.big { padding: 10px 28px; font-size: var(--text-m); margin-top: 8px; display: block; margin-left: auto; }
-#countdown { font-size: var(--text-xl); font-weight: 700; color: var(--accent); }
+/* practice: the roadmap, as large as its page allows. Its text sizes are in the map's own units and scale with it. */
+#roadmap { display: block; width: min(1000px, 100%); height: auto; max-height: 100%; }
+#roadmap path { fill: none; stroke: var(--muted); stroke-width: 2; }
+#roadmap rect { fill: var(--surface); stroke: var(--control); stroke-width: 2; }
+#roadmap text { fill: var(--text); font-size: 19px; font-weight: 600; text-anchor: middle; }
+#roadmap .count { fill: var(--muted); font-size: 15px; font-weight: 400; }
+#roadmap a { cursor: pointer; outline: none; }
+#roadmap a:hover rect, #roadmap a:focus-visible rect { stroke: var(--accent); }
+/* practice: a category's problems; a click opens one in the coding view */
+.problem-list { flex: 1; min-height: 0; overflow: auto; padding: 8px 8px 0; }
+#problemList { width: 100%; border-collapse: collapse; }
+#problemList td { padding: 8px 12px; border-bottom: 1px solid var(--surface); white-space: nowrap; }
+#problemList td:first-child { width: 1%; text-align: right; }
+#problemList th { padding: 0 12px 6px; text-align: left; font-weight: 600; color: var(--muted); font-size: var(--text-s); position: sticky; top: 0; background: var(--panel); }
+.links { display: flex; gap: 4px; }
+.row-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; border-radius: 6px; background: var(--control); text-decoration: none; }
+.row-link:hover { filter: brightness(1.15); }
+#problemList tbody tr { cursor: pointer; }
+#problemList tbody tr:hover td, #problemList tbody tr:focus-within td { background: var(--surface); }
+.row-name { color: var(--text); text-decoration: none; outline: none; }
+.diff.Easy { color: var(--green); } .diff.Medium { color: var(--accent); } .diff.Hard { color: var(--red); }
+/* mode selector: a rotary knob with Off, Assessment and Practice around its top */
+.dial { position: relative; width: 360px; height: 270px; margin: 0 auto; --cy: 175px; }
+.dial-label, .dial-tick { position: absolute; left: 50%; top: var(--cy); }
+.dial-label { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-132px) rotate(calc(-1 * var(--a)));
+  background: none; border: 0; padding: 4px 8px; border-radius: 6px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+.dial-label:hover { color: var(--text); }
+.dial-label.active { color: var(--accent); }
+.dial-tick { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--control);
+  transform: rotate(var(--a)) translateY(-102px); }
+.dial-tick.active { background: var(--accent); }
+#knob { position: absolute; left: 50%; top: var(--cy); width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--control); box-shadow: 0 6px 16px rgba(0,0,0,.5);
+  transform: rotate(var(--rot, 0deg)); transition: transform .25s ease-out; cursor: grab; touch-action: none; }
+#knob.dragging { transition: none; cursor: grabbing; }
+#knob:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.knob-mark { position: absolute; left: 50%; top: 10px; width: 6px; height: 44px; margin-left: -3px; border-radius: 3px; background: var(--accent); }
 .status { color: var(--muted); font-size: var(--text-m); margin-left: 6px; }
 .away { color: var(--red); font-size: var(--text-m); margin-left: 12px; }
 .away[hidden] { display: none; }
@@ -78,10 +123,10 @@ textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: 
 .sub { color: var(--muted); font-size: var(--text-m); margin-bottom: 10px; }
 .err { color: var(--red); }
 .hint { color: var(--muted); }
-#wheelBox { position: relative; text-align: center; }
-#wheelBox canvas { width: min(70vmin, 520px); height: auto; display: block; margin: 0 auto; }
+.wheel-wrap { position: relative; margin: 0 auto; }
+#wheelBox canvas { width: min(520px, 70vmin, calc(100vh - 220px)); height: auto; display: block; margin: 0 auto; }
 #wheelPointer { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid var(--text); filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
-#wheelResult { margin-top: 16px; font-size: var(--text-l); font-weight: 600; color: var(--accent); min-height: 36px; }
+#wheelResult { text-align: center; margin-top: 16px; font-size: var(--text-l); font-weight: 600; color: var(--accent); min-height: 36px; }
 
 /* copyright line: shown on every page, hidden in full screen */
 .site-footer { position: fixed; left: 0; right: 0; bottom: 0; height: 28px; z-index: 200; display: flex; align-items: center; justify-content: center; font-size: var(--text-s); color: var(--muted); }

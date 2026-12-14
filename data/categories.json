@@ -1,0 +1,20 @@
+[
+  {"name": "Arrays & Hashing", "slug": "arrays-hashing", "x": 0, "y": -560, "after": []},
+  {"name": "Two Pointers", "slug": "two-pointers", "x": -151, "y": -358, "after": ["arrays-hashing"]},
+  {"name": "Stack", "slug": "stack", "x": 92, "y": -383, "after": ["arrays-hashing"]},
+  {"name": "Binary Search", "slug": "binary-search", "x": -375, "y": -153, "after": ["two-pointers"]},
+  {"name": "Sliding Window", "slug": "sliding-window", "x": -118, "y": -152, "after": ["two-pointers"]},
+  {"name": "Linked List", "slug": "linked-list", "x": 155, "y": -144, "after": ["two-pointers"]},
+  {"name": "Trees", "slug": "trees", "x": -128, "y": 47, "after": ["binary-search", "linked-list"]},
+  {"name": "Tries", "slug": "tries", "x": -355, "y": 243, "after": ["trees"]},
+  {"name": "Heap / Priority Queue", "slug": "heap-priority-queue", "x": -203, "y": 393, "after": ["trees"]},
+  {"name": "Backtracking", "slug": "backtracking", "x": 96, "y": 235, "after": ["trees"]},
+  {"name": "Graphs", "slug": "graphs", "x": 85, "y": 455, "after": ["backtracking"]},
+  {"name": "1-D Dynamic Programming", "slug": "1-d-dynamic-programming", "x": 372, "y": 435, "after": ["backtracking"]},
+  {"name": "Intervals", "slug": "intervals", "x": -626, "y": 612, "after": ["heap-priority-queue"]},
+  {"name": "Greedy", "slug": "greedy", "x": -346, "y": 691, "after": ["heap-priority-queue"]},
+  {"name": "Advanced Graphs", "slug": "advanced-graphs", "x": -101, "y": 650, "after": ["heap-priority-queue", "graphs"]},
+  {"name": "2-D Dynamic Programming", "slug": "2-d-dynamic-programming", "x": 194, "y": 691, "after": ["graphs", "1-d-dynamic-programming"]},
+  {"name": "Bit Manipulation", "slug": "bit-manipulation", "x": 490, "y": 683, "after": ["1-d-dynamic-programming"]},
+  {"name": "Math & Geometry", "slug": "math-geometry", "x": 388, "y": 901, "after": ["2-d-dynamic-programming", "bit-manipulation"]}
+]

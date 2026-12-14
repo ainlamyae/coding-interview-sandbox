@@ -1,0 +1,56 @@
+{
+  "id": 190,
+  "title": "Reverse Bits",
+  "difficulty": "Easy",
+  "description": [
+    "You are given an integer `n`. Look at it as a 32-bit signed integer, write out all 32 of its bits (including leading zeros), reverse their order, and return the integer those reversed bits represent."
+  ],
+  "examples": [
+    {
+      "input": "n = 43261596",
+      "output": "964176192",
+      "explanation": "In 32 bits, 43261596 is `00000010100101000001111010011100`. Reading those bits from right to left gives `00111001011110000010100101000000`, which is 964176192."
+    },
+    {
+      "input": "n = 2147483644",
+      "output": "1073741822",
+      "explanation": "In 32 bits, 2147483644 is `01111111111111111111111111111100`. Reversed, the bits are `00111111111111111111111111111110`, which is 1073741822."
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 2^31 - 2`",
+    "`n` is even."
+  ],
+  "followUp": "If this function were called many times, how could you make it faster?",
+  "function": "reverseBits",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[43261596],"expected":964176192,"hidden":false},
+    {"args":[2147483644],"expected":1073741822,"hidden":false},
+    {"args":[0],"expected":0,"hidden":true},
+    {"args":[2],"expected":1073741824,"hidden":true},
+    {"args":[4],"expected":536870912,"hidden":true},
+    {"args":[1073741824],"expected":2,"hidden":true},
+    {"args":[2147483646],"expected":2147483646,"hidden":true},
+    {"args":[2147483640],"expected":536870910,"hidden":true},
+    {"args":[6],"expected":1610612736,"hidden":true},
+    {"args":[65536],"expected":32768,"hidden":true},
+    {"args":[32768],"expected":65536,"hidden":true},
+    {"args":[715827882],"expected":1431655764,"hidden":true},
+    {"args":[1431655764],"expected":715827882,"hidden":true},
+    {"args":[2147418112],"expected":65534,"hidden":true},
+    {"args":[65534],"expected":2147418112,"hidden":true},
+    {"args":[1000000000],"expected":5462492,"hidden":true},
+    {"args":[123456788],"expected":682875616,"hidden":true},
+    {"args":[536870914],"expected":1073741828,"hidden":true},
+    {"args":[1073741826],"expected":1073741826,"hidden":true},
+    {"args":[320349862],"expected":1701058760,"hidden":true},
+    {"args":[723968282],"expected":1485268180,"hidden":true},
+    {"args":[1440154224],"expected":239135658,"hidden":true},
+    {"args":[1586693668],"expected":610322810,"hidden":true}
+  ]
+}

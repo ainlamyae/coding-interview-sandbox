@@ -1,6 +1,10 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+// The release, read from this script's own address (index.html loads app.js?v=…). Every file the
+// page loads later carries it too, so after a release a browser never mixes old and new files.
+const VERSION = new URL(document.currentScript.src).searchParams.get("v");
+const versioned = (path) => (VERSION ? path + "?v=" + encodeURIComponent(VERSION) : path);
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 
 let P = null;            // the loaded challenge (challenges/<name>.json)
@@ -16,27 +20,44 @@ const store = {
 };
 
 /* ---------- problem ---------- */
-// ?challenge=<file name without .json> shows that challenge; without it a wheel picks one at random
-const queryName = new URLSearchParams(location.search).get("challenge");
-let challengeReady = null;   // resolves when the challenge is loaded and shown
+let challengeReady = null;   // resolves when the assessment's challenge is loaded and shown
+let preloaded = null;        // the challenge challengeReady is loading for an assessment
 
 async function listChallenges() {
-  const res = await fetch("challenges/index.json");
-  if (!res.ok) throw new Error("challenges/index.json: HTTP " + res.status);
+  const res = await fetch(versioned("data/assessment.json"));
+  if (!res.ok) throw new Error("data/assessment.json: HTTP " + res.status);
   return res.json();
 }
-const prettyName = (slug) => slug.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+// a challenge's title, as the manifest gives it; made from its slug if the manifest did not load
+const prettyName = (slug) => (problemBySlug(slug) || {}).title ||
+  slug.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
 async function loadProblem(name) {
   if (!/^[A-Za-z0-9_-]+$/.test(name || "")) throw new Error("invalid challenge name");
   challengeName = name;
-  const res = await fetch("challenges/" + name + ".json");
-  if (!res.ok) throw new Error("challenges/" + name + ".json: HTTP " + res.status);
+  const res = await fetch(versioned("challenges/" + name + ".json"));
+  if (!res.ok) {
+    const e = new Error("challenges/" + name + ".json: HTTP " + res.status);
+    e.notFound = res.status === 404;
+    throw e;
+  }
   P = await res.json();
-  document.title = P.title + " – Coding Interview Sandbox";
+  showProblem();
+}
+// Shows P: description, editor and test cases, starting over from the Testcase tab.
+function showProblem() {
+  results = null; selCase = 0; selResult = 0;
+  $("runBtn").disabled = $("submitBtn").disabled = !!P.stub;
   renderDescription();
   initEditor();
-  renderBottom();
+  showTab("cases");
+}
+// A practice problem with no challenge file: its name and links, an editor, and no tests.
+function loadStub(p) {
+  challengeName = p.slug;
+  P = { stub: true, title: p.title, difficulty: p.difficulty, testcases: [],
+        starterCode: "class Solution:\n    pass\n" };
+  showProblem();
 }
 function showLoadError(e) {
   $("desc").innerHTML = `<p class="err">Could not load the challenge: ${esc(e.message)}</p>` +
@@ -44,7 +65,17 @@ function showLoadError(e) {
 }
 
 function renderDescription() {
-  let h = `<h1 style="margin-bottom:16px">${esc(P.title)}</h1>`;
+  let h = `<h1>${esc(P.title)}</h1>`;
+  if (P.difficulty) h += `<p class="diff ${esc(P.difficulty)}">${esc(P.difficulty)}</p>`;
+  // practice only: the problem's video, NeetCode page and LeetCode page; an assessment shows none
+  const p = practiceProblem && practiceProblem.slug === challengeName ? practiceProblem : null;
+  if (p) h += `<p class="links">${problemLinks(p)}</p>`;
+  if (P.stub) {
+    h += `<p>This problem has no description or test cases here yet. Read it on LeetCode or NeetCode ` +
+      `with the links above, then write and keep your solution in the editor.</p>`;
+    $("desc").innerHTML = h;
+    return;
+  }
   h += P.description.map((p) => `<p>${inline(p)}</p>`).join("");
   P.examples.forEach((e, i) => {
     h += `<h3>Example ${i + 1}:</h3><pre>Input: ${esc(e.input)}\nOutput: ${esc(e.output)}` +
@@ -60,6 +91,9 @@ function initEditor() {
   const saved = store.get("code:" + challengeName);
   const start = saved !== null ? saved : P.starterCode;
   const host = $("editorHost");
+  // practice opens one problem after another in the same editor
+  if (editor) { editor.setValue(start); editor.clearHistory(); return; }
+  if ($("fallback")) { $("fallback").value = start; return; }
   if (window.CodeMirror) {
     editor = CodeMirror(host, {
       value: start, mode: "python", theme: "material-darker", lineNumbers: true,
@@ -123,7 +157,8 @@ function updateIndentGuides(cm) {
 
 /* ---------- the code window blocks copy, cut and paste ---------- */
 function lockClipboard(el) {
-  const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+  // only during an assessment: practice lets you copy and paste, as LeetCode does
+  const stop = (e) => { if (!assessing) return; e.preventDefault(); e.stopPropagation(); };
   ["copy", "cut", "paste", "drop", "dragstart", "contextmenu"].forEach((t) => el.addEventListener(t, stop, true));
   el.addEventListener("keydown", (e) => {
     const k = (e.key || "").toLowerCase();
@@ -153,11 +188,11 @@ $("resetBtn").onclick = () => {
 
 /* ---------- python worker ---------- */
 let worker = null, readyPromise = null, onMsg = null;
-const harnessText = fetch("assets/python/harness.py").then((r) => { if (!r.ok) throw new Error("harness.py: HTTP " + r.status); return r.text(); });
+const harnessText = fetch(versioned("assets/python/harness.py")).then((r) => { if (!r.ok) throw new Error("harness.py: HTTP " + r.status); return r.text(); });
 function startWorker() {
   if (worker) worker.terminate();
   $("pyStatus").textContent = "Loading Python…";
-  worker = new Worker("assets/js/pyodide-worker.js");
+  worker = new Worker(versioned("assets/js/pyodide-worker.js"));
   const w = worker;
   readyPromise = new Promise((resolve, reject) => {
     w.onmessage = (ev) => {
@@ -171,7 +206,8 @@ function startWorker() {
   readyPromise.catch(() => {});
 }
 
-/* Runs `cases` (arrays of args). Resolves { compileError?, outcomes[], tle? } */
+/* Runs `cases` ({ args, expected }); the harness checks each answer as the challenge says.
+   Resolves { compileError?, outcomes[], tle? } */
 async function execute(cases) {
   await readyPromise;
   const w = worker, limit = P.timeLimitMs || 5000;
@@ -193,22 +229,16 @@ async function execute(cases) {
       else if (m.type === "fatal") { clearTimeout(timer); onMsg = null; resolve({ compileError: m.message, outcomes }); }
     };
     arm();
-    w.postMessage({ type: "run", code: getCode(), fn: P.function, cases });
+    const spec = { function: P.function };
+    for (const k of ["types", "inPlace", "design", "compare", "checker", "driver"]) if (P[k] !== undefined) spec[k] = P[k];
+    w.postMessage({ type: "run", code: getCode(), spec, cases });
   });
 }
 
 /* ---------- run / submit ---------- */
-// "compare": "unordered" in a challenge file accepts the list in any order
-const sameValue = (a, b) => {
-  if (P.compare === "unordered" && Array.isArray(a) && Array.isArray(b)) {
-    const key = (x) => JSON.stringify(x);
-    return key([...a].map(key).sort()) === key([...b].map(key).sort());
-  }
-  return JSON.stringify(a) === JSON.stringify(b);
-};
 
 async function run(mode) {
-  if (!P || busy) return;
+  if (!P || P.stub || busy) return;
   // Run/Submit is a user gesture: use it to stay in (or get back to) full screen
   if (assessing && wasFullscreen) enterFullscreen();
   const cases = P.testcases.filter((t) => mode === "submit" || !t.hidden);
@@ -216,7 +246,7 @@ async function run(mode) {
   showTab("result");
   $("bottom").innerHTML = '<p class="hint">Running…</p>';
   let r;
-  try { r = await execute(cases.map((c) => c.args)); }
+  try { r = await execute(cases.map((c) => ({ args: c.args, expected: c.expected }))); }
   catch (e) { r = { compileError: "Could not start Python: " + e.message, outcomes: [] }; startWorker(); }
 
   const out = { mode, cases, outcomes: [], status: "Accepted", failIdx: -1, ms: 0 };
@@ -227,7 +257,7 @@ async function run(mode) {
       if (!o) { out.outcomes[i] = { state: i === r.tle ? "tle" : "skipped" }; return; }
       out.ms += o.ms;
       if (!o.ok) out.outcomes[i] = { state: "error", error: o.error, stdout: o.stdout };
-      else out.outcomes[i] = { state: sameValue(o.result, c.expected) ? "pass" : "wrong", result: o.result, stdout: o.stdout };
+      else out.outcomes[i] = { state: o.pass ? "pass" : "wrong", result: o.result, stdout: o.stdout };
     });
     const bad = out.outcomes.findIndex((o) => o.state !== "pass" && o.state !== "skipped");
     if (bad >= 0) {
@@ -267,6 +297,7 @@ function inputBlocks(args) {
 function renderBottom() {
   if (!P) return;
   const el = $("bottom");
+  if (P.stub) { el.innerHTML = '<p class="hint">No test cases for this problem yet.</p>'; return; }
   if (activeTab === "cases") {
     const vis = P.testcases.filter((t) => !t.hidden);
     selCase = Math.min(selCase, vis.length - 1);
@@ -363,26 +394,29 @@ function startFocusWatch(start) {
 }
 
 /* ---------- timer: counts up from when the page opens; survives a reload ---------- */
-function startTimer() {
-  const key = "start:" + challengeName;
+// One clock for the page; each problem keeps its own start time under `key`, so a practice
+// problem ("practice-start:<slug>") never shares a clock with an assessment ("start:<name>").
+let timerStart = 0, timerTick = null;
+function startTimer(key) {
   let start = Number(store.get(key));
   // no saved start, or one older than 12 hours (an earlier session): begin now
   if (!start || Date.now() - start > 12 * 3600 * 1000 || start > Date.now()) {
     start = Date.now();
     store.set(key, String(start));
   }
+  timerStart = start;
   const el = $("timer"), pad = (n) => String(n).padStart(2, "0");
   const tick = () => {
-    const s = Math.floor((Date.now() - start) / 1000);
+    const s = Math.max(0, Math.floor((Date.now() - timerStart) / 1000));
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
     el.textContent = (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s % 60);
   };
   tick();
-  setInterval(tick, 1000);
-  startFocusWatch(start);
+  if (!timerTick) timerTick = setInterval(tick, 1000);
+  return start;
 }
 
-/* ---------- rules gate: confirm, full screen, [wheel], count 3-2-1, then show the page ---------- */
+/* ---------- rules gate: confirm, [wheel], then full screen and the coding page ---------- */
 // Safari older than 16.4 only has the webkit-prefixed API, and iPhone Safari has none
 const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 // Returns a promise that resolves true if the page is (or becomes) full screen.
@@ -410,39 +444,331 @@ function onFullscreenChange() {
 }
 document.addEventListener("fullscreenchange", onFullscreenChange);
 document.addEventListener("webkitfullscreenchange", onFullscreenChange);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* ---------- assessment: the wheel and the agreement ---------- */
+// The wheel's pick is kept for this tab, so neither Back nor a reload re-rolls the challenge;
+// a new tab spins again.
+const session = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+};
+const keptPick = () => session.get("assessment-pick");
+
+// Loads an assessment's challenge behind the rules, once.
+function preload(name) {
+  if (preloaded === name) return;
+  preloaded = name;
+  challengeReady = loadProblem(name);
+  challengeReady.catch(() => {});
+}
+
+/* Step 3, the wheel: a page of its own. It spins once per tab; after that, and whenever the page
+   is reached again with Back, Forward or a reload, it shows the wheel at rest on the pick.
+   "Begin" opens the coding page. That click is on this page, which browsers need for two things:
+   full screen, and keeping the page in the history (Chrome's Back skips pages nobody clicked on). */
 async function pickWithWheel() {
   const names = await listChallenges();
   const buf = new Uint32Array(1); crypto.getRandomValues(buf);
   const target = buf[0] % names.length;
-  $("wheelBox").hidden = false;
+  pushAddress(href("code-selection"));
+  showGate("code-selection");
+  $("beginBtn").disabled = true;
+  $("wheelResult").textContent = "";
   await spinWheel($("wheel"), names.map(prettyName), target, 4200);
-  $("wheelResult").textContent = prettyName(names[target]);
-  await sleep(1300);
-  $("wheelBox").hidden = true;
-  // keep the pick on reload, so reloading does not re-roll the question
-  try { history.replaceState(null, "", "?challenge=" + encodeURIComponent(names[target])); } catch (e) {}
-  challengeReady = loadProblem(names[target]);
+  session.set("assessment-pick", names[target]);
+  replaceAddress(href("code-selection", { challenge: names[target] }));
+  wheelStopped(names[target]);
+}
+function wheelStopped(name) {
+  $("wheelResult").textContent = prettyName(name);
+  $("beginBtn").disabled = false;
+  $("beginBtn").focus();
+  preload(name);
+}
+// The wheel page again, for the pick this tab already made: at rest, without spinning.
+async function showWheelAt(name) {
+  let names = [];
+  try { names = await listChallenges(); } catch (e) {}
+  const target = names.indexOf(name);
+  if (target < 0) return go(href("code-rules", { challenge: name }), true);
+  showGate("code-selection", { challenge: name });
+  await spinWheel($("wheel"), names.map(prettyName), target, 1);
+  wheelStopped(name);
+}
+
+// The coding page, in full screen. Called from a click, so full screen is allowed.
+async function beginAssessment() {
+  assessing = true;   // from here, Back and Forward reload the page (see the popstate listener)
+  practiceProblem = null;   // practice may have run in this tab first
+  // ← Back opens the page before: the wheel, or the rules for a challenge named in the link
+  const up = preloaded === keptPick() ? href("code-selection", { challenge: preloaded }) : href("code-rules", { challenge: preloaded });
+  $("problemBack").hidden = false;
+  $("problemBack").setAttribute("href", up);
+  enterFullscreen();
+  for (const k in PAGES) $(PAGES[k].box).hidden = true;
+  try { await challengeReady; } catch (e) { showLoadError(e); }
+  $("gate").remove();
+  pushAddress(href("code-assessment", { challenge: preloaded }));
+  if (P) { renderDescription(); document.title = P.title + " – Code Assessment – " + TITLE; startFocusWatch(startTimer("start:" + challengeName)); }
+  if (editor) { editor.refresh(); editor.focus(); }
 }
 
 $("confirmBtn").onclick = async () => {
   $("confirmBtn").disabled = true;
-  assessing = true;
-  // the click is the user gesture browsers require for full screen
-  enterFullscreen();
-  $("rules").hidden = true;
-  try { if (!queryName) await pickWithWheel(); } catch (e) { challengeReady = Promise.reject(e); }
-  const cd = $("countdown");
-  cd.hidden = false;
-  for (let n = 3; n >= 1; n--) { cd.textContent = n; await sleep(1000); }
-  try { await challengeReady; } catch (e) { showLoadError(e); }
-  $("gate").remove();
-  if (P) startTimer();
-  if (editor) { editor.refresh(); editor.focus(); }
+  assessing = true;   // full screen waits for the coding page: "Begin", or below for a named challenge
+  const named = readAddress().challenge;
+  // a challenge the interviewer put in the link: no wheel
+  if (named && named !== keptPick()) { preload(named); return beginAssessment(); }
+  try {
+    if (named) { pushAddress(href("code-selection", { challenge: named })); await showWheelAt(named); }   // this tab's pick
+    else await pickWithWheel();
+  } catch (e) { challengeReady = Promise.reject(e); beginAssessment(); }
+};
+$("beginBtn").onclick = () => { $("beginBtn").disabled = true; beginAssessment(); };
+
+/* ======================================================================
+   Pages and their addresses
+   ======================================================================
+   Both modes take four steps, and every step has an address of its own:
+
+     code assessment  ?page=mode  ->  ?page=code-rules     ->  ?page=code-selection                ->  ?page=code-assessment&challenge=<id>
+     code practice    ?page=mode  ->  ?page=code-practice  ->  ?page=code-category&category=<slug>  ->  ?page=code-problem&problem=<id>
+
+   Every page of a mode starts with the mode's name, so another mode can add its own pages.
+
+   Each step is a new history entry, so the browser's Back and Forward, the ← Back at the top left
+   of every page, a reload, and a copied address all land on the same screen. render() is the one
+   place that turns the address into a screen. An address it cannot show as it is, it rewrites in
+   place to the nearest one it can: an unknown page opens the dial, an unknown category or problem
+   the roadmap.
+
+   An assessment cannot be resumed from an address alone, because full screen needs a click:
+   ?page=code-selection&challenge=… shows the wheel at rest on this tab's pick, with "Begin"; any
+   other selection or assessment address opens the rules, keeping the challenge. Back or Forward during an
+   assessment reloads the page at that address. */
+
+const TITLE = "Coding Interview Sandbox";
+const HOME_TITLE = document.title;
+// page -> its screen in the gate, its title, and the page its ← Back opens
+const PAGES = {
+  mode:     { box: "modeBox",     title: () => HOME_TITLE },
+  "code-rules":     { box: "rules",       title: () => "Code Assessment Rules – " + TITLE,     up: () => href("mode") },
+  "code-selection": { box: "wheelBox",    title: () => "Challenge Selection – " + TITLE,       up: () => href("code-rules") },
+  "code-practice":  { box: "practiceBox", title: () => "Roadmap – Code Practice – " + TITLE,   up: () => href("mode") },
+  "code-category":  { box: "categoryBox", title: (c) => c + " – Code Practice – " + TITLE,     up: () => href("code-practice") },
 };
 
+// An assessment's challenge is named in addresses by its id (the LeetCode number), as a practice
+// problem is; inside the page it stays its name, the file name the wheel and the loader use.
+// A name the manifest does not know is kept as it is.
+const challengeToKey = (name) => { const p = name && problemBySlug(name); return p ? problemKey(p) : name; };
+const keyToChallenge = (key) => { const p = key && problemByKey(key); return p ? p.slug : key; };
+function href(page, params = {}) {
+  const q = new URLSearchParams({ page });
+  for (const k of ["category", "problem"]) if (params[k]) q.set(k, params[k]);
+  if (params.challenge) q.set("challenge", challengeToKey(params.challenge));
+  return "?" + q.toString();
+}
+function readAddress() {
+  const q = new URLSearchParams(location.search);
+  return { page: q.get("page"), category: q.get("category"), problem: q.get("problem"), challenge: keyToChallenge(q.get("challenge")) };
+}
+// A new history entry remembers the address it was opened from, for ← Back.
+function pushAddress(url) {
+  if (url !== location.search) history.pushState({ prev: location.search }, "", url + location.hash);
+}
+function replaceAddress(url) {
+  if (url !== location.search) history.replaceState(history.state, "", url + location.hash);
+}
+// Opens an address as a new history entry (or in place of this one) and shows it.
+function go(url, replace) {
+  if (replace) replaceAddress(url); else pushAddress(url);
+  render();
+}
+// ← Back: the browser's Back when this page was opened from `parent`, so both Backs leave the
+// same history; after an address was opened directly, it opens `parent` as a new entry.
+// During an assessment the pages before it are gone, so the page is loaded again at `parent`.
+function backTo(parent) {
+  if (!parent) parent = href("mode");   // a link with no address yet opens the start page
+  if (history.state && history.state.prev === parent) history.back();   // during an assessment, popstate reloads
+  else if (assessing) location.assign(parent);
+  else go(parent);
+}
+// A plain left click on a link opens it here; Ctrl, Cmd, Shift or the middle button open it as
+// the browser would, in a new tab or window.
+const plainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-nav]");
+  if (!a || e.defaultPrevented || !plainClick(e)) return;
+  e.preventDefault();
+  go(a.getAttribute("href"));
+});
+
+// Every page's ← Back: a link to the page before, so it can also open in a new tab.
+document.querySelectorAll(".gatebox .back").forEach((a) => a.addEventListener("click", (e) => {
+  if (!plainClick(e)) return;
+  e.preventDefault();
+  backTo(a.getAttribute("href"));
+}));
+
+// Shows one screen of the gate, with its address, title and ← Back, and moves the focus to its title.
+// The canonical address (and og:url): a practice page's own address, as sitemap.xml lists it;
+// every other page, the mode dial and the assessment's steps, the site's home. A challenge in
+// the assessment pool is also a practice problem, but its page is never indexed (noindex).
+const SITE = document.querySelector('link[rel="canonical"]').href;
+const ROBOTS = document.querySelector('meta[name="robots"]').content;
+function setCanonical(indexed, hidden) {
+  const url = indexed && !hidden ? SITE + location.search : SITE;
+  document.querySelector('link[rel="canonical"]').href = url;
+  document.querySelector('meta[property="og:url"]').content = url;
+  document.querySelector('meta[name="robots"]').content = hidden ? "noindex, follow" : ROBOTS;
+}
+
+let shownPage = null;
+function showGate(page, params, titleArg) {
+  replaceAddress(href(page, params));
+  const box = $(PAGES[page].box);
+  $("gate").hidden = false;
+  for (const k in PAGES) $(PAGES[k].box).hidden = k !== page;
+  document.title = PAGES[page].title(titleArg);
+  setCanonical(page === "code-practice" || page === "code-category");
+  const back = box.querySelector(".back");
+  if (back) back.setAttribute("href", PAGES[page].up());
+  if (shownPage !== null && shownPage !== page + location.search) {
+    const h = box.querySelector("h2");
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+  shownPage = page + location.search;
+}
+
+function render() {
+  const a = readAddress();
+  switch (a.page) {
+    case "mode":
+      return showGate("mode");
+    case "code-rules": {
+      // the address names a challenge only when the link did; otherwise "I agree" spins the wheel
+      if (a.challenge) preload(a.challenge);
+      return showGate("code-rules", { challenge: a.challenge });
+    }
+    case "code-selection":   // the wheel at rest on this tab's pick; otherwise the rules come first
+      if (a.challenge && a.challenge === keptPick()) return showWheelAt(a.challenge);
+      return go(href("code-rules", { challenge: a.challenge }), true);
+    case "code-assessment": {
+      // An assessment's coding page needs a click (full screen). Reached by Forward or a reload,
+      // it steps back to the wheel page before it, where "Begin" continues; otherwise the rules.
+      const wheel = href("code-selection", { challenge: a.challenge });
+      if (a.challenge && a.challenge === keptPick() && history.state && history.state.prev === wheel) return history.back();
+      return go(href("code-rules", { challenge: a.challenge }), true);
+    }
+    case "code-practice":
+      return showGate("code-practice");
+    case "code-category": {
+      const c = categoryBySlug(a.category);
+      return c ? showCategory(c) : go(href("code-practice"), true);
+    }
+    case "code-problem": {
+      const p = problemByKey(a.problem);
+      return p ? showPracticeProblem(p) : go(href("code-practice"), true);
+    }
+    default:
+      return go(href("mode"), true);
+  }
+}
+// Back or Forward during an assessment reloads the page at that address, so full screen and the
+// timer end cleanly; render() then opens what the address names.
+window.addEventListener("popstate", () => { if (assessing) location.reload(); else render(); });
+
+/* ---------- step 1: a rotary selector (Off, Code Assessment, Code Practice) ---------- */
+const modeLabels = [...document.querySelectorAll(".dial-label")];
+const dial = initDial($("knob"), modeLabels, [-60, 0, 60], (i) => {
+  $("modeBtn").disabled = i === 0;   // Off chooses nothing
+});
+function chooseMode() {
+  if (dial.value === 1) go(href("code-rules"));
+  else if (dial.value === 2) go(href("code-practice"));
+}
+$("modeBtn").onclick = chooseMode;
+$("knob").addEventListener("keydown", (e) => { if (e.key === "Enter") chooseMode(); });
+
+/* ---------- practice: roadmap -> problem list -> coding, with no progress kept ---------- */
+// Everything shown here comes from data/manifest.json and data/categories.json (see roadmap.js).
+
+// a link's url for a problem: {field} replaced by that field, or null when the problem has none
+const linkUrl = (l, p) => {
+  let missing = false;
+  const url = l.url.replace(/\{(\w+)\}/g, (_, k) => (p[k] != null ? encodeURIComponent(p[k]) : ((missing = true), "")));
+  return missing ? null : url;
+};
+// a problem's link buttons, as the manifest's "links" lists them
+const problemLinks = (p) => PRACTICE.links.map((l) => [l, linkUrl(l, p)]).filter(([, url]) => url).map(([l, url]) =>
+  `<a class="row-link" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(l.title)}" aria-label="${esc(l.title)}">${esc(l.icon)}</a>`).join("");
+
+// "22 problems · Easy 3 · Medium 18 · Hard 1", in the manifest's order of difficulties
+const countBy = (list) => list.length + " problems · " + PRACTICE.difficulties
+  .map((d) => d + " " + list.filter((p) => p.difficulty === d).length).join(" · ");
+
+function drawPractice() {
+  drawRoadmap($("roadmap"), (c) => href("code-category", { category: c.slug }));
+}
+
+let shownCategory = null;
+function showCategory(c) {
+  showGate("code-category", { category: c.slug }, c.name);
+  if (shownCategory === c) return;   // coming back to it keeps its scroll position
+  shownCategory = c;
+  const list = problemsIn(c);
+  $("categoryTitle").textContent = c.name;
+  $("categorySummary").textContent = countBy(list);
+  // the ledger's columns, less its progress: #, Problem, Difficulty, Duration and the links
+  const table = $("problemList");
+  table.innerHTML = `<thead><tr><th></th><th>Problem</th><th>Difficulty</th><th>Duration</th><th></th></tr></thead><tbody>` +
+    list.map((p, i) =>
+      `<tr><td class="hint">${i + 1}</td>` +
+      `<td><a class="row-name" data-nav href="${href("code-problem", { problem: problemKey(p) })}">${esc(p.title)}</a></td>` +
+      `<td class="diff ${esc(p.difficulty)}">${esc(p.difficulty)}</td><td>${p.minutes ? p.minutes + " min" : ""}</td>` +
+      `<td><span class="links">${problemLinks(p)}</span></td></tr>`).join("") + `</tbody>`;
+  // a click anywhere else on a row opens the problem, as its name does
+  table.querySelectorAll("tbody tr").forEach((tr) => tr.addEventListener("click", (e) => {
+    if (e.target.closest("a") || !plainClick(e)) return;
+    go(tr.querySelector(".row-name").getAttribute("href"));
+  }));
+  table.closest(".problem-list").scrollTop = 0;
+}
+
+let practiceProblem = null;
+async function showPracticeProblem(p) {
+  replaceAddress(href("code-problem", { problem: problemKey(p) }));
+  document.title = p.title + " – Code Practice – " + TITLE;
+  setCanonical(true);
+  listChallenges().then((pool) => { if (practiceProblem === p && pool.includes(p.slug)) setCanonical(true, true); }, () => {});
+  $("gate").hidden = true;
+  const up = categoryOf(p) ? href("code-category", { category: categoryOf(p).slug }) : href("code-practice");
+  $("problemBack").hidden = false;
+  $("problemBack").setAttribute("href", up);
+  shownPage = "code-problem" + location.search;
+  // the count-up timer, per problem; it keeps running across Back, Forward and reloads
+  startTimer("practice-start:" + p.slug);
+  if (practiceProblem === p) return;   // Back then Forward to the same problem keeps its results
+  practiceProblem = p;
+  preloaded = null;
+  // challenges/<slug>.json when the manifest says the file exists; otherwise its name and links only
+  // challenges/<slug>.json; a problem without one yet shows its name and links only
+  try { await loadProblem(p.slug); }
+  catch (e) { if (practiceProblem !== p) return; if (e.notFound) loadStub(p); else showLoadError(e); }
+  if (practiceProblem !== p) return;   // another problem was opened meanwhile
+  if (editor) { editor.refresh(); editor.focus(); }
+}
+$("problemBack").addEventListener("click", (e) => {
+  if (!plainClick(e)) return;
+  e.preventDefault();
+  backTo($("problemBack").getAttribute("href"));
+});
+
 /* ---------- start ---------- */
+// The manifest comes first, so an address naming a category or problem can be shown. If it does
+// not load, the dial and the assessment still work, and practice has no categories.
 startWorker();
-if (queryName) { challengeReady = loadProblem(queryName); challengeReady.catch(() => {}); }
-else listChallenges().catch(() => {});   // warm the cache for the wheel
+loadPractice().catch((e) => console.error(e)).then(() => { drawPractice(); render(); });
+listChallenges().catch(() => {});   // warm the cache for the wheel

@@ -1,0 +1,63 @@
+{
+  "id": 201,
+  "title": "Bitwise AND of Numbers Range",
+  "difficulty": "Medium",
+  "description": [
+    "You are given two integers `left` and `right` that describe the inclusive range `[left, right]`. Return the result of applying bitwise AND to **every** integer in that range, both ends included."
+  ],
+  "examples": [
+    {
+      "input": "left = 5, right = 7",
+      "output": "4",
+      "explanation": "5 = 101, 6 = 110, 7 = 111 in binary. Only the highest bit is set in all three, so the AND is 100, which is 4."
+    },
+    {
+      "input": "left = 0, right = 0",
+      "output": "0"
+    },
+    {
+      "input": "left = 1, right = 2147483647",
+      "output": "0",
+      "explanation": "The range contains both 1 (binary `1`) and 2 (binary `10`), which share no set bit, so the AND of the whole range is 0."
+    }
+  ],
+  "constraints": [
+    "`0 <= left <= right <= 2^31 - 1`"
+  ],
+  "function": "rangeBitwiseAnd",
+  "params": [
+    "left",
+    "right"
+  ],
+  "starterCode": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[5,7],"expected":4,"hidden":false},
+    {"args":[0,0],"expected":0,"hidden":false},
+    {"args":[1,2147483647],"expected":0,"hidden":false},
+    {"args":[1,1],"expected":1,"hidden":true},
+    {"args":[0,1],"expected":0,"hidden":true},
+    {"args":[2147483647,2147483647],"expected":2147483647,"hidden":true},
+    {"args":[0,2147483647],"expected":0,"hidden":true},
+    {"args":[2,3],"expected":2,"hidden":true},
+    {"args":[4,7],"expected":4,"hidden":true},
+    {"args":[6,7],"expected":6,"hidden":true},
+    {"args":[8,15],"expected":8,"hidden":true},
+    {"args":[7,8],"expected":0,"hidden":true},
+    {"args":[12,15],"expected":12,"hidden":true},
+    {"args":[1073741824,2147483647],"expected":1073741824,"hidden":true},
+    {"args":[1073741823,1073741824],"expected":0,"hidden":true},
+    {"args":[1073741824,1073741825],"expected":1073741824,"hidden":true},
+    {"args":[2147483646,2147483647],"expected":2147483646,"hidden":true},
+    {"args":[26,30],"expected":24,"hidden":true},
+    {"args":[5,6],"expected":4,"hidden":true},
+    {"args":[100,100],"expected":100,"hidden":true},
+    {"args":[1024,1500],"expected":1024,"hidden":true},
+    {"args":[1000000,1000001],"expected":1000000,"hidden":true},
+    {"args":[1217842824,1218184239],"expected":1217396736,"hidden":true},
+    {"args":[1976424827,1976428021],"expected":1976418304,"hidden":true},
+    {"args":[1681046114,1681292462],"expected":1680867328,"hidden":true},
+    {"args":[1655073740,1655326548],"expected":1654652928,"hidden":true}
+
+  ]
+}

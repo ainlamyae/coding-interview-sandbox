@@ -1,0 +1,58 @@
+{
+  "id": 763,
+  "title": "Partition Labels",
+  "difficulty": "Medium",
+  "description": [
+    "You are given a string `s`. Split it into as many pieces as you can, with the rule that every letter must show up in **at most one** piece.",
+    "The pieces must keep their original order and cover the whole string, so that joining them back together in order gives exactly `s`.",
+    "Return a list of integers holding the length of each piece, in order from left to right."
+  ],
+  "examples": [
+    {
+      "input": "s = \"ababcbacadefegdehijhklij\"",
+      "output": "[9,7,8]",
+      "explanation": "The pieces are \"ababcbaca\", \"defegde\" and \"hijhklij\", and no letter is shared between two of them. A split such as \"ababcbacadefegde\", \"hijhklij\" also keeps letters apart, but it has fewer pieces, so it is not the answer."
+    },
+    {
+      "input": "s = \"eccbbbbdec\"",
+      "output": "[10]",
+      "explanation": "The letter `e` appears at both the first and the last position, so the whole string has to stay in one piece."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 500`",
+    "`s` contains only lowercase English letters."
+  ],
+  "function": "partitionLabels",
+  "params": [
+    "s"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["ababcbacadefegdehijhklij"],"expected":[9,7,8],"hidden":false},
+    {"args":["eccbbbbdec"],"expected":[10],"hidden":false},
+    {"args":["a"],"expected":[1],"hidden":true},
+    {"args":["z"],"expected":[1],"hidden":true},
+    {"args":["aa"],"expected":[2],"hidden":true},
+    {"args":["ab"],"expected":[1,1],"hidden":true},
+    {"args":["aba"],"expected":[3],"hidden":true},
+    {"args":["abab"],"expected":[4],"hidden":true},
+    {"args":["abcba"],"expected":[5],"hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyz"],"expected":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"hidden":true},
+    {"args":["zyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcba"],"expected":[52],"hidden":true},
+    {"args":["abac"],"expected":[3,1],"hidden":true},
+    {"args":["caedbdedda"],"expected":[1,9],"hidden":true},
+    {"args":["qiejxqfnqceocmy"],"expected":[13,1,1],"hidden":true},
+    {"args":["aabbccdd"],"expected":[2,2,2,2],"hidden":true},
+    {"args":["abcabc"],"expected":[6],"hidden":true},
+    {"args":["aebbedaddc"],"expected":[9,1],"hidden":true},
+    {"args":["vhaagbqkaq"],"expected":[1,1,8],"hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"expected":[500],"hidden":true},
+    {"args":["abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"],"expected":[500],"hidden":true},
+    {"args":["tapdbqdxkqvwewwxuzretlkppdtivhrxuwynszilmfnerjproqmemfwrdpvnxcjnlcfscgiuoqercfvteqdbgdctxqzrfxxhoqwszvwvdefjuqzsuepijrwnoispehfbrrvcmutpuxwscifkwismbfsvmgifaeujfqskdttdnzmznosdfgxbrrflahgthdxxfpintaheupkvuuaidquzugxqlyjkliqhtmzuibqvjzhysbzccadfisjyhkhdbukdvauaplnrnkclipjquimrooiuevattnqyhcvmwchuxhnupvpwskmkqcukiexiuftyiqlmbnrsmkgiqwdtcxvxpcziiseuymzdsauhrobmxdmltvrcpckemufvuyqxzkkvxgouwufqytfseycovheguabgnicwvqxntmowqlvlvvfbmhzprrozsfamhrldksktttimruxrxdlnajfvwhhkbulelssfzmcuropbkgiafmwqabyxyxdr"],"expected":[500],"hidden":true},
+    {"args":["bbkbkbbbbbbbbkkbkkkkkbkbktattttattttttttajgjjgjgjjggjjgggjvvvvdvvddddvvvdvdvddvvddvffxfffffxxxxxfxxxxfxfxxxffxppipiipipipppipyyzzzzzzyzyyzzyzzzzyzyqmmmmmmqqmqmmqqmmmqqqmsseseeessessseeseesnnnnnnnnnnnnnnnnnnnnrrnnnrrnrnccccllccllccclcuuouooooouooooouowhhhhhwwwwwwhwwhwwwhhhhhw"],"expected":[25,16,17,25,27,15,22,22,19,30,15,17,25],"hidden":true},
+    {"args":["bbbbbbbbbbbbbbbbbbbkkkkkkkkkkkkkkkkkkkktttttttttttttttaaaaaaaaaaaaaaaaaaggggggggggggggggggggggjjjjjjjjjjjjjjjjjjjjjdddddddddddddddvvvvvvvvvvvvvvvvvfffffffffffffffxxxxxxxxxxxxxxxiiiiiiiiiiiiiiiiippppppppppppppppppzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyqqqqqqqqqqqqqqqqqqqqmmmmmmmmmmmmmmmmmmmeeeeeeeeeeeeeeeeeeeeeesssssssssssssssssrrrrrrrrrrrrrrrrnnnnnnnnnnnnnnnnnnnlllllllllllllllllllllcccccccccccccccccccccuuuuuuuuuuuuuuuuuuuuooooooooooooooooohhhhhhhhhhhhhhhhhhhhhhwwwwwwwwwwwwwwwww"],"expected":[19,20,15,18,22,21,15,17,15,15,17,18,20,17,20,19,22,17,16,19,21,21,20,17,22,17],"hidden":true},
+    {"args":["cbbbbabacbcbaaabbcccbabaaacabbcbccbababacbcabbbbabbbcabacacaabaaabcaaacbbacaccacccbacccacacabbbababbcbcababcbbcbabcbcacccbaaacbcccbcbcaaacbcbabcbcbbcbcbcabbbcabbaaaacccbcaccbabacbcbacaccabcabcbbcbcbabbacabcababbbcbaccccaaccababcbcbbacbbccbcaabacaacabccabcbacbcabacbbbabcaaabbcccaccabaccccabbcbcbcacbbaabbacbababaccabcbcaaabbbabcbaacbcbbcbaaaaacccbaacaabbbabccccbccabbbabbbbcbbccbbacbbbaaccbbccaccccacbccbccacbccacababcbacbcbacbabbaaaaccbaaaaaabcbaacaabaccaaabcbbcabaaaabcababaaabacaabccbcbbcacbacaccd"],"expected":[499,1],"hidden":true}
+  ]
+}

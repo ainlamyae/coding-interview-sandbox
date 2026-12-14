@@ -11,7 +11,7 @@ onmessage = async (ev) => {
       postMessage({ type: "ready" });
     } else if (m.type === "run") {
       try {
-        py.globals.get("load_user")(m.code);
+        py.globals.get("load_user")(m.code, JSON.stringify(m.spec));
       } catch (e) {
         const lines = String(e.message).split("\n").filter(l => !l.includes("harness") && !l.includes("<exec>"));
         postMessage({ type: "compile_error", message: lines.slice(-10).join("\n") });
@@ -20,7 +20,7 @@ onmessage = async (ev) => {
       const run = py.globals.get("run_case");
       for (let i = 0; i < m.cases.length; i++) {
         const t0 = performance.now();
-        const r = JSON.parse(run(m.fn, JSON.stringify(m.cases[i])));
+        const r = JSON.parse(run(JSON.stringify(m.cases[i])));
         postMessage({ type: "case", i, r, ms: performance.now() - t0 });
       }
       postMessage({ type: "done" });

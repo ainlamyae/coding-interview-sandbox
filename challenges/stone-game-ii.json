@@ -1,0 +1,65 @@
+{
+  "id": 1140,
+  "title": "Stone Game II",
+  "difficulty": "Medium",
+  "description": [
+    "Alice and Bob play a game with a row of piles of stones. Pile `i` holds `piles[i]` stones, and every pile holds a positive number of stones. The goal is to finish with as many stones as possible.",
+    "The players move in turns, and **Alice moves first**. A value `M` starts at `1`.",
+    "On a turn, the current player picks some `X` with `1 <= X <= 2M` and takes every stone from the first `X` piles that are still left in the row. After the move, `M` becomes `max(M, X)`.",
+    "The game is over once every stone has been taken.",
+    "Assuming both players play **optimally**, return the largest number of stones Alice can end up with."
+  ],
+  "examples": [
+    {
+      "input": "piles = [2,7,9,4,4]",
+      "output": "10",
+      "explanation": "If Alice takes only the first pile (2 stones), `M` stays `1`, Bob takes the next two piles, and Alice can then take the last two piles, ending with 2 + 4 + 4 = 10. If she takes the first two piles instead, `M` becomes `2` and Bob takes all three remaining piles, so Alice ends with just 2 + 7 = 9. The best she can do is 10."
+    },
+    {
+      "input": "piles = [1,2,3,4,5,100]",
+      "output": "104"
+    }
+  ],
+  "constraints": [
+    "`1 <= piles.length <= 100`",
+    "`1 <= piles[i] <= 10^4`"
+  ],
+  "function": "stoneGameII",
+  "params": [
+    "piles"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[[2,7,9,4,4]],"expected":10,"hidden":false},
+    {"args":[[1,2,3,4,5,100]],"expected":104,"hidden":false},
+    {"args":[[1]],"expected":1,"hidden":true},
+    {"args":[[10000]],"expected":10000,"hidden":true},
+    {"args":[[5,5]],"expected":10,"hidden":true},
+    {"args":[[1,10000]],"expected":10001,"hidden":true},
+    {"args":[[10000,1]],"expected":10001,"hidden":true},
+    {"args":[[3,3,3]],"expected":6,"hidden":true},
+    {"args":[[1,1,1,1]],"expected":2,"hidden":true},
+    {"args":[[1,2,3]],"expected":3,"hidden":true},
+    {"args":[[3,2,1]],"expected":5,"hidden":true},
+    {"args":[[1,1,100]],"expected":2,"hidden":true},
+    {"args":[[100,1,1,1]],"expected":101,"hidden":true},
+    {"args":[[7,7,7,7,7,7,7,7]],"expected":28,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10]],"expected":26,"hidden":true},
+    {"args":[[10,9,8,7,6,5,4,3,2,1]],"expected":30,"hidden":true},
+    {"args":[[1,1,1,1,1,10000]],"expected":10002,"hidden":true},
+    {"args":[[10000,1,1,1,1,1,1,10000]],"expected":10005,"hidden":true},
+    {"args":[[8,9,5,4,5,4,1,1,9,3,1,10,5,9,6,2,7,6,6,9]],"expected":56,"hidden":true},
+    {"args":[[47,10,34,33,19,20,45,27,8,34,19,43,11,46,15,48]],"expected":243,"hidden":true},
+    {"args":[[22,49,4,50,41,10,13,35,47,39,27,22,37,4,16,36,13]],"expected":242,"hidden":true},
+    {"args":[[49,45,17,35,30,17,24,8,39,37,9,10,19,31,45,16,15,13,44,29,42,24,3,47,43]],"expected":368,"hidden":true},
+    {"args":[[22,47,33,26,17,3,33]],"expected":102,"hidden":true},
+    {"args":[[40,20,15,17,41,38,4,14,31,25,14]],"expected":148,"hidden":true},
+    {"args":[[40,27,16,18,45,3,1,25,44,9,16,24,14,25,41,5,50,39,8,38,33,39,18,50,12,35]],"expected":351,"hidden":true},
+    {"args":[[10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000]],"expected":500000,"hidden":true},
+    {"args":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],"expected":50,"hidden":true},
+    {"args":[[8265,7136,6944,9978,1619,2348,8511,3738,9434,711,8692,1309,18,3065,830,63,1286,5149,9646,3760,3106,3223,4698,1701,9749,2347,377,8060,2981,4853,9540,5897,1244,8531,8626,9791,2696,588,6097,6912,2538,4694,649,3459,6075,7375,9046,4731,1751,2944,5688,4595,509,961,4733,7861,2944,7254,4967,5092,5441,4444,461,9282,8038,6742,5815,6770,6782,4596,1361,9390,1309,3316,2214,305,9170,2983,6645,5211,1450,9500,1308,5768,6299,8320,4886,2092,775,4193,5923,2692,7937,6869,8684,1111,7978,256,778,491]],"expected":239061,"hidden":true},
+    {"args":[[6269,2120,7883,4879,6097,2189,6364,5372,999,6746,3116,6461,4323,102,2449,2475,2867,8065,8695,5391,5340,839,942,3448,4477,9693,1445,1188,1125,4772,1657,5413,2356,9649,2301,38,4552,229,2798,7494,9658,3268,3472,3551,596,4824,6836,1963,2431,7184,5596,760,3309,3229,1679,8509,6529,6995,1589,6365,4304,3510,4975,1615,2578,5096,2766,1355,5912,2361,6162,5252,216,5421,2577,4312,6433,6592,766,8758,1320,7959,2958,9193,293,8490,6654,8102,2383,7216,2579,559,139,389,5752,3565,5637,8313,6145]],"expected":213043,"hidden":true},
+    {"args":[[10000,10000,1,1,1,10000,10000,1,1,10000,1,1,10000,1,1,10000,1,10000,10000,10000,1,10000,1,10000,1,10000,1,10000,1,1,1,10000,1,1,1,1,1,10000,1,1,10000,1,1,10000,1,1,10000,10000,10000,1,1,10000,1,10000,1,1,10000,10000,10000,10000,1,10000,10000,10000,10000,1,10000,10000,1,10000,1,10000,10000,10000,10000,10000,1,10000,10000,1,1,1,10000,1,10000,10000,10000,1,1,10000,1,1,10000,1,10000,10000,1,1,1,1]],"expected":260024,"hidden":true}
+  ]
+}

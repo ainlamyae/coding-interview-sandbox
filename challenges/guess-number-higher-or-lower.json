@@ -1,0 +1,67 @@
+{
+  "id": 374,
+  "title": "Guess Number Higher or Lower",
+  "difficulty": "Easy",
+  "description": [
+    "We are playing a guessing game. I have chosen a secret integer `pick` from the range `1` to `n` (both ends included), and your job is to find it.",
+    "Each time you guess wrong, I tell you whether my number is above or below your guess.",
+    "You get this feedback by calling the given API `int guess(int num)`, which can return one of three values:",
+    "`-1`: your guess is **higher** than my number (that is, `num > pick`).",
+    "`1`: your guess is **lower** than my number (that is, `num < pick`).",
+    "`0`: your guess is exactly my number (that is, `num == pick`).",
+    "Return the number that I picked."
+  ],
+  "examples": [
+    {
+      "input": "n = 10, pick = 6",
+      "output": "6"
+    },
+    {
+      "input": "n = 1, pick = 1",
+      "output": "1"
+    },
+    {
+      "input": "n = 2, pick = 1",
+      "output": "1"
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 2^31 - 1`",
+    "`1 <= pick <= n`"
+  ],
+  "function": "guessNumber",
+  "params": [
+    "n",
+    "pick"
+  ],
+  "starterCode": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "driver": "MAX_CALLS = 1000000\n\n\ndef run(ns, method, args):\n    n, pick = args\n    if method is None:\n        raise NameError(\"Define class Solution with method guessNumber\")\n    calls = [0]\n\n    def guess(num):\n        calls[0] += 1\n        if calls[0] > MAX_CALLS:\n            raise RuntimeError(\"guess was called more than %d times: use binary search\" % MAX_CALLS)\n        if num > pick:\n            return -1\n        if num < pick:\n            return 1\n        return 0\n\n    old = ns.get(\"guess\")\n    ns[\"guess\"] = guess\n    try:\n        return method(n)\n    finally:\n        if old is None:\n            ns.pop(\"guess\", None)\n        else:\n            ns[\"guess\"] = old\n",
+  "testcases": [
+    {"args":[10,6],"expected":6,"hidden":false},
+    {"args":[1,1],"expected":1,"hidden":false},
+    {"args":[2,1],"expected":1,"hidden":false},
+    {"args":[2,2],"expected":2,"hidden":true},
+    {"args":[3,1],"expected":1,"hidden":true},
+    {"args":[3,2],"expected":2,"hidden":true},
+    {"args":[3,3],"expected":3,"hidden":true},
+    {"args":[5,5],"expected":5,"hidden":true},
+    {"args":[7,4],"expected":4,"hidden":true},
+    {"args":[100,1],"expected":1,"hidden":true},
+    {"args":[100,100],"expected":100,"hidden":true},
+    {"args":[100,50],"expected":50,"hidden":true},
+    {"args":[100,51],"expected":51,"hidden":true},
+    {"args":[2147483647,1],"expected":1,"hidden":true},
+    {"args":[2147483647,2147483647],"expected":2147483647,"hidden":true},
+    {"args":[2147483647,2147483646],"expected":2147483646,"hidden":true},
+    {"args":[2147483647,1073741824],"expected":1073741824,"hidden":true},
+    {"args":[2147483647,1702766719],"expected":1702766719,"hidden":true},
+    {"args":[2147483646,2147483646],"expected":2147483646,"hidden":true},
+    {"args":[1000000,999999],"expected":999999,"hidden":true},
+    {"args":[1785872674,333794359],"expected":333794359,"hidden":true},
+    {"args":[1355555125,305704739],"expected":305704739,"hidden":true},
+    {"args":[1587989039,1046595320],"expected":1046595320,"hidden":true},
+    {"args":[912239,763633],"expected":763633,"hidden":true},
+    {"args":[280592,214873],"expected":214873,"hidden":true}
+  ]
+}

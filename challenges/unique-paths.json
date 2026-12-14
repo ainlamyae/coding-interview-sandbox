@@ -1,0 +1,235 @@
+{
+  "id": 62,
+  "title": "Unique Paths",
+  "difficulty": "Medium",
+  "description": [
+    "A robot sits in the top-left cell (`grid[0][0]`) of a grid with `m` rows and `n` columns. It wants to reach the bottom-right cell (`grid[m - 1][n - 1]`).",
+    "With each move the robot can only step **one cell down** or **one cell right**.",
+    "Given the integers `m` and `n`, return how many different routes take the robot from the top-left cell to the bottom-right cell.",
+    "The tests are built so that the answer never exceeds `2 * 10^9`."
+  ],
+  "examples": [
+    {
+      "input": "m = 3, n = 7",
+      "output": "28",
+      "explanation": "The grid has `3` rows and `7` columns. Every route uses `2` down moves and `6` right moves in some order, and there are `28` such orders."
+    },
+    {
+      "input": "m = 3, n = 2",
+      "output": "3",
+      "explanation": "The robot needs `2` down moves and `1` right move. The three routes are:\n1. Right, then Down, then Down\n2. Down, then Down, then Right\n3. Down, then Right, then Down"
+    }
+  ],
+  "constraints": [
+    "`1 <= m, n <= 100`"
+  ],
+  "function": "uniquePaths",
+  "params": [
+    "m",
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        3,
+        7
+      ],
+      "expected": 28,
+      "hidden": false
+    },
+    {
+      "args": [
+        3,
+        2
+      ],
+      "expected": 3,
+      "hidden": false
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        1,
+        100
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        1
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 2,
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        100
+      ],
+      "expected": 100,
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        2
+      ],
+      "expected": 100,
+      "hidden": true
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "expected": 6,
+      "hidden": true
+    },
+    {
+      "args": [
+        7,
+        3
+      ],
+      "expected": 28,
+      "hidden": true
+    },
+    {
+      "args": [
+        2,
+        7
+      ],
+      "expected": 7,
+      "hidden": true
+    },
+    {
+      "args": [
+        10,
+        10
+      ],
+      "expected": 48620,
+      "hidden": true
+    },
+    {
+      "args": [
+        4,
+        5
+      ],
+      "expected": 35,
+      "hidden": true
+    },
+    {
+      "args": [
+        5,
+        4
+      ],
+      "expected": 35,
+      "hidden": true
+    },
+    {
+      "args": [
+        13,
+        23
+      ],
+      "expected": 548354040,
+      "hidden": true
+    },
+    {
+      "args": [
+        23,
+        13
+      ],
+      "expected": 548354040,
+      "hidden": true
+    },
+    {
+      "args": [
+        17,
+        17
+      ],
+      "expected": 601080390,
+      "hidden": true
+    },
+    {
+      "args": [
+        16,
+        18
+      ],
+      "expected": 565722720,
+      "hidden": true
+    },
+    {
+      "args": [
+        3,
+        100
+      ],
+      "expected": 5050,
+      "hidden": true
+    },
+    {
+      "args": [
+        100,
+        3
+      ],
+      "expected": 5050,
+      "hidden": true
+    },
+    {
+      "args": [
+        7,
+        77
+      ],
+      "expected": 350161812,
+      "hidden": true
+    },
+    {
+      "args": [
+        29,
+        10
+      ],
+      "expected": 124403620,
+      "hidden": true
+    },
+    {
+      "args": [
+        97,
+        7
+      ],
+      "expected": 1346548665,
+      "hidden": true
+    }
+  ]
+}

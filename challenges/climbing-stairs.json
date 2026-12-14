@@ -1,0 +1,165 @@
+{
+  "id": 70,
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "description": [
+    "You are at the bottom of a staircase, and reaching the top takes exactly `n` steps.",
+    "On every move you may go up either `1` step or `2` steps. Count how many **distinct** sequences of moves bring you to the top."
+  ],
+  "examples": [
+    {
+      "input": "n = 2",
+      "output": "2",
+      "explanation": "Two sequences reach the top:\n1. `1` step, then `1` step\n2. one move of `2` steps"
+    },
+    {
+      "input": "n = 3",
+      "output": "3",
+      "explanation": "Three sequences reach the top:\n1. `1` + `1` + `1`\n2. `1` + `2`\n3. `2` + `1`"
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 45`"
+  ],
+  "function": "climbStairs",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        2
+      ],
+      "expected": 2,
+      "hidden": false
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 3,
+      "hidden": false
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": 5,
+      "hidden": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 8,
+      "hidden": true
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 13,
+      "hidden": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 21,
+      "hidden": true
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 89,
+      "hidden": true
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": 233,
+      "hidden": true
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": 987,
+      "hidden": true
+    },
+    {
+      "args": [
+        20
+      ],
+      "expected": 10946,
+      "hidden": true
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": 121393,
+      "hidden": true
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": 1346269,
+      "hidden": true
+    },
+    {
+      "args": [
+        32
+      ],
+      "expected": 3524578,
+      "hidden": true
+    },
+    {
+      "args": [
+        35
+      ],
+      "expected": 14930352,
+      "hidden": true
+    },
+    {
+      "args": [
+        38
+      ],
+      "expected": 63245986,
+      "hidden": true
+    },
+    {
+      "args": [
+        43
+      ],
+      "expected": 701408733,
+      "hidden": true
+    },
+    {
+      "args": [
+        44
+      ],
+      "expected": 1134903170,
+      "hidden": true
+    },
+    {
+      "args": [
+        45
+      ],
+      "expected": 1836311903,
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": 953,
+  "title": "Verifying An Alien Dictionary",
+  "difficulty": "Easy",
+  "description": [
+    "An alien language is written with the same lowercase English letters we use, but its alphabet puts them in a different sequence. The string `order` lists all 26 letters in the alien alphabet's sequence: it is some permutation of the lowercase English letters.",
+    "Given an array `words` written in this alien language, return `true` if the words appear in **lexicographically sorted** order under the alien alphabet, and `false` otherwise.",
+    "Two words are compared at the first position where their letters differ: the word whose letter comes earlier in `order` goes first. If one word runs out of letters before any difference is found (it is a prefix of the other), the **shorter** word must come first. Equal words may appear next to each other."
+  ],
+  "examples": [
+    {
+      "input": "words = [\"hello\",\"leetcode\"], order = \"hlabcdefgijkmnopqrstuvwxyz\"",
+      "output": "true",
+      "explanation": "The first letters already differ: `'h'` is placed before `'l'` in `order`, so `\"hello\"` correctly comes before `\"leetcode\"`."
+    },
+    {
+      "input": "words = [\"word\",\"world\",\"row\"], order = \"worldabcefghijkmnpqstuvxyz\"",
+      "output": "false",
+      "explanation": "`\"word\"` and `\"world\"` share `\"wor\"`; at index `3` they have `'d'` and `'l'`. In `order`, `'l'` comes before `'d'`, so `\"world\"` should be listed before `\"word\"`."
+    },
+    {
+      "input": "words = [\"apple\",\"app\"], order = \"abcdefghijklmnopqrstuvwxyz\"",
+      "output": "false",
+      "explanation": "The first three letters match and `\"app\"` then ends. A word that is a prefix of another must come first, but here the longer `\"apple\"` is listed before it."
+    }
+  ],
+  "constraints": [
+    "`1 <= words.length <= 100`",
+    "`1 <= words[i].length <= 20`",
+    "`order.length == 26`",
+    "Every character of `words[i]` and of `order` is a lowercase English letter."
+  ],
+  "function": "isAlienSorted",
+  "params": [
+    "words",
+    "order"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def isAlienSorted(self, words: List[str], order: str) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[["hello","leetcode"],"hlabcdefgijkmnopqrstuvwxyz"],"expected":true,"hidden":false},
+    {"args":[["word","world","row"],"worldabcefghijkmnpqstuvxyz"],"expected":false,"hidden":false},
+    {"args":[["apple","app"],"abcdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":false},
+    {"args":[["a"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["zzzzzzzzzzzzzzzzzzzz"],"krljtugvoqdzfpesxbcyniwmha"],"expected":true,"hidden":true},
+    {"args":[["app","apple"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["apple","apple"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["a","a","a"],"efriyzaxuwtvhmkcgqjnplbdso"],"expected":true,"hidden":true},
+    {"args":[["b","a"],"abcdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["b","a"],"bacdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["abc","ab"],"zyxwvutsrqponmlkjihgfedcba"],"expected":false,"hidden":true},
+    {"args":[["ab","abc"],"zyxwvutsrqponmlkjihgfedcba"],"expected":true,"hidden":true},
+    {"args":[["kuvp","q"],"ngxlkthsjuoqcpavbfdermiywz"],"expected":true,"hidden":true},
+    {"args":[["hello","hello","leetcode","l"],"hlabcdefgijkmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["zebra","zeb","zebras"],"abcdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["aa","ab","ba","bb"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["aa","ab","ba","bb"],"bacdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["abcdefghijklmnopqrst","abcdefghijklmnopqrsu"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["abcdefghijklmnopqrsu","abcdefghijklmnopqrst"],"abcdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["aaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaa"],"abcdefghijklmnopqrstuvwxyz"],"expected":false,"hidden":true},
+    {"args":[["aaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaa"],"abcdefghijklmnopqrstuvwxyz"],"expected":true,"hidden":true},
+    {"args":[["b","b","b","bbbac","bbcbc","bca","bca","c","cbab","cac","ab","aba"],"qogsrbudhwjzkvlicfetaxpymn"],"expected":true,"hidden":true},
+    {"args":[["bc","baccc","bacaa","baa","cbc","cc","ca","ca","a","accc","acca","acca"],"uymdwsqzbrthvilcjkegofanxp"],"expected":true,"hidden":true},
+    {"args":[["cc","cac","caac","cb","cbaba","a","acac","ab","bc","bca","bca","bacac"],"zkxiyceoparhudlswvgjqtmfbn"],"expected":true,"hidden":true},
+    {"args":[["a","aa","a","cbc","ccb","bc","bc","c"],"brhlmvtgjudwfxcezpnoaqyisk"],"expected":false,"hidden":true},
+    {"args":[["aa","acb","cc","ab","cb","bc","c","ab"],"lgvzxpsbqokuahriycetdwfjmn"],"expected":false,"hidden":true},
+    {"args":[["a","aaadbcaaaaacbd","aadaaadccb","aadaaddaacdadcbd","aadaabbccbbdb","aadaccbcbcbaddcdd","aadcd","aacabab","aacdadacdbaadcddacdd","aacbbccddaab","aaccbadabcabcda","adaabdbaaaadccbaabad","abacd","abacbbbccabbbcdcbac","abddddccdd","abddccacaba","abbadadbd","abbbdcdbdbbccbbd","abbcd","acabdabbdd","acdadbdabcacacc","acdbbadacdbddbdd","acdcbccadcdb","acbbaadbdbbadbdbb","acbc","accbc","d","dad","dad","dadbabbb","dabccabdcacbddd","ddaacabca","ddacbb","dddda","dddbddcdaccc","ddbaaacadda","ddbacdcdbb","ddbdddccbddcda","ddbba","ddbbdbddbd","ddc","ddcacdbbbcbcbd","ddccd","dbacbbbbdbcbdbb","dbdabcbbd","dbdaca","dbdbdbdbabbac","dbdbcdbbbcadddbccab","dbbaaabdabdcbd","dbbadaddadddccd","dbbbaca","dbccbcaabddbc","dbcccaaa","dcabddacccbadbcd","dcabdcbccbdcabdaa","dcacddbacbccdabd","dcddbacdcbdad","dcdcadd","baddacdbbabbcabdcd","baddbcbdb","badcacbccbbcbdbccbbc","babcaacdadabccbdd","bacacddbb","bdadbcb","bdadcbacbbdbdbdb","bdabbdbd","bdbdadaacdbdd","bdbcbacb","bdcacabcbcbbdadbbddc","bb","bbaadcbb","bbbaad","bbcddcdaada","bcaaaaabcabaaa","bcaabbcbdcbaacdab","bcbddbbccbbdab","bccdcddabadaaabad","bccbaacdacdddba","c","ca","cadccddccacddcaadbc","cab","caccbdaadbacbbaaa","cd","cdcdcbbadacbad","cbaaaaccdbcbbacdbcca","cbdabacdacdacacd","cbdbdbdca","cbdbcccdddbcabbcdcd","cbbbcbbabadcabbdddcb","cbbcacbdabbabddc","cbcdacacabcbabbdbbbb","cbcdcbca","cbccabcdabdbc","ccadbadabdbbdcb","ccdadbccbbcbda","ccddbadbabdcba","ccdcdcc","ccbdadcddbdccbbaddd","cccbdddbdba"],"pzrjogamtdsiuhwqbvekcfxnly"],"expected":true,"hidden":true},
+    {"args":[["ozcagaulvxrxvihbxkct","ozxxuvxhugjecpulmpof","owcewcfhjugphlqhliet","otdtqioluxcglbiqnvzl","ourqhpunndbfkxbsmuqw","ojxgrwajsjlbxynjzftj","gifsfnwclpbzajxcnowr","gvhodediepzzfubpitzn","gxwsczbmzasipuqmgqsa","gklhvfxkkxihdzwrtwwu","zyvjreqovlccubryrrue","zmvdkzoxqtvszlgysudt","zsaklcsooluzjwdbvabo","zkklpfmxklyqthqvwdop","zbkaknfslmbmdeuolzsq","wasouozovkcvdhjdspsf","wfbvupcqsjfrproenstb","wxxwlbbzdfzqsabaewej","awtyjrsgjictzfsltxie","aylhoicymksggmnvvjwa","axdfzawawxlytrscuamp","iaejjvbqxgexzkgicpbw","iifbshufxuuwaghuhqdy","iyvstfgqktqakrqlhxco","iuifhkvpougddqehcxzb","iucocpeubeouppuocgeu","isfsspnwkpdgjaakctqf","idholegonsjvarnaovde","yaxvpjgrqfckhkgfcevh","yvihyxewrgohwmybqosd","yjzagcalyknlyntpwuxv","cxctaxdfyeqtdzrdredb","libmbgzgiboygqwzbnbz","lpqgxvrsaxquarkqpkuq","lbmfhwtknmtrqmzvyznj","fggezqwpsclqhumgbemi","fwakdvqwqjjlwvhmjcrj","fwtgjkvbdqzrkboneucs","fikwcgkqjtmapbebryza","flncabsbswoptpatjaez","fxkuokptzndkgnlolbey","fbdygyxqjoeabzwxvovu","ecobokcputyqxwwufbps","efzkrhlovzyxdmwlvxro","excfrxclpubbrveiztyn","esiadhkwjzgmvhmvgccv","esnnjlnmohlvguibyprb","tgnwlxprmgjpirzlackk","tacpkczqkfzgowwgsobf","tijvpddjoqkacartpzdi","tcxsmxvkgmbgsshlhgkg","tvbesbbmxckejmyawzyw","vwzduamrjpuijrzewxjg","veedgzdepzeglhwbkoxf","vdxwnysyjxdheyjrirag","vpxtfsrogosciiznupmn","vrtnqecdqvrofsvltwew","moifjdygfceullrmrcos","mopistmousfsdffmptjg","mcikgylmyhafdqopjnvp","mvpjsrmdnzpasjzykfdz","mszthfxspsqmsmgrsahs","mjxdegfnpifluuwuvozu","qyzvcstpfycyszgszjlb","qjzbvotomajoqikgbmse","xyutehvqhpbhrsqybwmy","xyvxhfutjggtyiezsilo","xvktokvbwhhopghexxcc","xhkhhrblohubvbnzowtp","swtuvmtioiaxkprlwzfb","snfzaavhnnlsfkumetxw","hzcrajkvnjqryolwwkcc","hkegzitmtrtyelxeepnb","nwcsjoyhdtuslqqryjuv","nshrfomxrfgkxabguohl","kvxqrrblfstglhpwmqxg","ksvmxclgyzqxzvdedlwm","jazwifenpxlgfudaxcjj","doageaqfnzmmisibvfnz","doygpwosagcqgtewfccn","dgytdwksamjqfozpeuhe","dawiwukedwupqxiipamb","ditzqryhcfuprlhjyzpn","dvxsetnskoxdkudidjmv","dvkomxrephzhalvizazo","dhnwmvsjdxeuturnphav","posexwngzmwcsxnuatoo","pgvclvdwjyssfwlaplvj","pzcdnpmwekdkboyejwxu","pcgdimjldborzgjbxric","ptnbczjxruypnhqyqkds","pdrnydmqpdaeecqzegtu","bgkjisubyaagcdbjiqln","bwhntxwfwwypziodhbbx","blgvzcgzrrhdsbeeiaqh","ripabtybusjxavqrmbdf","revrxpnqpzeqwwfsmues","rsuxjfgtlyfjdhmzumbw","ruglmvirbcvifwxtyhld","rbhtmrhjbeoujqmcdixr"],"ogzwaiyclfetuvmqxshnkjdpbr"],"expected":false,"hidden":true},
+    {"args":[["fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrm","fjjfcgceaeoiiyntgrmt","fjjfcgceaeoiiyntgrmj","fjjfcgceaeoiiyntgrmn","fjjfcgceaeoiiyntgrmw","fjjfcgceaeoiiyntgrmr","fjjfcgceaeoiiyntgrmy","fjjfcgceaeoiiyntgrmf","fjjfcgceaeoiiyntgrml","fjjfcgceaeoiiyntgrmg","fjjfcgceaeoiiyntgrmu","fjjfcgceaeoiiyntgrmx","fjjfcgceaeoiiyntgrmq","fjjfcgceaeoiiyntgrmb","fjjfcgceaeoiiyntgrme","fjjfcgceaeoiiyntgrmz","fjjfcgceaeoiiyntgrmv","fjjfcgceaeoiiyntgrms","fjjfcgceaeoiiyntgrmd","fjjfcgceaeoiiyntgrmp","fjjfcgceaeoiiyntgrmi","fjjfcgceaeoiiyntgrmk","fjjfcgceaeoiiyntgrmh","fjjfcgceaeoiiyntgrmm","fjjfcgceaeoiiyntgrmc","fjjfcgceaeoiiyntgrma","fjjfcgceaeoiiyntgrmo"],"tjnwryflguxqbezvsdpikhmcao"],"expected":true,"hidden":true},
+    {"args":[["jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqow","jubbzwtdnzqfmfadqown","jubbzwtdnzqfmfadqowe","jubbzwtdnzqfmfadqowx","jubbzwtdnzqfmfadqoww","jubbzwtdnzqfmfadqowt","jubbzwtdnzqfmfadqowh","jubbzwtdnzqfmfadqowv","jubbzwtdnzqfmfadqowc","jubbzwtdnzqfmfadqowd","jubbzwtdnzqfmfadqowz","jubbzwtdnzqfmfadqowu","jubbzwtdnzqfmfadqowq","jubbzwtdnzqfmfadqowa","jubbzwtdnzqfmfadqowi","jubbzwtdnzqfmfadqows","jubbzwtdnzqfmfadqowm","jubbzwtdnzqfmfadqowj","jubbzwtdnzqfmfadqowp","jubbzwtdnzqfmfadqowf","jubbzwtdnzqfmfadqowk","jubbzwtdnzqfmfadqowb","jubbzwtdnzqfmfadqowg","jubbzwtdnzqfmfadqowr","jubbzwtdnzqfmfadqowl","jubbzwtdnzqfmfadqowy","jubbzwtdnzqfmfadqow"],"nexwthvcdzuqaismjpfkbgrlyo"],"expected":false,"hidden":true}
+  ]
+}

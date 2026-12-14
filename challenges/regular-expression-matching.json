@@ -1,0 +1,315 @@
+{
+  "id": 10,
+  "title": "Regular Expression Matching",
+  "difficulty": "Hard",
+  "description": [
+    "You are given a text string `s` and a pattern `p`. Build a simple regular expression matcher that understands two special symbols, `'.'` and `'*'`:",
+    "- `'.'` stands for any one character.\n- `'*'` stands for zero or more repetitions of the element written just before it.",
+    "The pattern must match **all** of `s`, from the first character to the last, not just some part of it. Return `true` if it does and `false` otherwise."
+  ],
+  "examples": [
+    {
+      "input": "s = \"aa\", p = \"a\"",
+      "output": "false",
+      "explanation": "The pattern `\"a\"` covers a single `'a'`, so it cannot account for the whole string `\"aa\"`."
+    },
+    {
+      "input": "s = \"aa\", p = \"a*\"",
+      "output": "true",
+      "explanation": "`'*'` lets the `'a'` in front of it appear any number of times; using it twice gives exactly `\"aa\"`."
+    },
+    {
+      "input": "s = \"ab\", p = \".*\"",
+      "output": "true",
+      "explanation": "`\".*\"` means any character, repeated zero or more times, so it can produce `\"ab\"`."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 20`",
+    "`1 <= p.length <= 20`",
+    "`s` is made of lowercase English letters only.",
+    "`p` is made of lowercase English letters, `'.'` and `'*'` only.",
+    "Every `'*'` in `p` is guaranteed to have a valid character right before it that it can repeat."
+  ],
+  "function": "isMatch",
+  "params": [
+    "s",
+    "p"
+  ],
+  "starterCode": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        "aa",
+        "a"
+      ],
+      "expected": false,
+      "hidden": false
+    },
+    {
+      "args": [
+        "aa",
+        "a*"
+      ],
+      "expected": true,
+      "hidden": false
+    },
+    {
+      "args": [
+        "ab",
+        ".*"
+      ],
+      "expected": true,
+      "hidden": false
+    },
+    {
+      "args": [
+        "a",
+        "a"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "a",
+        "."
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "ab",
+        "a*b*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "b",
+        "a*"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "a",
+        "ab*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aaa",
+        "a*a"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aaa",
+        "ab*a*c*a"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aab",
+        "c*a*b"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "mississippi",
+        "mis*is*p*."
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "mississippi",
+        "mis*is*ip*."
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "ab",
+        ".*c"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "abc",
+        ".*c"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "a",
+        ".*..a*"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aa",
+        "a*a*a*a*a*a*a*a*a*b"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aaaaaaaaaaaaaaaaaaab",
+        "a*a*a*a*a*a*a*a*a*c"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaa",
+        "a*a*a*a*a*a*a*a*a*a*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "zzzzzzzzzzzzzzzzzzzz",
+        "...................."
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "zzzzzzzzzzzzzzzzzzzz",
+        "..................."
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "abcd",
+        "d*"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "bbbba",
+        ".*a*a"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "ab",
+        ".*.."
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aasdfasdfasdfasdfas",
+        "aasdf.*asdf.*sdf.*s"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "abcdefghijklmnopqrst",
+        "abcdefghijklmnopqrst"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "a",
+        "a*a*a*a*a*a*a*a*a*a*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "abbaabbbaabbaabababb",
+        "b*.*a.*ba.*.*a*ba*.*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "bbbaabaabaabbabaaaba",
+        ".*baa*a*abb..*.a*b*."
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "bbaaaabaaabbaaaaaaaa",
+        ".*a..*aa.*b*bb.*a*b*"
+      ],
+      "expected": true,
+      "hidden": true
+    },
+    {
+      "args": [
+        "baababaaabbabbaaaaaa",
+        "a*.ab.*b*b*.*bb.a*.*"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "abbabbabbbabbaababab",
+        ".a.*ab*.*..a*bb*.*.*"
+      ],
+      "expected": false,
+      "hidden": true
+    },
+    {
+      "args": [
+        "aaababbaaaaabbaaabaa",
+        "b*a*ba*b*a*b.a*b*ab*"
+      ],
+      "expected": false,
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": 27,
+  "title": "Remove Element",
+  "difficulty": "Easy",
+  "description": [
+    "You are given an integer array `nums` and an integer `val`. Delete every occurrence of `val` from `nums` **in-place**. The remaining elements may end up in any order. Then return the count of elements in `nums` that differ from `val`.",
+    "Let that count be `k`. For your answer to be accepted, you must:",
+    "Rearrange `nums` so that its first `k` positions contain exactly the elements that are not equal to `val`. Whatever sits in `nums` after those first `k` positions, and the length of `nums` itself, does not matter.",
+    "Return `k`.",
+    "**How it is judged:** your function is called with `nums` and `val`. The returned `k` must equal the number of elements not equal to `val`, and the first `k` elements of `nums`, once sorted, must match the expected remaining values sorted. If both hold, the answer is accepted."
+  ],
+  "examples": [
+    {
+      "input": "nums = [3,2,2,3], val = 3",
+      "output": "2, nums = [2,2,_,_]",
+      "explanation": "Two elements differ from `3`, so the function returns `k = 2` and the first two positions of `nums` both hold `2`. The positions marked `_` can hold anything."
+    },
+    {
+      "input": "nums = [0,1,2,2,3,0,4,2], val = 2",
+      "output": "5, nums = [0,1,4,0,3,_,_,_]",
+      "explanation": "Five elements differ from `2`, so the function returns `k = 5`. The first five positions must hold `0`, `0`, `1`, `3` and `4`, in any order; the positions marked `_` are ignored."
+    }
+  ],
+  "constraints": [
+    "`0 <= nums.length <= 100`",
+    "`0 <= nums[i] <= 50`",
+    "`0 <= val <= 100`"
+  ],
+  "function": "removeElement",
+  "params": [
+    "nums",
+    "val"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def removeElement(self, nums: List[int], val: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "driver": "def run(ns, method, args):\n    nums, val = args\n    if method is None:\n        raise NameError(\"Define class Solution with method removeElement\")\n    n = len(nums)\n    k = method(nums, val)\n    if not isinstance(k, int) or isinstance(k, bool):\n        raise TypeError(\"removeElement must return an int k, got %r\" % (k,))\n    if k < 0 or k > len(nums):\n        raise ValueError(\"k = %d is outside 0..%d (the length of nums)\" % (k, len(nums)))\n    # the judge checks k and the first k elements of nums, in any order\n    return [k, sorted(nums[:k])]\n",
+  "testcases": [
+    {"args":[[3,2,2,3],3],"expected":[2,[2,2]],"hidden":false},
+    {"args":[[0,1,2,2,3,0,4,2],2],"expected":[5,[0,0,1,3,4]],"hidden":false},
+    {"args":[[],0],"expected":[0,[]],"hidden":true},
+    {"args":[[],100],"expected":[0,[]],"hidden":true},
+    {"args":[[1],1],"expected":[0,[]],"hidden":true},
+    {"args":[[1],2],"expected":[1,[1]],"hidden":true},
+    {"args":[[0],0],"expected":[0,[]],"hidden":true},
+    {"args":[[50],50],"expected":[0,[]],"hidden":true},
+    {"args":[[4,4,4,4],4],"expected":[0,[]],"hidden":true},
+    {"args":[[4,4,4,4],5],"expected":[4,[4,4,4,4]],"hidden":true},
+    {"args":[[1,2,3,4,5],1],"expected":[4,[2,3,4,5]],"hidden":true},
+    {"args":[[1,2,3,4,5],5],"expected":[4,[1,2,3,4]],"hidden":true},
+    {"args":[[2,2,3],2],"expected":[1,[3]],"hidden":true},
+    {"args":[[3,2,2],2],"expected":[1,[3]],"hidden":true},
+    {"args":[[1,2,2,1,2],2],"expected":[2,[1,1]],"hidden":true},
+    {"args":[[0,0,1,0],0],"expected":[1,[1]],"hidden":true},
+    {"args":[[2,3,3],3],"expected":[1,[2]],"hidden":true},
+    {"args":[[3,3,2],3],"expected":[1,[2]],"hidden":true},
+    {"args":[[5,1,5,1,5],5],"expected":[2,[1,1]],"hidden":true},
+    {"args":[[1,2,3],100],"expected":[3,[1,2,3]],"hidden":true},
+    {"args":[[50,0,50,0],50],"expected":[2,[0,0]],"hidden":true},
+    {"args":[[4,5],4],"expected":[1,[5]],"hidden":true},
+    {"args":[[4,5],5],"expected":[1,[4]],"hidden":true},
+    {"args":[[41,30,44,17,18,12,4,4,16,34,21,16,23,25,11,15,15,31,4,46,40,36,41,5,39,27,49,26,47,3,42,28,22,0,41,30,16,8,39,21,39,41,14,45,33,9,6,25,48,19,47,50,2,49,43,33,5,10,29,45,9,16,34,3,11,41,0,28,49,9,22,36,36,26,4,19,28,29,22,0,23,10,50,16,11,30,22,33,3,33,15,10,13,48,47,31,35,5,21,21],7],"expected":[100,[0,0,0,2,3,3,3,4,4,4,4,5,5,5,6,8,9,9,9,10,10,10,11,11,11,12,13,14,15,15,15,16,16,16,16,16,17,18,19,19,21,21,21,21,22,22,22,22,23,23,25,25,26,26,27,28,28,28,29,29,30,30,30,31,31,33,33,33,33,34,34,35,36,36,36,39,39,39,40,41,41,41,41,41,42,43,44,45,45,46,47,47,47,48,48,49,49,49,50,50]],"hidden":true},
+    {"args":[[3,9,3,3,3,3,3,3,9,9,3,3,3,3,3,9,3,3,3,3,3,3,3,3,9,9,9,3,3,3,3,3,3,9,3,3,9,3,3,3,3,3,3,3,3,3,9,9,3,3,3,3,3,9,3,3,9,3,9,3,3,3,3,3,3,3,9,3,3,9,3,3,3,3,3,9,3,3,3,3,3,3,9,3,9,3,3,3,3,3,9,3,3,3,9,3,3,3,3,3],3],"expected":[21,[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9]],"hidden":true},
+    {"args":[[2,0,2,1,1,1,1,0,0,2,0,2,2,0,2,2,0,0,2,1,2,0,1,0,2,2,0,1,2,2,1,2,1,2,2,2,1,1,2,0,1,1,1,2,1,1,1,0,2,2,0,2,2,2,2,0,0,2,1,0,1,2,1,2,0,1,1,1,1,1,0,0,0,2,1,2,0,0,1,0,1,0,0,0,0,1,2,2,2,1,2,1,1,2,0,0,2,0,1,2],0],"expected":[70,[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"hidden":true},
+    {"args":[[50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50],50],"expected":[0,[]],"hidden":true}
+  ]
+}

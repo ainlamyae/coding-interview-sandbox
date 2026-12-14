@@ -50,34 +50,56 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=1.2">
 </head>
 <body>
 <div id="gate">
-  <div id="rules" class="gatebox">
-    <h2>Assessment Rules and Agreement</h2>
-    <p>This technical assessment evaluates your own problem-solving and programming skills. By proceeding, you acknowledge and agree to the following:</p>
-    <ul>
-      <li>You will not use artificial intelligence tools or assistants in any form.</li>
-      <li>You will not use autocomplete, code-completion or code-generation tools.</li>
-      <li>You will not copy solutions from the internet, notes or any other source.</li>
-      <li>You will not receive assistance from any other person, in person or remotely.</li>
-      <li>All code you submit will be entirely your own work, and you will act with integrity throughout the assessment.</li>
-    </ul>
-    <p class="hint">The assessment will open in full-screen mode once you confirm.</p>
-    <button class="btn primary big" id="confirmBtn">I Agree and Begin</button>
+  <div id="modeBox" class="gatebox" hidden>
+    <div class="box-head"><h2>Choose a Mode</h2><span class="spacer"></span><button class="btn primary" id="modeBtn" disabled>Continue</button></div>
+    <div class="box-body center">
+      <div class="dial">
+        <button class="dial-label">Off</button>
+        <button class="dial-label">Code Assessment</button>
+        <button class="dial-label">Code Practice</button>
+        <div id="knob" role="slider" tabindex="0" aria-label="Mode" aria-valuemin="0" aria-valuemax="2"><span class="knob-mark"></span></div>
+      </div>
+    </div>
   </div>
-  <div id="wheelBox" hidden>
-    <canvas id="wheel" width="520" height="520" aria-label="Challenge wheel"></canvas>
-    <div id="wheelPointer"></div>
-    <div id="wheelResult" aria-live="polite"></div>
+  <div id="practiceBox" class="gatebox" hidden>
+    <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Roadmap</h2></div>
+    <div class="box-body center">
+      <svg id="roadmap" role="group" aria-label="NeetCode 250 roadmap: categories in the order to learn them"></svg>
+    </div>
   </div>
-  <div id="countdown" hidden></div>
+  <div id="categoryBox" class="gatebox" hidden>
+    <div class="box-head"><a class="btn ghost back" href="?page=code-practice">← Back</a><h2 id="categoryTitle"></h2><span class="spacer"></span><span class="hint" id="categorySummary"></span></div>
+    <div class="problem-list"><table id="problemList"></table></div>
+  </div>
+  <div id="rules" class="gatebox" hidden>
+    <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Code Assessment Rules and Agreement</h2><span class="spacer"></span><button class="btn primary" id="confirmBtn">I Agree and Begin</button></div>
+    <div class="box-body">
+      <p>This assessment evaluates your own problem-solving and programming skills. By continuing, you agree that:</p>
+      <ul>
+        <li>You will not use AI assistants, autocomplete or code-generation tools.</li>
+        <li>You will not copy solutions from any source or get help from anyone, in person or remotely.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="wheelBox" class="gatebox" hidden>
+    <div class="box-head"><a class="btn ghost back" id="wheelBack" href="?page=code-rules">← Back</a><h2>Challenge Selection</h2><span class="spacer"></span><button class="btn primary" id="beginBtn" disabled>Begin</button></div>
+    <div class="box-body center">
+      <div class="wheel-wrap">
+        <canvas id="wheel" width="520" height="520" aria-label="Challenge wheel"></canvas>
+        <div id="wheelPointer"></div>
+      </div>
+      <div id="wheelResult" aria-live="polite"></div>
+    </div>
+  </div>
 </div>
 
 <main id="main">
   <section class="panel" id="left">
-    <div class="tabs"><button class="tab active">Description</button></div>
+    <div class="tabs"><a class="btn ghost back" id="problemBack" href="?page=code-practice" hidden>← Back</a><button class="tab active">Description</button></div>
     <div class="scroll" id="desc"></div>
   </section>
   <div class="gutter v" id="gv"></div>
@@ -117,7 +139,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script src="assets/js/wheel.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/wheel.js?v=1.2"></script>
+<script src="assets/js/dial.js?v=1.2"></script>
+<script src="assets/js/roadmap.js?v=1.2"></script>
+<script src="assets/js/app.js?v=1.2"></script>
 </body>
 </html>

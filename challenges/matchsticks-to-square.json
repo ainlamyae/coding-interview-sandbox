@@ -1,0 +1,69 @@
+{
+  "id": 473,
+  "title": "Matchsticks to Square",
+  "difficulty": "Medium",
+  "description": [
+    "You have an integer array `matchsticks` in which `matchsticks[i]` is the length of the `i`-th matchstick. Decide whether **all** of the matchsticks can be arranged into one square.",
+    "Matchsticks may be placed end to end to make a side, but no matchstick may be broken, and every matchstick has to be used **exactly once**.",
+    "Return `true` when such a square can be built, and `false` when it cannot."
+  ],
+  "examples": [
+    {
+      "input": "matchsticks = [1,1,2,2,2]",
+      "output": "true",
+      "explanation": "The sticks build a square whose sides have length 2: the two sticks of length 1 together make one side, and each stick of length 2 is a side by itself."
+    },
+    {
+      "input": "matchsticks = [3,3,3,3,4]",
+      "output": "false",
+      "explanation": "The total length is 16, so each side would need length 4, but the four sticks of length 3 can never be combined into sides of length 4. No square is possible."
+    }
+  ],
+  "constraints": [
+    "`1 <= matchsticks.length <= 15`",
+    "`1 <= matchsticks[i] <= 10^8`"
+  ],
+  "function": "makesquare",
+  "params": [
+    "matchsticks"
+  ],
+  "starterCode": "from typing import List\n\n\nclass Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[[1,1,2,2,2]],"expected":true,"hidden":false},
+    {"args":[[3,3,3,3,4]],"expected":false,"hidden":false},
+    {"args":[[1]],"expected":false,"hidden":true},
+    {"args":[[5]],"expected":false,"hidden":true},
+    {"args":[[1,1,1]],"expected":false,"hidden":true},
+    {"args":[[1,1,1,1]],"expected":true,"hidden":true},
+    {"args":[[2,2,2,2]],"expected":true,"hidden":true},
+    {"args":[[1,1,1,1,1]],"expected":false,"hidden":true},
+    {"args":[[1,1,1,1,1,1,1,1]],"expected":true,"hidden":true},
+    {"args":[[100000000,100000000,100000000,100000000]],"expected":true,"hidden":true},
+    {"args":[[100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000]],"expected":false,"hidden":true},
+    {"args":[[100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000,100000000]],"expected":true,"hidden":true},
+    {"args":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],"expected":false,"hidden":true},
+    {"args":[[1,1,1,1,1,1,1,1,1,1,1,1]],"expected":true,"hidden":true},
+    {"args":[[6,1,1,1,1,1,1]],"expected":false,"hidden":true},
+    {"args":[[3,1,1,1,1,1]],"expected":false,"hidden":true},
+    {"args":[[5,5,5,5,4,4,4,4,3,3,3,3]],"expected":true,"hidden":true},
+    {"args":[[4,4,4,4,4,4,3,3,3,3,3,3]],"expected":false,"hidden":true},
+    {"args":[[1,2,3,4,5,6,7,8,9,10,5,4,3,2,1]],"expected":false,"hidden":true},
+    {"args":[[2,2,2,2,2,6]],"expected":false,"hidden":true},
+    {"args":[[10,6,5,5,5,3,3,3,2,2,2,2]],"expected":true,"hidden":true},
+    {"args":[[1,1,2,2,2,2]],"expected":false,"hidden":true},
+    {"args":[[5,5,5,5,16,4,4,4,4,4,3,3,3,3]],"expected":false,"hidden":true},
+    {"args":[[12,12,12,12,12,12,12,12,12,12,12,12,12,12,60]],"expected":false,"hidden":true},
+    {"args":[[1,2,4,1,4,4]],"expected":true,"hidden":true},
+    {"args":[[3,16,16,16,13,9,23,30,2]],"expected":true,"hidden":true},
+    {"args":[[176,205,963,342,399,141,194,381,90,57,582,294,28]],"expected":true,"hidden":true},
+    {"args":[[280832,12263,219362,3229,59390,31997,282535,95285,25848,198673,448808,17673,155899,587034]],"expected":true,"hidden":true},
+    {"args":[[2,15,2,4,16,9,18,6]],"expected":false,"hidden":true},
+    {"args":[[37,33,41,109,58,56,108,10,28,30,39,3]],"expected":false,"hidden":true},
+    {"args":[[7356,7313,4847,15012,1218,3942,187,1203,27103,6857,19276,12849,9572,6579,9358]],"expected":false,"hidden":true},
+    {"args":[[533357,814359,88606,833618,1729882,7034393,943762,222473,3368825,829978,2619790,2149107,2643924,7691899,245459]],"expected":true,"hidden":true},
+    {"args":[[65072411,58112984,58420208,46424946,77263254,85648810,78822363,38986363,15455574,77445613,51956528,4804921,52516957,99859502,98623660]],"expected":false,"hidden":true},
+    {"args":[[1400814,3638241,2936785,1439422,3551431,60128,567717,2096467,570132,1716947,559540,953036,615915,6442,2314059]],"expected":false,"hidden":true},
+    {"args":[[18595840,36480974,39500864,96461011,7425177,53704397,385208,46814669,10145478,7817627,4365755,11984634,33001068,12451506,6709836]],"expected":true,"hidden":true}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": 13,
+  "title": "Roman to Integer",
+  "difficulty": "Easy",
+  "description": [
+    "Roman numerals use seven symbols, each worth a fixed amount:",
+    "- `I` = 1\n- `V` = 5\n- `X` = 10\n- `L` = 50\n- `C` = 100\n- `D` = 500\n- `M` = 1000",
+    "A numeral is normally written with its symbols in order from largest to smallest, and its value is the sum of the symbols. For instance, `2` is `II` (two ones), `12` is `XII` (`X` plus `II`), and `27` is `XXVII` (`XX` plus `V` plus `II`).",
+    "There are six exceptions where a smaller symbol is placed **before** a larger one, and then the smaller value is subtracted rather than added:",
+    "- `I` before `V` or `X` gives `4` (`IV`) and `9` (`IX`).\n- `X` before `L` or `C` gives `40` (`XL`) and `90` (`XC`).\n- `C` before `D` or `M` gives `400` (`CD`) and `900` (`CM`).",
+    "Given a string `s` holding a Roman numeral, return the integer it represents."
+  ],
+  "examples": [
+    {
+      "input": "s = \"III\"",
+      "output": "3",
+      "explanation": "Three `I` symbols, each worth 1, add up to 3."
+    },
+    {
+      "input": "s = \"LVIII\"",
+      "output": "58",
+      "explanation": "`L` is 50, `V` is 5 and `III` is 3, for a total of 58."
+    },
+    {
+      "input": "s = \"MCMXCIV\"",
+      "output": "1994",
+      "explanation": "`M` is 1000, `CM` is 900, `XC` is 90 and `IV` is 4, for a total of 1994."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 15`",
+    "Every character of `s` is one of `'I'`, `'V'`, `'X'`, `'L'`, `'C'`, `'D'`, `'M'`.",
+    "`s` is **guaranteed** to be a valid Roman numeral whose value lies in the range `[1, 3999]`."
+  ],
+  "function": "romanToInt",
+  "params": [
+    "s"
+  ],
+  "starterCode": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["III"],"expected":3,"hidden":false},
+    {"args":["LVIII"],"expected":58,"hidden":false},
+    {"args":["MCMXCIV"],"expected":1994,"hidden":false},
+    {"args":["I"],"expected":1,"hidden":true},
+    {"args":["V"],"expected":5,"hidden":true},
+    {"args":["X"],"expected":10,"hidden":true},
+    {"args":["L"],"expected":50,"hidden":true},
+    {"args":["C"],"expected":100,"hidden":true},
+    {"args":["D"],"expected":500,"hidden":true},
+    {"args":["M"],"expected":1000,"hidden":true},
+    {"args":["II"],"expected":2,"hidden":true},
+    {"args":["IV"],"expected":4,"hidden":true},
+    {"args":["IX"],"expected":9,"hidden":true},
+    {"args":["XL"],"expected":40,"hidden":true},
+    {"args":["XC"],"expected":90,"hidden":true},
+    {"args":["CD"],"expected":400,"hidden":true},
+    {"args":["CM"],"expected":900,"hidden":true},
+    {"args":["XIV"],"expected":14,"hidden":true},
+    {"args":["XLIX"],"expected":49,"hidden":true},
+    {"args":["XCIX"],"expected":99,"hidden":true},
+    {"args":["CDXLIV"],"expected":444,"hidden":true},
+    {"args":["CMXCIX"],"expected":999,"hidden":true},
+    {"args":["MMM"],"expected":3000,"hidden":true},
+    {"args":["MMMCMXCIX"],"expected":3999,"hidden":true},
+    {"args":["MMMDCCCLXXXVIII"],"expected":3888,"hidden":true},
+    {"args":["DCCCLXXXVIII"],"expected":888,"hidden":true},
+    {"args":["MCDXCIV"],"expected":1494,"hidden":true},
+    {"args":["MMXXVI"],"expected":2026,"hidden":true},
+    {"args":["CCCXC"],"expected":390,"hidden":true},
+    {"args":["MLXI"],"expected":1061,"hidden":true},
+    {"args":["MCXCI"],"expected":1191,"hidden":true},
+    {"args":["MMDCCCVII"],"expected":2807,"hidden":true},
+    {"args":["MMMDCCXXVI"],"expected":3726,"hidden":true}
+  ]
+}

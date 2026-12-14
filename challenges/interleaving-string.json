@@ -1,0 +1,75 @@
+{
+  "id": 97,
+  "title": "Interleaving String",
+  "difficulty": "Medium",
+  "description": [
+    "You are given three strings `s1`, `s2` and `s3`. Return `true` if `s3` can be built by **interleaving** `s1` and `s2`, and `false` otherwise.",
+    "To interleave two strings `s` and `t`, cut each of them into consecutive non-empty pieces: `s = s1 + s2 + ... + sn` and `t = t1 + t2 + ... + tm`, where the piece counts differ by at most one (`|n - m| <= 1`). The interleaving then alternates pieces from the two strings, starting with either one: `s1 + t1 + s2 + t2 + s3 + t3 + ...` or `t1 + s1 + t2 + s2 + t3 + s3 + ...`.",
+    "**Note:** here `a + b` means the string `a` followed by the string `b`."
+  ],
+  "examples": [
+    {
+      "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+      "output": "true",
+      "explanation": "Cut `s1` into `\"aa\" + \"bc\" + \"c\"` and `s2` into `\"dbbc\" + \"a\"`. Alternating them as `\"aa\" + \"dbbc\" + \"bc\" + \"a\" + \"c\"` produces `\"aadbbcbcac\"`, which equals `s3`."
+    },
+    {
+      "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",
+      "output": "false",
+      "explanation": "No matter how the two strings are cut and alternated, the result never equals `s3`."
+    },
+    {
+      "input": "s1 = \"\", s2 = \"\", s3 = \"\"",
+      "output": "true",
+      "explanation": "Two empty strings interleave to give the empty string, which is exactly `s3`."
+    }
+  ],
+  "constraints": [
+    "`0 <= s1.length, s2.length <= 100`",
+    "`0 <= s3.length <= 200`",
+    "`s1`, `s2` and `s3` contain only lowercase English letters."
+  ],
+  "followUp": "Can you solve it using only `O(s2.length)` extra memory?",
+  "function": "isInterleave",
+  "params": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "starterCode": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":["aabcc","dbbca","aadbbcbcac"],"expected":true,"hidden":false},
+    {"args":["aabcc","dbbca","aadbbbaccc"],"expected":false,"hidden":false},
+    {"args":["","",""],"expected":true,"hidden":false},
+    {"args":["","","a"],"expected":false,"hidden":true},
+    {"args":["a","","a"],"expected":true,"hidden":true},
+    {"args":["","b","b"],"expected":true,"hidden":true},
+    {"args":["a","","b"],"expected":false,"hidden":true},
+    {"args":["a","b","ab"],"expected":true,"hidden":true},
+    {"args":["a","b","ba"],"expected":true,"hidden":true},
+    {"args":["a","b","aa"],"expected":false,"hidden":true},
+    {"args":["abc","","ab"],"expected":false,"hidden":true},
+    {"args":["","","ab"],"expected":false,"hidden":true},
+    {"args":["aa","ab","aaba"],"expected":true,"hidden":true},
+    {"args":["aa","ab","abaa"],"expected":true,"hidden":true},
+    {"args":["ab","ab","aabb"],"expected":true,"hidden":true},
+    {"args":["ab","ab","abba"],"expected":false,"hidden":true},
+    {"args":["aabd","abdc","aabdabcd"],"expected":true,"hidden":true},
+    {"args":["aabd","abdc","aabdbadc"],"expected":false,"hidden":true},
+    {"args":["abc","def","adbecf"],"expected":true,"hidden":true},
+    {"args":["abc","def","abdcfe"],"expected":false,"hidden":true},
+    {"args":["aaaa","aaaa","aaaaaaaa"],"expected":true,"hidden":true},
+    {"args":["aaaa","aaab","aaaaaaba"],"expected":true,"hidden":true},
+    {"args":["a","b","abc"],"expected":false,"hidden":true},
+    {"args":["zz","zz","zzz"],"expected":false,"hidden":true},
+    {"args":["db","b","cbb"],"expected":false,"hidden":true},
+    {"args":["abababababababababababababababababab","babababababababababababababababababab","babababababababababababababababababababababababababababababababababababab"],"expected":true,"hidden":true},
+    {"args":["abbaaaabbaabbabababbaaaaaaaaabaabaaaaaabaaaaaababaabbaaaaabbbababbbaaaabbaaabaababbaabaabbabaabaabab","aaaabaabbaaaabababbaaabbaaaababaabaaaaababbbabbbbbbbaabbabbbaaaababaaabbaaabaabbbbbbababbaababbbbaab","abbaaaaaabaabbaababaaabbaabaabbaabbbabbaaaaabbaaaaaaaaababaaaabbaaabaaaaaaaaaabbaaaaaaabbabbabbbababbbbababaaaabababbbbbbabaaaabbabababaaaaaabbbabaabaaaaababababbbabbbbaabbaaabbbbaababbbabbaabaaaabbab"],"expected":true,"hidden":true},
+    {"args":["babaabbaaabaabbbbababbbbabbaaabaaaababbbbabbbabaaabaabbaabbaabbaababaabababbbababaabaaaabaaabbbababa","ababbbabbaaaabaabaaabbbaabbababbbaaabbaaababbbaaabbababaabaaaaaaababbbaabbbabbabaabbbabbabbabaababab","baabbaababbbbaaaabbbaaaaabbbbabaabababbbabaababbbbababaaababbbaabaaaaabbabaaaabbabbbbbabbbbaaababbaaaababbaaaabaaababaaaaabbbabbababbaaababbbabababaabbaaabbabbbbbabaabbaabbaaaaabaababbbabbababaaababab"],"expected":false,"hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac"],"expected":false,"hidden":true},
+    {"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"expected":true,"hidden":true},
+    {"args":["bccacabbaabcccabaababccacaaccbacbbaaabbababcaaaaaabcbcaaabccccacbbaababacbccabbccbbbabaccbbcacaacacb","abbacabacabbababcabaccbcaabccabbacacbaccaacbbccacababcbaaccccbabbcccacbbbbcccbaabaccbcabaabaccacaabc","babccbaacabacabbcabbabaaabcabcccbaabccbaabcaaabccacbccabbaacaaccbaccbacbcbaaaaabbabcabcabaabccacaabaabacbaaccbcccbbabbccaccaabacccbccabbbcccbcbaabbaaabbaccbcabacbccaababbacccaccababcbbabaccbbcacaacacb"],"expected":true,"hidden":true},
+    {"args":["abaabababababbbababaabaabaabaababbbbbaabbbbaabaaabbaabbbabbbabbaaabaabbabbabbbbabaaaabaaaaabaabbbabb","bababbaabbaabbbaaaabbabbaaaaabaaaabbabbbbaaabbbabbabbbbbabaaabbbbbbbabbaaabaaaabbabaaabbaababbbbaba","abbaaabbaabbababbabbbaabababbaaabbabbaaaaaabbabaabaabbabbbbbaaaabaaabaabababbbaabababbbabaaaabbbbabaabbbbabbabbbbbbbabaaabbaababbabbbbbaabbabbaaaababbabbbbaaababbaaaabaaaaabbaaaababbabbbbaababbbbabaa"],"expected":false,"hidden":true}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": 69,
+  "title": "Sqrt(x)",
+  "difficulty": "Easy",
+  "description": [
+    "You are given a non-negative integer `x`. Return its square root **rounded down** to the closest integer. The value you return must also be non-negative.",
+    "You may **not** rely on any built-in power function or operator to do this (for example, `pow(x, 0.5)` in C++ or `x ** 0.5` in Python are off-limits)."
+  ],
+  "examples": [
+    {"input": "x = 4", "output": "2", "explanation": "The exact square root of 4 is 2, so the answer is 2."},
+    {"input": "x = 8", "output": "2", "explanation": "The exact square root of 8 is about 2.82842; dropping the fractional part leaves 2."}
+  ],
+  "constraints": [
+    "`0 <= x <= 2^31 - 1`"
+  ],
+  "function": "mySqrt",
+  "params": [
+    "x"
+  ],
+  "starterCode": "class Solution:\n    def mySqrt(self, x: int) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[4],"expected":2,"hidden":false},
+    {"args":[8],"expected":2,"hidden":false},
+    {"args":[0],"expected":0,"hidden":true},
+    {"args":[1],"expected":1,"hidden":true},
+    {"args":[2],"expected":1,"hidden":true},
+    {"args":[3],"expected":1,"hidden":true},
+    {"args":[5],"expected":2,"hidden":true},
+    {"args":[9],"expected":3,"hidden":true},
+    {"args":[15],"expected":3,"hidden":true},
+    {"args":[16],"expected":4,"hidden":true},
+    {"args":[17],"expected":4,"hidden":true},
+    {"args":[24],"expected":4,"hidden":true},
+    {"args":[99],"expected":9,"hidden":true},
+    {"args":[100],"expected":10,"hidden":true},
+    {"args":[2147395599],"expected":46339,"hidden":true},
+    {"args":[2147395600],"expected":46340,"hidden":true},
+    {"args":[2147395601],"expected":46340,"hidden":true},
+    {"args":[2147302921],"expected":46339,"hidden":true},
+    {"args":[2147483647],"expected":46340,"hidden":true},
+    {"args":[2147483646],"expected":46340,"hidden":true},
+    {"args":[1470396265],"expected":38345,"hidden":true},
+    {"args":[81111038],"expected":9006,"hidden":true},
+    {"args":[206809042],"expected":14380,"hidden":true},
+    {"args":[841320],"expected":917,"hidden":true},
+    {"args":[176022],"expected":419,"hidden":true}
+
+  ]
+}

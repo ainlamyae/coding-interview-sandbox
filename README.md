@@ -48,10 +48,16 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Real Python 3:** the candidate's code runs in a Web Worker, so an endless loop is stopped and reported as Time Limit Exceeded.
 - **Run and Submit:** Run tests the sample cases. Submit also runs the hidden cases.
 - **Clear verdicts:** Accepted, Wrong Answer, Runtime Error, Time Limit Exceeded and Compile Error, with input, output, expected value and stdout.
-- **Assessment gate:** a rules page the candidate must accept, then full-screen mode and a 3-2-1 countdown.
+- **Two modes, four steps each:** Assessment goes dial → rules → wheel → coding; Practice goes dial → roadmap → problem list → coding. Every page after the dial has **← Back** at its top left, in the same place as in the coding view.
+- **Mode selector:** the site opens on a rotary dial with three positions: Off, Assessment and Practice. Turn it by clicking a label, clicking the knob, dragging it or with the arrow keys; Continue (or Enter) opens the chosen mode. Off chooses nothing.
+- **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
+- **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
+- **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. Problems with a challenge file run their tests; the others have the editor only, with no tests yet.
+- **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
-- **Challenge wheel:** opening the site without a challenge name spins a wheel that picks one at random.
-- **Fixed challenge links:** `?challenge=<name>` opens one specific challenge, with no wheel.
+- **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
+- **Fixed challenge links:** `?challenge=<id>` (the LeetCode number) opens one specific challenge, with no wheel; a link naming the challenge still works and is rewritten to its number.
+- **Page in the address, with working Back and Forward:** every step has its own address and history entry, and its own tab title. See [Addresses](#addresses).
 - **Challenge bank:** each challenge is one JSON file, with no code change needed to add one.
 - **Protected statement:** the problem text cannot be selected, copied or dragged.
 - **Search-ready:** meta tags, Open Graph and Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, favicon set and a web manifest.
@@ -94,48 +100,66 @@ Candidates write a `class Solution` with the method named in the challenge, the 
 ## Using it in an interview
 
 1. Send the candidate a link.
-   - `https://ainlamyae.github.io/coding-interview-sandbox/` spins the wheel and picks a challenge.
-   - `https://ainlamyae.github.io/coding-interview-sandbox/?challenge=task-scheduler` opens that challenge.
-2. The candidate accepts the assessment guidelines. The page goes full screen and counts down 3-2-1.
+   - `https://ainlamyae.github.io/coding-interview-sandbox/` opens the mode dial; Assessment then spins the wheel and picks a challenge.
+   - `https://ainlamyae.github.io/coding-interview-sandbox/?page=code-rules&challenge=621` (Task Scheduler) opens the rules of that challenge, skipping the dial and the wheel.
+2. The candidate accepts the assessment guidelines. On **Begin** (or at once for a fixed challenge) the coding page opens in full screen; the rules and the wheel stay in a normal window.
 3. The candidate writes the solution, uses Run on the samples, and Submit for the full test set.
 4. The result panel shows the verdict and the number of passed tests. The editor keeps the code in the browser, so a refresh does not lose it.
 
-When the wheel picks a challenge, the address changes to `?challenge=<name>`, so reloading the page keeps the same question.
+## Addresses
+
+Every step of both modes has an address of its own:
+
+| Step | Assessment | Practice |
+| --- | --- | --- |
+| 1 | `?page=mode` (the dial) | `?page=mode` (the dial) |
+| 2 | `?page=code-rules` (the rules) | `?page=code-practice` (the roadmap) |
+| 3 | `?page=code-selection` (the wheel) | `?page=code-category&category=<slug>`, e.g. `graphs`, `1-d-dynamic-programming` |
+| 4 | `?page=code-assessment&challenge=<id>` | `?page=code-problem&problem=<LeetCode number>`, e.g. `1` (Two Sum) |
+
+- Each step is a new history entry, so the browser's Back and Forward move through the steps. **← Back** at the top left does the same: it is the browser's Back when the page was opened from the step before, and opens that step otherwise (after a link was opened directly).
+- Roadmap boxes and problem names are links: Ctrl-click or the middle button opens them in a new tab, and their address can be copied.
+- A reload, or an address opened directly, shows the same page. An address that cannot be shown as it is changes in place to the nearest one: an unknown page opens the dial, an unknown category or problem the roadmap.
+- An assessment cannot be resumed from an address, because full screen needs the candidate's click on **Begin** (or **I Agree and Begin** for a fixed challenge). `?page=code-selection` and `?page=code-assessment&challenge=<id>` open the rules of that challenge, and Back or Forward during an assessment reloads the page at that address. The code and the timer are kept, so agreeing again continues where the candidate was.
 
 ## Challenge bank
 
-| Challenge | File |
-| --- | --- |
-| Number of Islands | `challenges/number-of-islands.json` |
-| Course Schedule | `challenges/course-schedule.json` |
-| Graph Valid Tree | `challenges/graph-valid-tree.json` |
-| Meeting Rooms | `challenges/meeting-rooms.json` |
-| Top K Frequent Elements | `challenges/top-k-frequent-elements.json` |
-| Task Scheduler | `challenges/task-scheduler.json` |
+Three lists in `data/` say what the site offers; `challenges/` holds only the challenge files. The roadmap, the problem lists and the link buttons are drawn from them, with nothing hard-coded in the page, so a problem, a category or a link type is added by editing them:
 
-Each challenge has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions.
+- **`manifest.json`: the problems.** `{ "difficulties", "links", "problems" }`:
+  - `difficulties`: their order in the summaries;
+  - `links`: the buttons of each problem, `{ "key", "icon", "title", "url" }`, where `url` is filled in from the problem's fields, e.g. `https://leetcode.com/problems/{slug}/`;
+  - `problems`: in list order, `{ "id", "slug", "title", "category", "difficulty", "minutes", "youtube" }`: `id` is the LeetCode number (used in addresses), `category` a category's slug, `youtube` the video's id. A problem without a challenge file yet opens with its links and an editor only.
+- **`categories.json`: the roadmap**, `[{ "name", "slug", "x", "y", "after" }]`: `x` and `y` place the box on the map, `after` lists the slugs of the categories it follows (drawn as curves).
+- **`assessment.json`: the assessment wheel's pool**, a list of challenge slugs.
+
+`python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
+
+Each challenge file has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions, which are kept out of the repository so candidates cannot read them.
 
 ## Adding a challenge
 
-1. Copy an existing file in `challenges/`, for example `meeting-rooms.json`, to `challenges/<new-name>.json`. Use letters, digits, `-` and `_` in the name.
-2. Edit the fields described below.
-3. Add `"<new-name>"` to `challenges/index.json`. The wheel uses this list.
-4. Open `http://localhost:8000/?challenge=<new-name>` and check it with a correct solution and a wrong one.
+1. Write `challenges/<slug>.json`, named by the problem's LeetCode slug (see the reference below; copy an existing file to start). Write the statement in your own words.
+2. Check it with a reference solution and a wrong one, kept outside the repository:
+   `python -I tools/validate.py challenges/<slug>.json path/to/reference.py path/to/wrong.py`
+   It checks the file's shape and runs every case through the page's own harness: the reference must pass every case well within the time limit, and the starter code and the wrong solution must each fail at least one.
+3. Add its entry to `data/manifest.json` (`id`, `title` and `difficulty` as in the file, plus `slug`, `category`, `minutes`, `youtube`) and, unless it is an assessment challenge, its address to `sitemap.xml` (`?page=code-problem&amp;problem=<id>`), then run `python -I tools/validate.py --data`.
+4. For the assessment wheel, also add its slug to `data/assessment.json`, and keep it out of `sitemap.xml`: its practice page is marked `noindex`, so search engines do not show it.
+5. Open `http://localhost:8000/?page=code-problem&problem=<id>` (the challenge file's `id`) and try it.
 
 ## Challenge file reference
 
 ```jsonc
 {
-  "id": 252,
+  "id": 252,                            // LeetCode problem number
   "title": "Meeting Rooms",
-  "difficulty": "Easy",                 // kept in the file, not shown on the page
+  "difficulty": "Easy",
   "description": ["Paragraph with `code` and **bold**."],
   "examples": [
     { "input": "intervals = [[7,10],[2,4]]", "output": "true", "explanation": "optional" }
   ],
   "constraints": ["`0 <= intervals.length <= 10^4`"],
   "followUp": "Optional note shown under the constraints.",
-  "compare": "unordered",              // optional: accept a list answer in any order
   "function": "canAttendMeetings",      // method the candidate implements
   "params": ["intervals"],              // parameter names, used to label inputs
   "starterCode": "class Solution:\n    def canAttendMeetings(self, intervals):\n        pass\n",
@@ -149,17 +173,26 @@ Each challenge has a few sample cases and a larger set of hidden edge cases, inc
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `title` | yes | Heading shown on the left |
+| `id`, `title`, `difficulty` | yes | LeetCode number, heading, and Easy, Medium or Hard (shown under the title) |
 | `description`, `examples`, `constraints` | yes | Statement text. Backticks and `**bold**` are supported |
-| `function`, `params` | yes | Function name and parameter names |
+| `function`, `params` | yes | Method name and parameter names (a design problem has no `function`, and its params are `["operations", "arguments"]`) |
 | `starterCode` | yes | Initial editor content |
-| `testcases` | yes | `args` is the list of arguments, `expected` is the return value, `hidden` marks cases that run only on Submit |
+| `testcases` | yes | `args` is the list of arguments, `expected` the answer, `hidden` marks cases that run only on Submit |
 | `timeLimitMs` | no | Limit per test case. Default 5000 |
 | `followUp` | no | Extra note under the constraints |
-| `compare` | no | `"unordered"` compares list answers without regard to order |
-| `id`, `difficulty` | no | Kept for reference, not shown |
 
-Values are compared as JSON, so `expected` must be JSON-serializable, and the function must return a JSON-serializable value.
+How an answer is produced and checked (all optional; `assets/python/harness.py` describes each):
+
+| Field | Meaning |
+| --- | --- |
+| `compare` | `"exact"` (default), `"unordered"` (a list in any order), `"unordered-deep"` (a list of lists, both in any order) or `"float"` (within 1e-5) |
+| `types` | `{ "args": [...], "return": ... }` turns JSON into LeetCode's `ListNode`, `TreeNode` or graph `Node` and back: a list is `[1,2,3]`, a tree is LeetCode's level order `[3,9,20,null,null,15,7]`, a graph an adjacency list |
+| `inPlace` | the index of the argument the method changes; that argument after the call is the answer |
+| `design` | `true` for a class-design problem: `args` is `[operations, arguments]`, as on LeetCode, and the answer is the list of what each call returned |
+| `checker` | Python source defining `check(args, result, expected)`, for problems with more than one right answer |
+| `driver` | Python source defining `run(ns, method, args)`, for interactive APIs and anything else |
+
+The harness gives the candidate's code what LeetCode's Python 3 has in scope: `typing`, `collections`, `heapq`, `bisect`, `math`, `itertools`, `functools`, and the classes `ListNode`, `TreeNode` and `Node`.
 
 ## Project structure
 
@@ -170,7 +203,7 @@ Values are compared as JSON, so `expected` must be JSON-serializable, and the fu
 ├── favicon.ico                 favicon
 ├── site.webmanifest            web app manifest
 ├── robots.txt                  crawler rules
-├── sitemap.xml                 sitemap
+├── sitemap.xml                 sitemap: the home page and every practice page but the assessment challenges
 ├── LICENSE                     MIT license
 ├── README.md
 ├── .editorconfig
@@ -181,26 +214,37 @@ Values are compared as JSON, so `expected` must be JSON-serializable, and the fu
 │   ├── js/
 │   │   ├── app.js              page logic
 │   │   ├── wheel.js            challenge wheel
+│   │   ├── dial.js             mode dial
+│   │   ├── roadmap.js          practice data (manifest and categories) and the roadmap drawing
 │   │   └── pyodide-worker.js   Python worker
-│   ├── python/harness.py       test harness run inside Pyodide
+│   ├── python/harness.py       test harness, run inside Pyodide and by tools/validate.py
 │   └── img/                    icons and social preview image
-└── challenges/
-    ├── index.json              list of challenge names
-    └── <name>.json             one file per challenge
+├── data/
+│   ├── manifest.json           the problems, their difficulties and link buttons
+│   ├── categories.json         the roadmap's categories
+│   └── assessment.json         the assessment wheel's challenge slugs
+├── challenges/
+│   └── <slug>.json             one file per challenge
+├── tools/
+│   └── validate.py             checks a challenge file against reference and wrong solutions,
+│                               and with --data the manifest, categories and pool
+└── docs/
+    └── V-MODEL.md              requirements, design and test plan
 ```
 
 ## Deployment
 
 The site is plain static files, so any static host works. For GitHub Pages:
 
-1. Push the repository to GitHub.
-2. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site address is `https://ainlamyae.github.io/coding-interview-sandbox/`. If you fork the project, or use a custom domain or another repository name, replace that address in:
+1. Raise the release in `index.html`: every `?v=` on the site's scripts and style sheet, e.g. `app.js?v=1.2` to `?v=1.3`. The page adds the same number to every file it loads afterwards (data, challenges, the harness, the Python worker), so browsers fetch the new copies instead of mixing them with cached old ones. `python -I tools/validate.py --data` fails if the numbers differ.
+2. Push the repository to GitHub.
+3. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. The site address is `https://ainlamyae.github.io/coding-interview-sandbox/`. If you fork the project, or use a custom domain or another repository name, replace that address in:
    - `index.html` (canonical link, Open Graph, Twitter and JSON-LD tags)
    - `robots.txt`
    - `sitemap.xml`
    - this README
-4. Submit `https://ainlamyae.github.io/coding-interview-sandbox/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+5. Submit `https://ainlamyae.github.io/coding-interview-sandbox/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Security and limitations
 

@@ -1,0 +1,56 @@
+{
+  "id": 202,
+  "title": "Happy Number",
+  "difficulty": "Easy",
+  "description": [
+    "Decide whether the integer `n` is a **happy number**.",
+    "To test a number, begin with any positive integer and swap it for the total of the squares of its decimal digits. Keep applying this step. Either the value eventually becomes `1` (and then stays at `1`), or it falls into a loop that never contains `1`.",
+    "A number is happy exactly when this process ends at `1`.",
+    "Return `true` when `n` is happy and `false` when it is not."
+  ],
+  "examples": [
+    {
+      "input": "n = 19",
+      "output": "true",
+      "explanation": "`1² + 9² = 82`\n`8² + 2² = 68`\n`6² + 8² = 100`\n`1² + 0² + 0² = 1`\nThe process reaches `1`, so `19` is happy."
+    },
+    {
+      "input": "n = 2",
+      "output": "false",
+      "explanation": "Starting from `2` gives `4, 16, 37, 58, 89, 145, 42, 20, 4, ...`, a loop that never reaches `1`."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 2^31 - 1`"
+  ],
+  "function": "isHappy",
+  "params": [
+    "n"
+  ],
+  "starterCode": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {"args":[19],"expected":true,"hidden":false},
+    {"args":[2],"expected":false,"hidden":false},
+    {"args":[1],"expected":true,"hidden":true},
+    {"args":[7],"expected":true,"hidden":true},
+    {"args":[4],"expected":false,"hidden":true},
+    {"args":[10],"expected":true,"hidden":true},
+    {"args":[100],"expected":true,"hidden":true},
+    {"args":[3],"expected":false,"hidden":true},
+    {"args":[13],"expected":true,"hidden":true},
+    {"args":[89],"expected":false,"hidden":true},
+    {"args":[1111111],"expected":true,"hidden":true},
+    {"args":[1000000000],"expected":true,"hidden":true},
+    {"args":[2147483647],"expected":false,"hidden":true},
+    {"args":[2147483646],"expected":false,"hidden":true},
+    {"args":[1999999999],"expected":false,"hidden":true},
+    {"args":[7777777],"expected":false,"hidden":true},
+    {"args":[986543210],"expected":true,"hidden":true},
+    {"args":[1827940328],"expected":false,"hidden":true},
+    {"args":[2007035787],"expected":false,"hidden":true},
+    {"args":[1879261582],"expected":true,"hidden":true},
+    {"args":[1425389537],"expected":false,"hidden":true},
+    {"args":[205496],"expected":false,"hidden":true}
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": 91,
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "description": [
+    "A message made of capital letters `A` to `Z` was turned into a string of digits by replacing each letter with its position in the alphabet: `'A' -> \"1\"`, `'B' -> \"2\"`, ..., `'Z' -> \"26\"`.",
+    "To recover a message, the digit string `s` must be cut into pieces so that **every** piece is one of the codes `\"1\"` to `\"26\"`. A piece may not start with a zero, so `\"06\"` is not a valid code even though `\"6\"` is. For instance, `\"11106\"` can be split as `(1, 1, 10, 6)` giving `\"AAJF\"`, or as `(11, 10, 6)` giving `\"KJF\"`, but `(1, 11, 06)` is not allowed.",
+    "Some strings can be split in several ways, because codes such as `\"1\"` and `\"11\"` overlap. Return the **number of different ways** to split `s` into valid codes. If no split is possible, return `0`.",
+    "The tests are built so that the answer fits in a 32-bit signed integer."
+  ],
+  "examples": [
+    {
+      "input": "s = \"12\"",
+      "output": "2",
+      "explanation": "It can be read as `\"AB\"` from `(1, 2)` or as `\"L\"` from `(12)`."
+    },
+    {
+      "input": "s = \"226\"",
+      "output": "3",
+      "explanation": "The three splits are `(2, 26)` for `\"BZ\"`, `(22, 6)` for `\"VF\"` and `(2, 2, 6)` for `\"BBF\"`."
+    },
+    {
+      "input": "s = \"06\"",
+      "output": "0",
+      "explanation": "The leading `0` cannot be a code by itself, and `\"06\"` is not a code either, so nothing works."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 100`",
+    "`s` is made only of digits and may begin with one or more zeros."
+  ],
+  "function": "numDecodings",
+  "params": [
+    "s"
+  ],
+  "starterCode": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        pass\n",
+  "timeLimitMs": 5000,
+  "testcases": [
+    {
+      "args": [
+        "12"
+      ],
+      "expected": 2,
+      "hidden": false
+    },
+    {
+      "args": [
+        "226"
+      ],
+      "expected": 3,
+      "hidden": false
+    },
+    {
+      "args": [
+        "06"
+      ],
+      "expected": 0,
+      "hidden": false
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "9"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "10"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "20"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "27"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "30"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "100"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "101"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "110"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1201234"
+      ],
+      "expected": 3,
+      "hidden": true
+    },
+    {
+      "args": [
+        "2101"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "11106"
+      ],
+      "expected": 2,
+      "hidden": true
+    },
+    {
+      "args": [
+        "2611055971756562"
+      ],
+      "expected": 4,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1111111111111111111111111111111111111111"
+      ],
+      "expected": 165580141,
+      "hidden": true
+    },
+    {
+      "args": [
+        "222222222222222222222222222222"
+      ],
+      "expected": 1346269,
+      "hidden": true
+    },
+    {
+      "args": [
+        "0123"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1000"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "26"
+      ],
+      "expected": 2,
+      "hidden": true
+    },
+    {
+      "args": [
+        "301"
+      ],
+      "expected": 0,
+      "hidden": true
+    },
+    {
+      "args": [
+        "123123"
+      ],
+      "expected": 9,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1111111111"
+      ],
+      "expected": 89,
+      "hidden": true
+    },
+    {
+      "args": [
+        "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "111111111111111111111111111111111111111111111"
+      ],
+      "expected": 1836311903,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010"
+      ],
+      "expected": 1,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1922222012612822022214522101123113221245122272121181121721212289999999210999299924599999999911099991"
+      ],
+      "expected": 1557504000,
+      "hidden": true
+    },
+    {
+      "args": [
+        "1121271122921312222312132116231221123211212616123114599999999279179999999999999999999999999999999992"
+      ],
+      "expected": 1238328000,
+      "hidden": true
+    },
+    {
+      "args": [
+        "271202213222911211821213224521812451112201128111101222232712129112117999992999999999999999999999991"
+      ],
+      "expected": 1601613000,
+      "hidden": true
+    },
+    {
+      "args": [
+        "2221261226112212312113111210210112321212722821132221221092250992699999999999999272202899999999999992"
+      ],
+      "expected": 0,
+      "hidden": true
+    }
+  ]
+}
