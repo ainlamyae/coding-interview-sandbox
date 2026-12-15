@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=1.2">
+<link rel="stylesheet" href="assets/css/styles.css?v=1.3">
 </head>
 <body>
 <div id="gate">
@@ -99,7 +99,22 @@
 
 <main id="main">
   <section class="panel" id="left">
-    <div class="tabs"><a class="btn ghost back" id="problemBack" href="?page=code-practice" hidden>← Back</a><button class="tab active">Description</button></div>
+    <div class="tabs" id="problemBar">
+      <a class="btn ghost back" id="problemBack" href="?page=code-practice" hidden>← Back</a>
+      <span class="links" id="problemLinks"></span>
+      <button class="row-link" id="boardBtn" title="Marker: draw on the page" aria-label="Marker: draw on the page" aria-pressed="false">🖍️</button>
+      <span id="boardTools" role="group" aria-label="Marker tools" hidden>
+        <button class="marker" data-tool="red" title="Red marker" aria-label="Red marker"></button>
+        <button class="marker" data-tool="accent" title="Orange marker" aria-label="Orange marker"></button>
+        <button class="marker" data-tool="green" title="Green marker" aria-label="Green marker"></button>
+        <button class="marker" data-tool="blue" title="Blue marker" aria-label="Blue marker"></button>
+        <button class="row-link" data-tool="eraser" title="Eraser: remove the marks you touch" aria-label="Eraser">🧽</button>
+        <button class="row-link" id="boardUndo" title="Undo the last step (Ctrl+Z)" aria-label="Undo">↩️</button>
+        <button class="row-link" id="boardClear" title="Clear: remove all marks" aria-label="Clear">🗑️</button>
+        <button class="btn primary" id="boardDone" title="Back to the page; your marks are kept">Done</button>
+      </span>
+      <button class="tab active" id="descTab">Description</button>
+    </div>
     <div class="scroll" id="desc"></div>
   </section>
   <div class="gutter v" id="gv"></div>
@@ -128,6 +143,8 @@
   </div>
 </main>
 
+<canvas id="board" aria-label="Marker board" hidden></canvas>
+
 <footer class="site-footer"><span>© 2026 <a href="https://ainlamyae.github.io/" target="_blank" rel="noopener">ALI</a></span></footer>
 
 <noscript>
@@ -139,9 +156,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script src="assets/js/wheel.js?v=1.2"></script>
-<script src="assets/js/dial.js?v=1.2"></script>
-<script src="assets/js/roadmap.js?v=1.2"></script>
-<script src="assets/js/app.js?v=1.2"></script>
+<script src="assets/js/wheel.js?v=1.3"></script>
+<script src="assets/js/dial.js?v=1.3"></script>
+<script src="assets/js/roadmap.js?v=1.3"></script>
+<script src="assets/js/board.js?v=1.3"></script>
+<script src="assets/js/app.js?v=1.3"></script>
 </body>
 </html>

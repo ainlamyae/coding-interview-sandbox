@@ -6,6 +6,9 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt
 const VERSION = new URL(document.currentScript.src).searchParams.get("v");
 const versioned = (path) => (VERSION ? path + "?v=" + encodeURIComponent(VERSION) : path);
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+// Images in a statement are written ![alt](assets/img/<file>); only that folder is accepted.
+const FIGURE = /!\[([^\]"]*)\]\((assets\/img\/[\w.-]+)\)\s*/g;
+const figure = (m, alt, src) => `<img class="figure" src="${versioned(src)}" alt="${esc(alt)}">`;
 
 let P = null;            // the loaded challenge (challenges/<name>.json)
 let challengeName = "";
@@ -48,6 +51,7 @@ async function loadProblem(name) {
 function showProblem() {
   results = null; selCase = 0; selResult = 0;
   $("runBtn").disabled = $("submitBtn").disabled = !!P.stub;
+  Board.use(challengeName);
   renderDescription();
   initEditor();
   showTab("cases");
@@ -60,26 +64,33 @@ function loadStub(p) {
   showProblem();
 }
 function showLoadError(e) {
+  $("problemLinks").innerHTML = "";   // not the links of the problem shown before
   $("desc").innerHTML = `<p class="err">Could not load the challenge: ${esc(e.message)}</p>` +
     `<p class="hint">Opening index.html straight from disk is blocked by the browser. Serve the folder instead, e.g. <code>python -m http.server</code>, or use the github.io URL.</p>`;
 }
 
 function renderDescription() {
-  let h = `<h1>${esc(P.title)}</h1>`;
-  if (P.difficulty) h += `<p class="diff ${esc(P.difficulty)}">${esc(P.difficulty)}</p>`;
+  // one row: title and difficulty; the link buttons are in the bar above, beside the marker
+  let h = `<div class="problem-head"><h1>${esc(P.title)}</h1>`;
+  if (P.difficulty) h += `<span class="diff ${esc(P.difficulty)}">${esc(P.difficulty)}</span>`;
   // practice only: the problem's video, NeetCode page and LeetCode page; an assessment shows none
   const p = practiceProblem && practiceProblem.slug === challengeName ? practiceProblem : null;
-  if (p) h += `<p class="links">${problemLinks(p)}</p>`;
+  $("problemLinks").innerHTML = p ? problemLinks(p) : "";
+  h += `</div>`;
   if (P.stub) {
     h += `<p>This problem has no description or test cases here yet. Read it on LeetCode or NeetCode ` +
       `with the links above, then write and keep your solution in the editor.</p>`;
     $("desc").innerHTML = h;
     return;
   }
-  h += P.description.map((p) => `<p>${inline(p)}</p>`).join("");
+  h += P.description.map((p) => `<p>${inline(p).replace(FIGURE, figure)}</p>`).join("");
   P.examples.forEach((e, i) => {
-    h += `<h3>Example ${i + 1}:</h3><pre>Input: ${esc(e.input)}\nOutput: ${esc(e.output)}` +
-         (e.explanation ? `\nExplanation: ${esc(e.explanation)}` : "") + `</pre>`;
+    // an example's images are kept in its explanation and shown above its input, as on LeetCode
+    const text = e.explanation || "";
+    const figures = Array.from(text.matchAll(FIGURE), (m) => figure(...m)).join("");
+    const explanation = text.replace(FIGURE, "");
+    h += `<h3>Example ${i + 1}:</h3>${figures}<pre>Input: ${esc(e.input)}\nOutput: ${esc(e.output)}` +
+         (explanation ? `\nExplanation: ${esc(explanation)}` : "") + `</pre>`;
   });
   h += `<h3>Constraints:</h3><ul>${P.constraints.map((c) => `<li>${inline(c)}</li>`).join("")}</ul>`;
   if (P.followUp) h += `<p style="margin-top:16px"><b>Follow up:</b> ${inline(P.followUp)}</p>`;
@@ -626,6 +637,7 @@ function setCanonical(indexed, hidden) {
 
 let shownPage = null;
 function showGate(page, params, titleArg) {
+  Board.close();
   replaceAddress(href(page, params));
   const box = $(PAGES[page].box);
   $("gate").hidden = false;
