@@ -10,12 +10,12 @@
     {
       "input": "root = [3,9,20,null,null,15,7]",
       "output": "true",
-      "explanation": "The root's left subtree is just `9` (height `1`) and its right subtree is `20` with children `15` and `7` (height `2`). They differ by `1`, and every other node also passes the check."
+      "explanation": "![Balanced Binary Tree, example 1](assets/img/balanced-binary-tree-1.jpg)\nThe root's left subtree is just `9` (height `1`) and its right subtree is `20` with children `15` and `7` (height `2`). They differ by `1`, and every other node also passes the check."
     },
     {
       "input": "root = [1,2,2,3,3,null,null,4,4]",
       "output": "false",
-      "explanation": "The root's left subtree goes down `2` -> `3` -> `4` and has height `3`, while its right subtree is a single node `2` of height `1`. The gap of `2` is too large."
+      "explanation": "![Balanced Binary Tree, example 2](assets/img/balanced-binary-tree-2.jpg)\nThe root's left subtree goes down `2` -> `3` -> `4` and has height `3`, while its right subtree is a single node `2` of height `1`. The gap of `2` is too large."
     },
     {
       "input": "root = []",

@@ -10,11 +10,12 @@
     {
       "input": "head = [1,2,3,4,5]",
       "output": "[5,4,3,2,1]",
-      "explanation": "After reversal the last node, 5, becomes the new head and every link points the other way."
+      "explanation": "![Reverse Linked List, example 1](assets/img/reverse-linked-list-1.jpg)\nAfter reversal the last node, 5, becomes the new head and every link points the other way."
     },
     {
       "input": "head = [1,2]",
-      "output": "[2,1]"
+      "output": "[2,1]",
+      "explanation": "![Reverse Linked List, example 2](assets/img/reverse-linked-list-2.jpg)"
     },
     {
       "input": "head = []",

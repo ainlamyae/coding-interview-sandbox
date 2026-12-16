@@ -12,7 +12,7 @@
     {
       "input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],[\"X\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
       "output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
-      "explanation": "The three connected 'O' cells in the middle never reach the edge, so they are captured and become 'X'.\nThe single 'O' in the last row lies on the edge of the board, so its region is not surrounded and stays."
+      "explanation": "![Surrounded Regions, example 1](assets/img/surrounded-regions-1.jpg)\nThe three connected 'O' cells in the middle never reach the edge, so they are captured and become 'X'.\nThe single 'O' in the last row lies on the edge of the board, so its region is not surrounded and stays."
     },
     {
       "input": "board = [[\"X\"]]",

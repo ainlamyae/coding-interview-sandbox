@@ -12,12 +12,12 @@
     {
       "input": "n = 5, edges = [[0,1,1],[1,2,1],[2,3,2],[0,3,2],[0,4,3],[3,4,3],[1,4,6]]",
       "output": "[[0,1],[2,3,4,5]]",
-      "explanation": "Every MST has total weight 7. Edges 0 and 1 (the two weight-1 edges) appear in all of them, so they are critical. Among edges 2 and 3 any one may be chosen, and likewise among edges 4 and 5, so edges 2, 3, 4 and 5 are each used by some MSTs and not others: they are pseudo-critical. Edge 6 is in no MST."
+      "explanation": "![Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree, example 1](assets/img/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-1.png)\n![Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree, example 1](assets/img/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-2.png)\nEvery MST has total weight 7. Edges 0 and 1 (the two weight-1 edges) appear in all of them, so they are critical. Among edges 2 and 3 any one may be chosen, and likewise among edges 4 and 5, so edges 2, 3, 4 and 5 are each used by some MSTs and not others: they are pseudo-critical. Edge 6 is in no MST."
     },
     {
       "input": "n = 4, edges = [[0,1,1],[1,2,1],[2,3,1],[0,3,1]]",
       "output": "[[],[0,1,2,3]]",
-      "explanation": "The four edges form a cycle of equal weights, so dropping any single one of them gives an MST. Each edge is therefore in some MSTs but not all: all four are pseudo-critical and none is critical."
+      "explanation": "![Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree, example 2](assets/img/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-3.png)\nThe four edges form a cycle of equal weights, so dropping any single one of them gives an MST. Each edge is therefore in some MSTs but not all: all four are pseudo-critical and none is critical."
     }
   ],
   "constraints": [

@@ -10,7 +10,7 @@
     {
       "input": "head = [1,2,3,4,5], n = 2",
       "output": "[1,2,3,5]",
-      "explanation": "Counting back from the tail, the 2nd node holds 4, so it is taken out."
+      "explanation": "![Remove Nth Node From End of List, example 1](assets/img/remove-nth-node-from-end-of-list-1.jpg)\nCounting back from the tail, the 2nd node holds 4, so it is taken out."
     },
     {
       "input": "head = [1], n = 1",

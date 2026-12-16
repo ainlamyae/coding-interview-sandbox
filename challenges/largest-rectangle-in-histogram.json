@@ -10,12 +10,12 @@
     {
       "input": "heights = [2,1,5,6,2,3]",
       "output": "10",
-      "explanation": "The bars of height `5` and `6` sit next to each other, so a rectangle of height `5` spanning both has area `5 * 2 = 10`. No other rectangle is larger."
+      "explanation": "![Largest Rectangle in Histogram, example 1](assets/img/largest-rectangle-in-histogram-1.jpg)\nThe bars of height `5` and `6` sit next to each other, so a rectangle of height `5` spanning both has area `5 * 2 = 10`. No other rectangle is larger."
     },
     {
       "input": "heights = [2,4]",
       "output": "4",
-      "explanation": "Either the bar of height `4` alone or both bars at height `2` give area `4`."
+      "explanation": "![Largest Rectangle in Histogram, example 2](assets/img/largest-rectangle-in-histogram-2.jpg)\nEither the bar of height `4` alone or both bars at height `2` give area `4`."
     }
   ],
   "constraints": [

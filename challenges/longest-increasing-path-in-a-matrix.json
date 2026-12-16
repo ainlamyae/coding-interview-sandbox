@@ -10,12 +10,12 @@
     {
       "input": "matrix = [[9,9,4],[6,6,8],[2,1,1]]",
       "output": "4",
-      "explanation": "One longest strictly increasing path visits the values `[1, 2, 6, 9]`."
+      "explanation": "![Longest Increasing Path in a Matrix, example 1](assets/img/longest-increasing-path-in-a-matrix-1.jpg)\nOne longest strictly increasing path visits the values `[1, 2, 6, 9]`."
     },
     {
       "input": "matrix = [[3,4,5],[3,2,6],[2,2,1]]",
       "output": "4",
-      "explanation": "One longest strictly increasing path visits the values `[3, 4, 5, 6]`. Stepping between two equal values is not allowed, since each step must go strictly up."
+      "explanation": "![Longest Increasing Path in a Matrix, example 2](assets/img/longest-increasing-path-in-a-matrix-2.jpg)\nOne longest strictly increasing path visits the values `[3, 4, 5, 6]`. Stepping between two equal values is not allowed, since each step must go strictly up."
     },
     {
       "input": "matrix = [[1]]",

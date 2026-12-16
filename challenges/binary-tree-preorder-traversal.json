@@ -9,12 +9,12 @@
     {
       "input": "root = [1,null,2,3]",
       "output": "[1,2,3]",
-      "explanation": "The root `1` has no left child. Its right child is `2`, and `3` is the left child of `2`. Visiting each node before its subtrees gives `1`, `2`, `3`."
+      "explanation": "![Binary Tree Preorder Traversal, example 1](assets/img/binary-tree-preorder-traversal-1.png)\nThe root `1` has no left child. Its right child is `2`, and `3` is the left child of `2`. Visiting each node before its subtrees gives `1`, `2`, `3`."
     },
     {
       "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
       "output": "[1,2,4,5,6,7,3,8,9]",
-      "explanation": "After the root `1` comes its whole left subtree (`2`, then `4`, then `5` with its children `6` and `7`), and only then its right subtree (`3`, then `8` with its left child `9`)."
+      "explanation": "![Binary Tree Preorder Traversal, example 2](assets/img/binary-tree-preorder-traversal-2.png)\nAfter the root `1` comes its whole left subtree (`2`, then `4`, then `5` with its children `6` and `7`), and only then its right subtree (`3`, then `8` with its left child `9`)."
     },
     {
       "input": "root = []",

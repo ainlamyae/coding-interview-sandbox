@@ -11,12 +11,12 @@
     {
       "input": "root = [3,2,3,null,3,null,1]",
       "output": "7",
-      "explanation": "Rob the root (`3`) and the two grandchildren (`3` and `1`): `3 + 3 + 1 = 7`. None of these houses are directly connected."
+      "explanation": "![House Robber III, example 1](assets/img/house-robber-iii-1.jpg)\nRob the root (`3`) and the two grandchildren (`3` and `1`): `3 + 3 + 1 = 7`. None of these houses are directly connected."
     },
     {
       "input": "root = [3,4,5,1,3,null,1]",
       "output": "9",
-      "explanation": "Rob the root's two children, `4` and `5`: `4 + 5 = 9`. They are not directly connected to each other."
+      "explanation": "![House Robber III, example 2](assets/img/house-robber-iii-2.jpg)\nRob the root's two children, `4` and `5`: `4 + 5 = 9`. They are not directly connected to each other."
     }
   ],
   "constraints": [

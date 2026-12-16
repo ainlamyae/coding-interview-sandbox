@@ -12,12 +12,12 @@
     {
       "input": "obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]",
       "output": "2",
-      "explanation": "The only obstacle sits in the center of the `3 x 3` grid, so two routes remain:\n1. Right -> Right -> Down -> Down\n2. Down -> Down -> Right -> Right"
+      "explanation": "![Unique Paths II, example 1](assets/img/unique-paths-ii-1.jpg)\nThe only obstacle sits in the center of the `3 x 3` grid, so two routes remain:\n1. Right -> Right -> Down -> Down\n2. Down -> Down -> Right -> Right"
     },
     {
       "input": "obstacleGrid = [[0,1],[0,0]]",
       "output": "1",
-      "explanation": "The top-right cell is blocked, so the robot must go Down -> Right."
+      "explanation": "![Unique Paths II, example 2](assets/img/unique-paths-ii-2.jpg)\nThe top-right cell is blocked, so the robot must go Down -> Right."
     }
   ],
   "constraints": [

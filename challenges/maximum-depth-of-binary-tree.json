@@ -10,7 +10,7 @@
     {
       "input": "root = [3,9,20,null,null,15,7]",
       "output": "3",
-      "explanation": "The deepest leaves are `15` and `7`. The path `3 -> 20 -> 15` (or `3 -> 20 -> 7`) holds three nodes, and no path is longer."
+      "explanation": "![Maximum Depth of Binary Tree, example 1](assets/img/maximum-depth-of-binary-tree-1.jpg)\nThe deepest leaves are `15` and `7`. The path `3 -> 20 -> 15` (or `3 -> 20 -> 7`) holds three nodes, and no path is longer."
     },
     {
       "input": "root = [1,null,2]",

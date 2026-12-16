@@ -12,7 +12,7 @@
     {
       "input": "heights = [\n  [1,2,2,3,5],\n  [3,2,3,4,4],\n  [2,4,5,3,1],\n  [6,7,1,4,5],\n  [5,1,1,2,4]\n]",
       "output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]",
-      "explanation": "Each listed cell has a non-increasing path to a top or left edge and another one to a bottom or right edge. For instance `[2,2]` (height `5`) drains left through `4, 2` to the Pacific and down through `1` to the Atlantic. A cell such as `[1,1]` (height `2`) is boxed in by taller neighbours on the Atlantic side, so it is left out."
+      "explanation": "![Pacific Atlantic Water Flow, example 1](assets/img/pacific-atlantic-water-flow-1.jpg)\nEach listed cell has a non-increasing path to a top or left edge and another one to a bottom or right edge. For instance `[2,2]` (height `5`) drains left through `4, 2` to the Pacific and down through `1` to the Atlantic. A cell such as `[1,1]` (height `2`) is boxed in by taller neighbours on the Atlantic side, so it is left out."
     },
     {
       "input": "heights = [[1]]",

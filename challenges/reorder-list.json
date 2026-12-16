@@ -11,12 +11,12 @@
     {
       "input": "head = [1,2,3,4]",
       "output": "[1,4,2,3]",
-      "explanation": "The first node (1) is followed by the last (4), then the second (2), then the third (3)."
+      "explanation": "![Reorder List, example 1](assets/img/reorder-list-1.jpg)\nThe first node (1) is followed by the last (4), then the second (2), then the third (3)."
     },
     {
       "input": "head = [1,2,3,4,5]",
       "output": "[1,5,2,4,3]",
-      "explanation": "Nodes are picked alternately from the front and the back: 1, 5, 2, 4, and finally the middle node 3."
+      "explanation": "![Reorder List, example 2](assets/img/reorder-list-2.jpg)\nNodes are picked alternately from the front and the back: 1, 5, 2, 4, and finally the middle node 3."
     }
   ],
   "constraints": [

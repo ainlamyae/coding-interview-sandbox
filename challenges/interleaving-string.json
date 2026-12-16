@@ -11,7 +11,7 @@
     {
       "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
       "output": "true",
-      "explanation": "Cut `s1` into `\"aa\" + \"bc\" + \"c\"` and `s2` into `\"dbbc\" + \"a\"`. Alternating them as `\"aa\" + \"dbbc\" + \"bc\" + \"a\" + \"c\"` produces `\"aadbbcbcac\"`, which equals `s3`."
+      "explanation": "![Interleaving String, example 1](assets/img/interleaving-string-1.jpg)\nCut `s1` into `\"aa\" + \"bc\" + \"c\"` and `s2` into `\"dbbc\" + \"a\"`. Alternating them as `\"aa\" + \"dbbc\" + \"bc\" + \"a\" + \"c\"` produces `\"aadbbcbcac\"`, which equals `s3`."
     },
     {
       "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",

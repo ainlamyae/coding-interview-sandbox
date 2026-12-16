@@ -10,12 +10,12 @@
     {
       "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
       "output": "[[7,4,1],[8,5,2],[9,6,3]]",
-      "explanation": "After a clockwise quarter turn, the first column read from bottom to top (7, 4, 1) becomes the first row, and so on for the other columns."
+      "explanation": "![Rotate Image, example 1](assets/img/rotate-image-1.jpg)\nAfter a clockwise quarter turn, the first column read from bottom to top (7, 4, 1) becomes the first row, and so on for the other columns."
     },
     {
       "input": "matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]",
       "output": "[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]",
-      "explanation": "Each column, taken from the bottom row up, turns into the matching row: column 0 read upward is 15, 13, 2, 5, which is the new row 0."
+      "explanation": "![Rotate Image, example 2](assets/img/rotate-image-2.jpg)\nEach column, taken from the bottom row up, turns into the matching row: column 0 read upward is 15, 13, 2, 5, which is the new row 0."
     }
   ],
   "constraints": [

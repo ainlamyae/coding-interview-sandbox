@@ -11,7 +11,7 @@
     {
       "input": "l1 = [2,4,3], l2 = [5,6,4]",
       "output": "[7,0,8]",
-      "explanation": "The lists stand for 342 and 465, and 342 + 465 = 807, which reversed is [7,0,8]."
+      "explanation": "![Add Two Numbers, example 1](assets/img/add-two-numbers-1.jpg)\nThe lists stand for 342 and 465, and 342 + 465 = 807, which reversed is [7,0,8]."
     },
     {
       "input": "l1 = [0], l2 = [0]",

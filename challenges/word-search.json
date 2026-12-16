@@ -10,17 +10,17 @@
     {
       "input": "board = [\n  [\"A\",\"B\",\"C\",\"E\"],\n  [\"S\",\"F\",\"C\",\"S\"],\n  [\"A\",\"D\",\"E\",\"E\"]\n], word = \"ABCCED\"",
       "output": "true",
-      "explanation": "Start at the top-left `A`, go right through `B` and `C`, down to the second `C`, down to `E`, then left to `D`."
+      "explanation": "![Word Search, example 1](assets/img/word-search-1.jpg)\nStart at the top-left `A`, go right through `B` and `C`, down to the second `C`, down to `E`, then left to `D`."
     },
     {
       "input": "board = [\n  [\"A\",\"B\",\"C\",\"E\"],\n  [\"S\",\"F\",\"C\",\"S\"],\n  [\"A\",\"D\",\"E\",\"E\"]\n], word = \"SEE\"",
       "output": "true",
-      "explanation": "The `S` on the right edge of the middle row leads down to an `E` and then left to another `E`."
+      "explanation": "![Word Search, example 2](assets/img/word-search-2.jpg)\nThe `S` on the right edge of the middle row leads down to an `E` and then left to another `E`."
     },
     {
       "input": "board = [\n  [\"A\",\"B\",\"C\",\"E\"],\n  [\"S\",\"F\",\"C\",\"S\"],\n  [\"A\",\"D\",\"E\",\"E\"]\n], word = \"ABCB\"",
       "output": "false",
-      "explanation": "Spelling `A`, `B`, `C` uses the first three cells of the top row; the only `B` next to that `C` is the one already on the path, and a cell cannot be used twice."
+      "explanation": "![Word Search, example 3](assets/img/word-search-3.jpg)\nSpelling `A`, `B`, `C` uses the first three cells of the top row; the only `B` next to that `C` is the one already on the path, and a cell cannot be used twice."
     }
   ],
   "constraints": [

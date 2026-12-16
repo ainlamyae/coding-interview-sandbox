@@ -10,12 +10,12 @@
     {
       "input": "n = 5, edges = [[0,1],[1,2],[3,4]]",
       "output": "2",
-      "explanation": "Nodes 0, 1 and 2 are linked to each other, and nodes 3 and 4 are linked to each other, giving two separate groups."
+      "explanation": "![Number of Connected Components in an Undirected Graph, example 1](assets/img/number-of-connected-components-in-an-undirected-graph-1.png)\nNodes 0, 1 and 2 are linked to each other, and nodes 3 and 4 are linked to each other, giving two separate groups."
     },
     {
       "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]",
       "output": "1",
-      "explanation": "The edges chain all five nodes together, so there is only one group."
+      "explanation": "![Number of Connected Components in an Undirected Graph, example 2](assets/img/number-of-connected-components-in-an-undirected-graph-2.png)\nThe edges chain all five nodes together, so there is only one group."
     }
   ],
   "constraints": [

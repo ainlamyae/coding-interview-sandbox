@@ -12,7 +12,7 @@
     {
       "input": "grid = [\n  [0,1,0,0],\n  [1,1,1,0],\n  [0,1,0,0],\n  [1,1,0,0]\n]",
       "output": "16",
-      "explanation": "Counting every side of a land cell that touches water or the edge of the grid gives 16 unit-length edges around the island."
+      "explanation": "![Island Perimeter, example 1](assets/img/island-perimeter-1.png)\nCounting every side of a land cell that touches water or the edge of the grid gives 16 unit-length edges around the island."
     },
     {
       "input": "grid = [[1]]",

@@ -12,7 +12,7 @@
     {
       "input": "m = 3, n = 7",
       "output": "28",
-      "explanation": "The grid has `3` rows and `7` columns. Every route uses `2` down moves and `6` right moves in some order, and there are `28` such orders."
+      "explanation": "![Unique Paths, example 1](assets/img/unique-paths-1.png)\nThe grid has `3` rows and `7` columns. Every route uses `2` down moves and `6` right moves in some order, and there are `28` such orders."
     },
     {
       "input": "m = 3, n = 2",

@@ -16,17 +16,17 @@
     {
       "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
       "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
-      "explanation": "Five nodes. The first node's `random` is empty; the second and the fifth point back to the first; the third points to the last; the fourth points to the third. The copy repeats exactly this layout with new nodes."
+      "explanation": "![Copy List with Random Pointer, example 1](assets/img/copy-list-with-random-pointer-1.png)\nFive nodes. The first node's `random` is empty; the second and the fifth point back to the first; the third points to the last; the fourth points to the third. The copy repeats exactly this layout with new nodes."
     },
     {
       "input": "head = [[1,1],[2,1]]",
       "output": "[[1,1],[2,1]]",
-      "explanation": "Both nodes have `random` pointing to the second node, including the second node pointing to itself."
+      "explanation": "![Copy List with Random Pointer, example 2](assets/img/copy-list-with-random-pointer-2.png)\nBoth nodes have `random` pointing to the second node, including the second node pointing to itself."
     },
     {
       "input": "head = [[3,null],[3,0],[3,null]]",
       "output": "[[3,null],[3,0],[3,null]]",
-      "explanation": "All three values are equal, so the copy must follow the pointers themselves, not the values: only the middle node's `random` is set, and it points to the first node."
+      "explanation": "![Copy List with Random Pointer, example 3](assets/img/copy-list-with-random-pointer-3.png)\nAll three values are equal, so the copy must follow the pointers themselves, not the values: only the middle node's `random` is set, and it points to the first node."
     }
   ],
   "constraints": [

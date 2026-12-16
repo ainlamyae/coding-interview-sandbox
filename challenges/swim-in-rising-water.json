@@ -12,12 +12,12 @@
     {
       "input": "grid = [[0,2],[1,3]]",
       "output": "3",
-      "explanation": "At time 0 you stand on (0, 0), but both of its neighbors are higher than 0, so you are stuck. The target (1, 1) has height 3, so it only becomes reachable at time 3, when every cell in the grid is under water."
+      "explanation": "![Swim in Rising Water, example 1](assets/img/swim-in-rising-water-1.jpg)\nAt time 0 you stand on (0, 0), but both of its neighbors are higher than 0, so you are stuck. The target (1, 1) has height 3, so it only becomes reachable at time 3, when every cell in the grid is under water."
     },
     {
       "input": "grid = [[0,1,2,3,4],[24,23,22,21,5],[12,13,14,15,16],[11,17,18,19,20],[10,9,8,7,6]]",
       "output": "16",
-      "explanation": "The best route follows the top row, drops to 16, crosses the middle row leftward, and comes back along the bottom row: 0 → 1 → 2 → 3 → 4 → 5 → 16 → 15 → 14 → 13 → 12 → 11 → 10 → 9 → 8 → 7 → 6. The highest cell on it is 16, so (0, 0) and (4, 4) only become connected at time 16."
+      "explanation": "![Swim in Rising Water, example 2](assets/img/swim-in-rising-water-2.jpg)\nThe best route follows the top row, drops to 16, crosses the middle row leftward, and comes back along the bottom row: 0 → 1 → 2 → 3 → 4 → 5 → 16 → 15 → 14 → 13 → 12 → 11 → 10 → 9 → 8 → 7 → 6. The highest cell on it is 16, so (0, 0) and (4, 4) only become connected at time 16."
     }
   ],
   "constraints": [

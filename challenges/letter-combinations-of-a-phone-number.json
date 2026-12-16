@@ -4,7 +4,8 @@
   "difficulty": "Medium",
   "description": [
     "You are given a string `digits` made only of the characters `'2'` through `'9'`. On a classic telephone keypad, each of these keys stands for a few letters, as listed below. Build every string that the digits could spell by choosing one letter for each digit, keeping the digits in their original order, and return all of them. The strings may be returned in **any order**.",
-    "The keys map to letters like this: `'2'` -> `\"abc\"`, `'3'` -> `\"def\"`, `'4'` -> `\"ghi\"`, `'5'` -> `\"jkl\"`, `'6'` -> `\"mno\"`, `'7'` -> `\"pqrs\"`, `'8'` -> `\"tuv\"`, `'9'` -> `\"wxyz\"`. The key `'1'` has no letters and never appears in the input."
+    "The keys map to letters like this: `'2'` -> `\"abc\"`, `'3'` -> `\"def\"`, `'4'` -> `\"ghi\"`, `'5'` -> `\"jkl\"`, `'6'` -> `\"mno\"`, `'7'` -> `\"pqrs\"`, `'8'` -> `\"tuv\"`, `'9'` -> `\"wxyz\"`. The key `'1'` has no letters and never appears in the input.",
+    "![Letter Combinations of a Phone Number, figure](assets/img/letter-combinations-of-a-phone-number-1.png)"
   ],
   "examples": [
     {

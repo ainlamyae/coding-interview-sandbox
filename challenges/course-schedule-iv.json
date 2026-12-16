@@ -13,7 +13,7 @@
     {
       "input": "numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]",
       "output": "[false,true]",
-      "explanation": "Course 1 has to be taken before course 0, so the pair [1,0] is a prerequisite relation, while [0,1] is not."
+      "explanation": "![Course Schedule IV, example 1](assets/img/course-schedule-iv-1.jpg)\nCourse 1 has to be taken before course 0, so the pair [1,0] is a prerequisite relation, while [0,1] is not."
     },
     {
       "input": "numCourses = 2, prerequisites = [], queries = [[1,0],[0,1]]",
@@ -22,7 +22,8 @@
     },
     {
       "input": "numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]]",
-      "output": "[true,true]"
+      "output": "[true,true]",
+      "explanation": "![Course Schedule IV, example 3](assets/img/course-schedule-iv-2.jpg)"
     }
   ],
   "constraints": [

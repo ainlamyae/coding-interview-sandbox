@@ -4,7 +4,8 @@
   "difficulty": "Easy",
   "description": [
     "You are given a 2D integer array `matrix`. Return its **transpose**.",
-    "The transpose of a matrix is obtained by reflecting it across its main diagonal: the value at row `i`, column `j` moves to row `j`, column `i`. So an `m x n` matrix becomes an `n x m` matrix."
+    "The transpose of a matrix is obtained by reflecting it across its main diagonal: the value at row `i`, column `j` moves to row `j`, column `i`. So an `m x n` matrix becomes an `n x m` matrix.",
+    "![Transpose Matrix, figure](assets/img/transpose-matrix-1.png)"
   ],
   "examples": [
     {

@@ -10,12 +10,12 @@
     {
       "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
       "output": "[1,2,3,6,9,8,7,4,5]",
-      "explanation": "The outer ring is read clockwise from the top-left corner (1, 2, 3, 6, 9, 8, 7, 4), and then the single center cell 5 is added."
+      "explanation": "![Spiral Matrix, example 1](assets/img/spiral-matrix-1.jpg)\nThe outer ring is read clockwise from the top-left corner (1, 2, 3, 6, 9, 8, 7, 4), and then the single center cell 5 is added."
     },
     {
       "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
       "output": "[1,2,3,4,8,12,11,10,9,5,6,7]",
-      "explanation": "After the outer ring (1, 2, 3, 4, 8, 12, 11, 10, 9, 5), only the middle row segment 6, 7 is left, read from left to right."
+      "explanation": "![Spiral Matrix, example 2](assets/img/spiral-matrix-2.jpg)\nAfter the outer ring (1, 2, 3, 4, 8, 12, 11, 10, 9, 5), only the middle row segment 6, 7 is left, read from left to right."
     }
   ],
   "constraints": [

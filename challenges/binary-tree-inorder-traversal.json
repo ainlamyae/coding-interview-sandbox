@@ -9,12 +9,12 @@
     {
       "input": "root = [1,null,2,3]",
       "output": "[1,3,2]",
-      "explanation": "The root `1` has no left child and a right child `2`, whose left child is `3`. Visiting left subtree, node, then right subtree gives `1`, then `3`, then `2`."
+      "explanation": "![Binary Tree Inorder Traversal, example 1](assets/img/binary-tree-inorder-traversal-1.png)\nThe root `1` has no left child and a right child `2`, whose left child is `3`. Visiting left subtree, node, then right subtree gives `1`, then `3`, then `2`."
     },
     {
       "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
       "output": "[4,2,6,5,7,1,3,9,8]",
-      "explanation": "Node `2` has children `4` and `5`; node `5` has children `6` and `7`; node `3` has only a right child `8`, whose left child is `9`. The left subtree of the root yields `[4,2,6,5,7]`, then comes `1`, then the right subtree yields `[3,9,8]`."
+      "explanation": "![Binary Tree Inorder Traversal, example 2](assets/img/binary-tree-inorder-traversal-2.png)\nNode `2` has children `4` and `5`; node `5` has children `6` and `7`; node `3` has only a right child `8`, whose left child is `9`. The left subtree of the root yields `[4,2,6,5,7]`, then comes `1`, then the right subtree yields `[3,9,8]`."
     },
     {
       "input": "root = []",

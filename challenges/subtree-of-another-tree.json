@@ -10,12 +10,12 @@
     {
       "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
       "output": "true",
-      "explanation": "The left child of `3` is a node `4` whose children are `1` and `2`, and neither of those has children. That subtree is identical to `subRoot`."
+      "explanation": "![Subtree of Another Tree, example 1](assets/img/subtree-of-another-tree-1.jpg)\nThe left child of `3` is a node `4` whose children are `1` and `2`, and neither of those has children. That subtree is identical to `subRoot`."
     },
     {
       "input": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]",
       "output": "false",
-      "explanation": "The node `4` in `root` has the right values on top, but its child `2` has an extra left child `0`. A subtree must take every descendant, so no subtree of `root` equals `subRoot`."
+      "explanation": "![Subtree of Another Tree, example 2](assets/img/subtree-of-another-tree-2.jpg)\nThe node `4` in `root` has the right values on top, but its child `2` has an extra left child `0`. A subtree must take every descendant, so no subtree of `root` equals `subRoot`."
     }
   ],
   "constraints": [

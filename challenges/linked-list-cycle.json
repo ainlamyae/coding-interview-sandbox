@@ -11,17 +11,17 @@
     {
       "input": "head = [3,2,0,-4], pos = 1",
       "output": "true",
-      "explanation": "The last node, -4, links back to the node at index 1 (value 2), so the walk never ends."
+      "explanation": "![Linked List Cycle, example 1](assets/img/linked-list-cycle-1.png)\nThe last node, -4, links back to the node at index 1 (value 2), so the walk never ends."
     },
     {
       "input": "head = [1,2], pos = 0",
       "output": "true",
-      "explanation": "The second node links back to the first node, forming a loop."
+      "explanation": "![Linked List Cycle, example 2](assets/img/linked-list-cycle-2.png)\nThe second node links back to the first node, forming a loop."
     },
     {
       "input": "head = [1], pos = -1",
       "output": "false",
-      "explanation": "The only node points to nothing, so the list ends and there is no loop."
+      "explanation": "![Linked List Cycle, example 3](assets/img/linked-list-cycle-3.png)\nThe only node points to nothing, so the list ends and there is no loop."
     }
   ],
   "constraints": [

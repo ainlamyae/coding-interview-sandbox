@@ -9,12 +9,12 @@
     {
       "input": "root = [1,null,2,3]",
       "output": "[3,2,1]",
-      "explanation": "Node `1` has no left child and has `2` as its right child; `3` is the left child of `2`. The deepest node `3` comes first, then its parent `2`, and the root `1` comes last."
+      "explanation": "![Binary Tree Postorder Traversal, example 1](assets/img/binary-tree-postorder-traversal-1.png)\nNode `1` has no left child and has `2` as its right child; `3` is the left child of `2`. The deepest node `3` comes first, then its parent `2`, and the root `1` comes last."
     },
     {
       "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
       "output": "[4,6,7,5,2,9,8,3,1]",
-      "explanation": "The left subtree of `1` (rooted at `2`) gives `4,6,7,5,2`, the right subtree (rooted at `3`) gives `9,8,3`, and the root `1` is added at the end."
+      "explanation": "![Binary Tree Postorder Traversal, example 2](assets/img/binary-tree-postorder-traversal-2.png)\nThe left subtree of `1` (rooted at `2`) gives `4,6,7,5,2`, the right subtree (rooted at `3`) gives `9,8,3`, and the root `1` is added at the end."
     },
     {
       "input": "root = []",

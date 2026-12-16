@@ -11,12 +11,12 @@
     {
       "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
       "output": "6",
-      "explanation": "Node `6` is the deepest node with both `2` (in its left subtree) and `8` (in its right subtree) below it."
+      "explanation": "![Lowest Common Ancestor of a Binary Search Tree, example 1](assets/img/lowest-common-ancestor-of-a-binary-search-tree-1.png)\nNode `6` is the deepest node with both `2` (in its left subtree) and `8` (in its right subtree) below it."
     },
     {
       "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4",
       "output": "2",
-      "explanation": "Node `4` lies in the subtree of node `2`, and a node counts as its own descendant, so the answer is `2`."
+      "explanation": "![Lowest Common Ancestor of a Binary Search Tree, example 2](assets/img/lowest-common-ancestor-of-a-binary-search-tree-1.png)\nNode `4` lies in the subtree of node `2`, and a node counts as its own descendant, so the answer is `2`."
     },
     {
       "input": "root = [2,1], p = 2, q = 1",

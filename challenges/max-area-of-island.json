@@ -11,7 +11,7 @@
     {
       "input": "grid = [\n  [0,0,1,0,0,0,0,1,0,0,0,0,0],\n  [0,0,0,0,0,0,0,1,1,1,0,0,0],\n  [0,1,1,0,1,0,0,0,0,0,0,0,0],\n  [0,1,0,0,1,1,0,0,1,0,1,0,0],\n  [0,1,0,0,1,1,0,0,1,1,1,0,0],\n  [0,0,0,0,0,0,0,0,0,0,1,0,0],\n  [0,0,0,0,0,0,0,1,1,1,0,0,0],\n  [0,0,0,0,0,0,0,1,1,0,0,0,0]\n]",
       "output": "6",
-      "explanation": "Counting rows and columns from 0, the biggest island is the 6 land cells in rows 3 to 5 and columns 8 to 10. The answer is not 11: the 5-cell group in the bottom two rows touches that island only diagonally (cell `(5,10)` and cell `(6,9)`), and diagonal contact does not join islands."
+      "explanation": "![Max Area of Island, example 1](assets/img/max-area-of-island-1.jpg)\nCounting rows and columns from 0, the biggest island is the 6 land cells in rows 3 to 5 and columns 8 to 10. The answer is not 11: the 5-cell group in the bottom two rows touches that island only diagonally (cell `(5,10)` and cell `(6,9)`), and diagonal contact does not join islands."
     },
     {
       "input": "grid = [[0,0,0,0,0,0,0,0]]",

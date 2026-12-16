@@ -11,7 +11,7 @@
     {
       "input": "n = 4",
       "output": "[[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]",
-      "explanation": "A 4 x 4 board has exactly two valid placements of four queens, shown above."
+      "explanation": "![N-Queens, example 1](assets/img/n-queens-1.jpg)\nA 4 x 4 board has exactly two valid placements of four queens, shown above."
     },
     {
       "input": "n = 1",

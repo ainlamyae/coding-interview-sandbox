@@ -10,6 +10,7 @@
     "- `topLeft`, `topRight`, `bottomLeft`, `bottomRight`: the four children (each is `null` for a leaf).",
     "To build the tree for a square region of the grid:",
     "1. If every cell in the region has the same value, make a leaf node: set `isLeaf` to `True`, set `val` to that value, and leave all four children `null`. Stop there.",
+    "![Construct Quad Tree, figure](assets/img/construct-quad-tree-1.png)",
     "2. Otherwise, make a node with `isLeaf` set to `False` (any `val`), cut the region into four equal square quarters (top-left, top-right, bottom-left, bottom-right) and build each quarter's subtree the same way, attaching them as the four children.",
     "Start with the whole grid as the region.",
     "**Output format:** the tree is written in level order (breadth first). Each node appears as a pair `[isLeaf, val]`, where `1` means `True` and `0` means `False`. A `null` marks a missing child, that is, the four empty child slots of a leaf; trailing `null`s are left out. Because an inner node may hold either `val`, inner nodes are shown as `[0,1]` here."
@@ -18,12 +19,12 @@
     {
       "input": "grid = [[0,1],[1,0]]",
       "output": "[[0,1],[1,0],[1,1],[1,1],[1,0]]",
-      "explanation": "The grid mixes `0`s and `1`s, so the root is an inner node. Each of its four quarters is a single cell, so all four children are leaves with values `0`, `1`, `1`, `0` in the order top-left, top-right, bottom-left, bottom-right."
+      "explanation": "![Construct Quad Tree, example 1](assets/img/construct-quad-tree-2.png)\n![Construct Quad Tree, example 1](assets/img/construct-quad-tree-3.png)\nThe grid mixes `0`s and `1`s, so the root is an inner node. Each of its four quarters is a single cell, so all four children are leaves with values `0`, `1`, `1`, `0` in the order top-left, top-right, bottom-left, bottom-right."
     },
     {
       "input": "grid = [[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0]]",
       "output": "[[0,1],[1,1],[0,1],[1,1],[1,0],null,null,null,null,[1,0],[1,0],[1,1],[1,1]]",
-      "explanation": "The whole grid is mixed, so the root splits into four `4 x 4` quarters. The top-left quarter is all `1`s, the bottom-left is all `1`s and the bottom-right is all `0`s, so those three are leaves. The top-right quarter is mixed and splits again into four `2 x 2` leaves holding `0`, `0`, `1`, `1`. The four `null`s after the root's children are the empty child slots of the top-left leaf."
+      "explanation": "![Construct Quad Tree, example 2](assets/img/construct-quad-tree-4.png)\n![Construct Quad Tree, example 2](assets/img/construct-quad-tree-5.png)\nThe whole grid is mixed, so the root splits into four `4 x 4` quarters. The top-left quarter is all `1`s, the bottom-left is all `1`s and the bottom-right is all `0`s, so those three are leaves. The top-right quarter is mixed and splits again into four `2 x 2` leaves holding `0`, `0`, `1`, `1`. The four `null`s after the root's children are the empty child slots of the top-left leaf."
     }
   ],
   "constraints": [

@@ -10,7 +10,7 @@
     {
       "input": "n = 4",
       "output": "2",
-      "explanation": "On a 4 x 4 board there are exactly two ways to place four queens so that none attacks another: `[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"]` and `[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]`."
+      "explanation": "![N-Queens II, example 1](assets/img/n-queens-ii-1.jpg)\nOn a 4 x 4 board there are exactly two ways to place four queens so that none attacks another: `[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"]` and `[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]`."
     },
     {
       "input": "n = 1",

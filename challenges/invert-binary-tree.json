@@ -9,12 +9,12 @@
     {
       "input": "root = [4,2,7,1,3,6,9]",
       "output": "[4,7,2,9,6,3,1]",
-      "explanation": "The root `4` now has `7` on its left and `2` on its right. Below them, `7`'s children become `9`, `6` and `2`'s children become `3`, `1`."
+      "explanation": "![Invert Binary Tree, example 1](assets/img/invert-binary-tree-1.jpg)\nThe root `4` now has `7` on its left and `2` on its right. Below them, `7`'s children become `9`, `6` and `2`'s children become `3`, `1`."
     },
     {
       "input": "root = [2,1,3]",
       "output": "[2,3,1]",
-      "explanation": "The two children of `2` swap sides."
+      "explanation": "![Invert Binary Tree, example 2](assets/img/invert-binary-tree-2.jpg)\nThe two children of `2` swap sides."
     },
     {
       "input": "root = []",

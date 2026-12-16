@@ -12,7 +12,7 @@
     {
       "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
       "output": "4",
-      "explanation": "The rot spreads from the top-left corner one step per minute; the last fresh orange, in the bottom-right corner, turns rotten at minute 4."
+      "explanation": "![Rotting Oranges, example 1](assets/img/rotting-oranges-1.png)\nThe rot spreads from the top-left corner one step per minute; the last fresh orange, in the bottom-right corner, turns rotten at minute 4."
     },
     {
       "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",

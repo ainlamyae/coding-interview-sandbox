@@ -12,12 +12,12 @@
     {
       "input": "tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
       "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]",
-      "explanation": "Only one order uses every ticket starting from `JFK`: `JFK -> MUC -> LHR -> SFO -> SJC`."
+      "explanation": "![Reconstruct Itinerary, example 1](assets/img/reconstruct-itinerary-1.jpg)\nOnly one order uses every ticket starting from `JFK`: `JFK -> MUC -> LHR -> SFO -> SJC`."
     },
     {
       "input": "tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]",
       "output": "[\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]",
-      "explanation": "The trip `[\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"]` also uses every ticket once, but it is larger in lexical order, so the answer is the other one."
+      "explanation": "![Reconstruct Itinerary, example 2](assets/img/reconstruct-itinerary-2.jpg)\nThe trip `[\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"]` also uses every ticket once, but it is larger in lexical order, so the answer is the other one."
     }
   ],
   "constraints": [

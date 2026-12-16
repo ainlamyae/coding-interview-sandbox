@@ -11,7 +11,7 @@
     {
       "input": "matchsticks = [1,1,2,2,2]",
       "output": "true",
-      "explanation": "The sticks build a square whose sides have length 2: the two sticks of length 1 together make one side, and each stick of length 2 is a side by itself."
+      "explanation": "![Matchsticks to Square, example 1](assets/img/matchsticks-to-square-1.jpg)\nThe sticks build a square whose sides have length 2: the two sticks of length 1 together make one side, and each stick of length 2 is a side by itself."
     },
     {
       "input": "matchsticks = [3,3,3,3,4]",

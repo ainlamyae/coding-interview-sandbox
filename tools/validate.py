@@ -14,7 +14,7 @@ Reference and wrong solutions are kept out of the repository: candidates could r
 together and agree with the challenge files: every category a problem or a curve names
 exists, slugs and ids are unique, every difficulty is listed, every link is complete, each
 problem's id, title and difficulty match its challenge file, every challenge in the
-assessment pool has a file, and sitemap.xml lists exactly the home page, the roadmap, every
+assessment pool has a file, every image a statement shows exists, and sitemap.xml lists exactly the home page, the roadmap, every
 category and every problem except the assessment pool's, which must not be indexed, and every
 script and style sheet of the site in index.html carries the same release (?v=). It only
 reads; nothing is rewritten.
@@ -139,6 +139,11 @@ def check_data():
             for k in ("id", "title", "difficulty"):
                 if ch.get(k) != p.get(k):
                     fail("problem %r: %s is %r, its challenge file says %r" % (p["slug"], k, p.get(k), ch.get(k)))
+    for name in sorted(files):
+        text = open(os.path.join(root, "challenges", name + ".json"), encoding="utf-8").read()
+        for src in re.findall(r"!\[[^\]]*\]\((assets/[^)]*)\)", text):
+            if not re.match(r"^assets/img/[\w.-]+$", src) or not os.path.isfile(os.path.join(root, src)):
+                fail("challenges/%s.json: image %s does not exist in assets/img" % (name, src))
     for name in pool:
         if name not in files:
             fail("assessment.json: %r has no challenge file" % name)

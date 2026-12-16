@@ -12,12 +12,12 @@
     {
       "input": "n = 4, edges = [[1,0],[1,2],[1,3]]",
       "output": "[1]",
-      "explanation": "Node 1 is linked to every other node. Rooted at node 1 the tree has height 1; rooted at any other node it has height 2. So node 1 is the only root giving a minimum height tree."
+      "explanation": "![Minimum Height Trees, example 1](assets/img/minimum-height-trees-1.jpg)\nNode 1 is linked to every other node. Rooted at node 1 the tree has height 1; rooted at any other node it has height 2. So node 1 is the only root giving a minimum height tree."
     },
     {
       "input": "n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]",
       "output": "[3,4]",
-      "explanation": "Rooted at node 3 or at node 4, the tree has height 2. Every other choice of root gives a height of at least 3."
+      "explanation": "![Minimum Height Trees, example 2](assets/img/minimum-height-trees-2.jpg)\nRooted at node 3 or at node 4, the tree has height 2. Every other choice of root gives a height of at least 3."
     }
   ],
   "constraints": [

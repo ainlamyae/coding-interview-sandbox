@@ -10,12 +10,12 @@
     {
       "input": "root = [1,2,3,null,5,null,4]",
       "output": "[1,3,4]",
-      "explanation": "Level 0 has only `1`. Level 1 has `2` and `3`, and `3` is the rightmost. Level 2 has `5` (under `2`) and `4` (under `3`), and `4` is the rightmost."
+      "explanation": "![Binary Tree Right Side View, example 1](assets/img/binary-tree-right-side-view-1.png)\nLevel 0 has only `1`. Level 1 has `2` and `3`, and `3` is the rightmost. Level 2 has `5` (under `2`) and `4` (under `3`), and `4` is the rightmost."
     },
     {
       "input": "root = [1,2,3,4,null,null,null,5]",
       "output": "[1,3,4,5]",
-      "explanation": "The deepest levels hang off the left side: `4` is the only node on level 2 and `5` the only node on level 3, so both are visible from the right even though they are left children."
+      "explanation": "![Binary Tree Right Side View, example 2](assets/img/binary-tree-right-side-view-2.png)\nThe deepest levels hang off the left side: `4` is the only node on level 2 and `5` the only node on level 3, so both are visible from the right even though they are left children."
     },
     {
       "input": "root = [1,null,3]",

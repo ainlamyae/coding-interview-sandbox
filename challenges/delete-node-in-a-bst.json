@@ -11,7 +11,7 @@
     {
       "input": "root = [5,3,6,2,4,null,7], key = 3",
       "output": "[5,4,6,2,null,null,7]",
-      "explanation": "The node with value `3` is found and removed; its successor `4` takes its place. Another accepted answer is `[5,2,6,null,4,null,7]`, where the predecessor `2` takes its place instead."
+      "explanation": "![Delete Node in a BST, example 1](assets/img/delete-node-in-a-bst-1.jpg)\n![Delete Node in a BST, example 1](assets/img/delete-node-in-a-bst-2.jpg)\nThe node with value `3` is found and removed; its successor `4` takes its place. Another accepted answer is `[5,2,6,null,4,null,7]`, where the predecessor `2` takes its place instead."
     },
     {
       "input": "root = [5,3,6,2,4,null,7], key = 0",

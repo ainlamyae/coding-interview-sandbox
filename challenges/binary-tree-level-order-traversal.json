@@ -9,7 +9,7 @@
     {
       "input": "root = [3,9,20,null,null,15,7]",
       "output": "[[3],[9,20],[15,7]]",
-      "explanation": "Level 0 holds only the root `3`. Level 1 holds `9` and `20`, left to right. Level 2 holds the children of `20`, which are `15` and `7`."
+      "explanation": "![Binary Tree Level Order Traversal, example 1](assets/img/binary-tree-level-order-traversal-1.jpg)\nLevel 0 holds only the root `3`. Level 1 holds `9` and `20`, left to right. Level 2 holds the children of `20`, which are `15` and `7`."
     },
     {
       "input": "root = [1]",

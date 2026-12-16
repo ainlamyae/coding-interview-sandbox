@@ -11,17 +11,17 @@
     {
       "input": "heights = [[1,2,2],[3,8,2],[5,3,5]]",
       "output": "2",
-      "explanation": "Following `[1,3,5,3,5]` down the left column and along the bottom row, no step changes height by more than `2`. The route `[1,2,2,2,5]` along the top row and down the right column would need effort `3`, so it is worse."
+      "explanation": "![Path With Minimum Effort, example 1](assets/img/path-with-minimum-effort-1.png)\nFollowing `[1,3,5,3,5]` down the left column and along the bottom row, no step changes height by more than `2`. The route `[1,2,2,2,5]` along the top row and down the right column would need effort `3`, so it is worse."
     },
     {
       "input": "heights = [[1,2,3],[3,8,4],[5,3,5]]",
       "output": "1",
-      "explanation": "Going along the top row and down the right column visits `[1,2,3,4,5]`; each step changes height by exactly `1`, which beats the route `[1,3,5,3,5]`."
+      "explanation": "![Path With Minimum Effort, example 2](assets/img/path-with-minimum-effort-2.png)\nGoing along the top row and down the right column visits `[1,2,3,4,5]`; each step changes height by exactly `1`, which beats the route `[1,3,5,3,5]`."
     },
     {
       "input": "heights = [[1,2,1,1,1],[1,2,1,2,1],[1,2,1,2,1],[1,2,1,2,1],[1,1,1,2,1]]",
       "output": "0",
-      "explanation": "A winding route that uses only cells of height `1` reaches the goal without any change in height."
+      "explanation": "![Path With Minimum Effort, example 3](assets/img/path-with-minimum-effort-3.png)\nA winding route that uses only cells of height `1` reaches the goal without any change in height."
     }
   ],
   "constraints": [

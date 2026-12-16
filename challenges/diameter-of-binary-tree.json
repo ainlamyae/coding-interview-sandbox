@@ -11,7 +11,7 @@
     {
       "input": "root = [1,2,3,4,5]",
       "output": "3",
-      "explanation": "The longest paths are `4 -> 2 -> 1 -> 3` and `5 -> 2 -> 1 -> 3`. Each one uses 3 edges."
+      "explanation": "![Diameter of Binary Tree, example 1](assets/img/diameter-of-binary-tree-1.jpg)\nThe longest paths are `4 -> 2 -> 1 -> 3` and `5 -> 2 -> 1 -> 3`. Each one uses 3 edges."
     },
     {
       "input": "root = [1,2]",

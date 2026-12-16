@@ -11,12 +11,12 @@
     {
       "input": "head = [1,2,3,4,5], k = 2",
       "output": "[2,1,4,3,5]",
-      "explanation": "The blocks are [1,2] and [3,4], which become [2,1] and [4,3]. The single node 5 is left over, so it stays where it is."
+      "explanation": "![Reverse Nodes in k-Group, example 1](assets/img/reverse-nodes-in-k-group-1.jpg)\nThe blocks are [1,2] and [3,4], which become [2,1] and [4,3]. The single node 5 is left over, so it stays where it is."
     },
     {
       "input": "head = [1,2,3,4,5], k = 3",
       "output": "[3,2,1,4,5]",
-      "explanation": "The first block [1,2,3] is reversed to [3,2,1]. Only two nodes, 4 and 5, remain, which is fewer than 3, so they keep their order."
+      "explanation": "![Reverse Nodes in k-Group, example 2](assets/img/reverse-nodes-in-k-group-2.jpg)\nThe first block [1,2,3] is reversed to [3,2,1]. Only two nodes, 4 and 5, remain, which is fewer than 3, so they keep their order."
     }
   ],
   "constraints": [

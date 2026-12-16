@@ -14,7 +14,7 @@
     {
       "input": "root = [1,2,3,null,null,4,5]",
       "output": "[1,2,3,null,null,4,5]",
-      "explanation": "The root 1 has children 2 and 3; node 2 has no children, and node 3 has children 4 and 5. After a round trip through `serialize` and `deserialize` the same tree comes back."
+      "explanation": "![Serialize and Deserialize Binary Tree, example 1](assets/img/serialize-and-deserialize-binary-tree-1.jpg)\nThe root 1 has children 2 and 3; node 2 has no children, and node 3 has children 4 and 5. After a round trip through `serialize` and `deserialize` the same tree comes back."
     },
     {
       "input": "root = []",

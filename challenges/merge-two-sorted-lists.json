@@ -11,7 +11,7 @@
     {
       "input": "list1 = [1,2,4], list2 = [1,3,4]",
       "output": "[1,1,2,3,4,4]",
-      "explanation": "Taking the smaller front node at every step from the two lists gives 1, 1, 2, 3, 4, 4."
+      "explanation": "![Merge Two Sorted Lists, example 1](assets/img/merge-two-sorted-lists-1.jpg)\nTaking the smaller front node at every step from the two lists gives 1, 1, 2, 3, 4, 4."
     },
     {
       "input": "list1 = [], list2 = []",

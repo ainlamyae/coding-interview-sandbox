@@ -12,7 +12,7 @@
     {
       "input": "height = [1,8,6,2,5,4,8,3,7]",
       "output": "49",
-      "explanation": "Take the lines at index `1` (height `8`) and index `8` (height `7`). They are `8 - 1 = 7` apart and the shorter one is `7` tall, so the water is `7 * 7 = 49`. No other pair does better."
+      "explanation": "![Container With Most Water, example 1](assets/img/container-with-most-water-1.jpg)\nTake the lines at index `1` (height `8`) and index `8` (height `7`). They are `8 - 1 = 7` apart and the shorter one is `7` tall, so the water is `7 * 7 = 49`. No other pair does better."
     },
     {
       "input": "height = [1,1]",

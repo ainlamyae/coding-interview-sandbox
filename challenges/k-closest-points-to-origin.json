@@ -11,7 +11,7 @@
     {
       "input": "points = [[1,3],[-2,2]], k = 1",
       "output": "[[-2,2]]",
-      "explanation": "Point (1, 3) is at distance `sqrt(10)` from the origin, while (-2, 2) is at distance `sqrt(8)`. Since `sqrt(8) < sqrt(10)`, the point (-2, 2) is nearer. With `k = 1`, only that point is returned: `[[-2,2]]`."
+      "explanation": "![K Closest Points to Origin, example 1](assets/img/k-closest-points-to-origin-1.jpg)\nPoint (1, 3) is at distance `sqrt(10)` from the origin, while (-2, 2) is at distance `sqrt(8)`. Since `sqrt(8) < sqrt(10)`, the point (-2, 2) is nearer. With `k = 1`, only that point is returned: `[[-2,2]]`."
     },
     {
       "input": "points = [[3,3],[5,-1],[-2,4]], k = 2",

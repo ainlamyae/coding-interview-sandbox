@@ -12,12 +12,12 @@
     {
       "input": "head = [18,6,10,3]",
       "output": "[18,6,6,2,10,1,3]",
-      "explanation": "Three new nodes are added, one per adjacent pair: gcd(18, 6) = 6 goes between 18 and 6, gcd(6, 10) = 2 goes between 6 and 10, and gcd(10, 3) = 1 goes between 10 and 3."
+      "explanation": "![Insert Greatest Common Divisors in Linked List, example 1](assets/img/insert-greatest-common-divisors-in-linked-list-1.png)\nThree new nodes are added, one per adjacent pair: gcd(18, 6) = 6 goes between 18 and 6, gcd(6, 10) = 2 goes between 6 and 10, and gcd(10, 3) = 1 goes between 10 and 3."
     },
     {
       "input": "head = [7]",
       "output": "[7]",
-      "explanation": "A list with a single node has no adjacent pairs, so nothing is added and the list comes back as it was."
+      "explanation": "![Insert Greatest Common Divisors in Linked List, example 2](assets/img/insert-greatest-common-divisors-in-linked-list-2.png)\nA list with a single node has no adjacent pairs, so nothing is added and the list comes back as it was."
     }
   ],
   "constraints": [

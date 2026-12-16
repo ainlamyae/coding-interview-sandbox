@@ -11,7 +11,7 @@
     {
       "input": "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]",
       "output": "20",
-      "explanation": "One cheapest way links [0,0]-[2,2] (cost 4), [2,2]-[5,2] (cost 3), [5,2]-[7,0] (cost 4) and [2,2]-[3,10] (cost 9), for a total of 4 + 3 + 4 + 9 = 20. No set of links joining all five points costs less."
+      "explanation": "![Min Cost to Connect All Points, example 1](assets/img/min-cost-to-connect-all-points-1.png)\n![Min Cost to Connect All Points, example 1](assets/img/min-cost-to-connect-all-points-2.png)\nOne cheapest way links [0,0]-[2,2] (cost 4), [2,2]-[5,2] (cost 3), [5,2]-[7,0] (cost 4) and [2,2]-[3,10] (cost 9), for a total of 4 + 3 + 4 + 9 = 20. No set of links joining all five points costs less."
     },
     {
       "input": "points = [[3,12],[-2,5],[-4,1]]",

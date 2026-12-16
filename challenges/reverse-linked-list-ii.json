@@ -10,7 +10,7 @@
     {
       "input": "head = [1,2,3,4,5], left = 2, right = 4",
       "output": "[1,4,3,2,5]",
-      "explanation": "The nodes at positions 2 to 4 hold 2, 3 and 4; flipping that stretch gives 4, 3, 2, while 1 and 5 stay put."
+      "explanation": "![Reverse Linked List II, example 1](assets/img/reverse-linked-list-ii-1.jpg)\nThe nodes at positions 2 to 4 hold 2, 3 and 4; flipping that stretch gives 4, 3, 2, while 1 and 5 stay put."
     },
     {
       "input": "head = [5], left = 1, right = 1",

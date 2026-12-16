@@ -10,17 +10,17 @@
     {
       "input": "p = [1,2,3], q = [1,2,3]",
       "output": "true",
-      "explanation": "Both trees have root `1` with left child `2` and right child `3`, so shape and values match everywhere."
+      "explanation": "![Same Tree, example 1](assets/img/same-tree-1.jpg)\nBoth trees have root `1` with left child `2` and right child `3`, so shape and values match everywhere."
     },
     {
       "input": "p = [1,2], q = [1,null,2]",
       "output": "false",
-      "explanation": "In `p` the node `2` is the left child of the root, while in `q` it is the right child, so the shapes differ."
+      "explanation": "![Same Tree, example 2](assets/img/same-tree-2.jpg)\nIn `p` the node `2` is the left child of the root, while in `q` it is the right child, so the shapes differ."
     },
     {
       "input": "p = [1,2,1], q = [1,1,2]",
       "output": "false",
-      "explanation": "The shapes match, but the left child is `2` in `p` and `1` in `q` (and the right children differ too)."
+      "explanation": "![Same Tree, example 3](assets/img/same-tree-3.jpg)\nThe shapes match, but the left child is `2` in `p` and `1` in `q` (and the right children differ too)."
     }
   ],
   "constraints": [
