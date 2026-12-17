@@ -53,6 +53,7 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
 - **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
 - **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. Problems with a challenge file run their tests; the others have the editor only, with no tests yet.
+- **Marker board:** 🖍️ in the coding page's top bar, right after the 🎥, 📄 and 🔗 buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
 - **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
 - **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
@@ -133,7 +134,7 @@ Three lists in `data/` say what the site offers; `challenges/` holds only the ch
 - **`categories.json`: the roadmap**, `[{ "name", "slug", "x", "y", "after" }]`: `x` and `y` place the box on the map, `after` lists the slugs of the categories it follows (drawn as curves).
 - **`assessment.json`: the assessment wheel's pool**, a list of challenge slugs.
 
-`python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
+`python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, every image a statement shows exists, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
 
 Each challenge file has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions, which are kept out of the repository so candidates cannot read them.
 
@@ -173,8 +174,8 @@ Each challenge file has a few sample cases and a larger set of hidden edge cases
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `id`, `title`, `difficulty` | yes | LeetCode number, heading, and Easy, Medium or Hard (shown under the title) |
-| `description`, `examples`, `constraints` | yes | Statement text. Backticks and `**bold**` are supported |
+| `id`, `title`, `difficulty` | yes | LeetCode number, heading, and Easy, Medium or Hard (shown beside the title) |
+| `description`, `examples`, `constraints` | yes | Statement text. Backticks and `**bold**` are supported. An image is `![alt](assets/img/<slug>-<n>.png)`: a paragraph of its own in `description`, or at the start of an example's `explanation`, which shows it above that example's input |
 | `function`, `params` | yes | Method name and parameter names (a design problem has no `function`, and its params are `["operations", "arguments"]`) |
 | `starterCode` | yes | Initial editor content |
 | `testcases` | yes | `args` is the list of arguments, `expected` the answer, `hidden` marks cases that run only on Submit |
@@ -215,10 +216,11 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 │   │   ├── app.js              page logic
 │   │   ├── wheel.js            challenge wheel
 │   │   ├── dial.js             mode dial
+│   │   ├── board.js            marker board
 │   │   ├── roadmap.js          practice data (manifest and categories) and the roadmap drawing
 │   │   └── pyodide-worker.js   Python worker
 │   ├── python/harness.py       test harness, run inside Pyodide and by tools/validate.py
-│   └── img/                    icons and social preview image
+│   └── img/                    icons, social preview image and the statements' images (<slug>-<n>)
 ├── data/
 │   ├── manifest.json           the problems, their difficulties and link buttons
 │   ├── categories.json         the roadmap's categories
@@ -273,7 +275,7 @@ Contributions are welcome, especially new challenges.
 
 - [Pyodide](https://pyodide.org) runs Python in the browser.
 - [CodeMirror 5](https://codemirror.net) powers the editor.
-- Problem statements are written for practice and are not affiliated with LeetCode.
+- Problem statements are written for practice and are not affiliated with LeetCode. The images in the problem statements belong to [LeetCode](https://leetcode.com) and are not covered by the MIT License. The exceptions are the images in Graph Valid Tree and Number of Connected Components in an Undirected Graph, which come from [NeetCode](https://neetcode.io), and the one in Valid Sudoku, which comes from Wikimedia Commons.
 
 ## License
 

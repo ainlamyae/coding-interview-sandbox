@@ -175,6 +175,7 @@ Priority: M = must, S = should.
 | FR-23 | Every page except the mode selector shall show **← Back** at the top left, opening the page one step up (coding to list, list to roadmap, roadmap and rules to the mode selector, the assessment's coding page to the wheel, or to the rules for a challenge named in the link, reloading the page). When that page is the one before in the browser's history, ← Back shall act as the browser's Back, so both lead to the same place. All pages shall share the coding page's header bar: ← Back and the title at the top left, the page's main button at the top right. | SN-11 | S |
 | FR-24 | All practice data (difficulty order, link buttons, categories with their map positions, and problems with their category, difficulty, video length and video) shall be read from `data/manifest.json` and `data/categories.json`, so that a category, problem or link type is added by editing those files alone. | SN-07, SN-10 | M |
 | FR-25 | The System shall accept solutions in LeetCode's Python 3 form for every kind of NeetCode 250 problem: linked lists, binary trees and graphs given as LeetCode's arrays; methods that change an argument in place; class-design problems given as lists of operations; and interactive APIs. | SN-01, SN-10 | M |
+| FR-26 | The coding page shall have one bar with ← Back, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
 
 ### 3.4 Non-functional requirements
 
@@ -190,7 +191,7 @@ Priority: M = must, S = should.
 | NFR-08 | Discoverability | The page shall provide description, robots, canonical, Open Graph, Twitter and JSON-LD metadata, a sitemap, a `robots.txt` that allows indexing, and a favicon set. |
 | NFR-09 | Usability | Controls shall be labelled in plain English; the result panel shall always state the verdict first. |
 | NFR-10 | Portability | The System shall not depend on the operating system of the host or the client. |
-| NFR-11 | Licensing | The source shall be released under the MIT License. Problem statements shall be written in the project's own words, not copied from LeetCode or NeetCode, and no third-party images shall be copied. |
+| NFR-11 | Licensing | The source shall be released under the MIT License. Problem statements shall be written in the project's own words, not copied from LeetCode or NeetCode. The images in the statements belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; the README shall say so, and they are excluded from the MIT License. |
 | NFR-12 | Data integrity | Every challenge file shall pass `tools/validate.py` with a reference solution and a wrong solution, and the practice data shall pass `tools/validate.py --data`, before release. Reference solutions shall not be published with the site. |
 
 ### 3.5 Constraints and assumptions
@@ -263,7 +264,7 @@ Architectural style: client-side single-page application with an address-driven 
 | Layer | Components | Responsibility |
 | --- | --- | --- |
 | Presentation | `index.html`, `assets/css/styles.css` | Layout, gate pages, panes, result panel, metadata |
-| Application | `assets/js/app.js`, `wheel.js`, `dial.js`, `roadmap.js` | Routing and history, the two modes' pages, challenge loading, editor, run orchestration, timer, resizing |
+| Application | `assets/js/app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `board.js` | Routing and history, the two modes' pages, challenge loading, editor, run orchestration, timer, resizing |
 | Execution | `assets/js/pyodide-worker.js`, `assets/python/harness.py` | Isolated Python execution and judging per test case |
 | Data | `data/manifest.json`, `data/assessment.json`, `challenges/<slug>.json` | Practice data, the wheel's pool, problem statements and test cases |
 | Tooling | `tools/validate.py` | Check challenge files and, with `--data`, the practice data (maintainer only) |
@@ -449,9 +450,9 @@ The file is named by the problem's LeetCode slug, `challenges/<slug>.json`, and 
 | --- | --- | --- | --- |
 | `id` | integer | yes | LeetCode problem number |
 | `title` | string | yes | Heading |
-| `difficulty` | string | yes | Easy, Medium or Hard; shown under the title |
-| `description` | string[] | yes | Paragraphs in the project's own words; backticks and `**bold**` supported |
-| `examples` | object[] | yes | At least two `{input, output, explanation?}`; trees, lists and grids written as LeetCode's arrays |
+| `difficulty` | string | yes | Easy, Medium or Hard; shown beside the title |
+| `description` | string[] | yes | Paragraphs in the project's own words; backticks, `**bold**` and images, `![alt](assets/img/<file>)`, supported |
+| `examples` | object[] | yes | At least two `{input, output, explanation?}`; trees, lists and grids written as LeetCode's arrays; images at the start of `explanation` are shown above the input |
 | `constraints` | string[] | yes | Constraint list |
 | `followUp` | string | no | Note under the constraints |
 | `function` | string | yes, except design | Method the candidate implements |
@@ -584,6 +585,7 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 | M-09 Dial | `assets/js/dial.js` | 75 | Rotary mode selector: positions, click, drag, keys |
 | M-10 Roadmap | `assets/js/roadmap.js` | 63 | Load the manifest; look up categories and problems; draw the roadmap |
 | M-11 Tools | `tools/validate.py` | 196 | Check challenge files and the manifest before release |
+| M-12 Board | `assets/js/board.js` | 160 | Marker board: draw, erase, undo, clear, scroll with the text |
 
 #### Module dependencies
 
@@ -593,6 +595,7 @@ flowchart LR
     M03 --> M04[M-04 Wheel]
     M03 --> M09[M-09 Dial]
     M03 --> M10[M-10 Roadmap]
+    M03 --> M12[M-12 Board]
     M10 --> M07[M-07 Data: manifest]
     M03 --> M07b[M-07 Data: index, challenge files]
     M03 --> M05[M-05 Worker]
@@ -668,7 +671,7 @@ flowchart LR
 - Each challenge has 2 to 5 sample cases and at least 10 hidden cases (new files have at least 15) that cover minimum and maximum sizes, boundary values, disconnected or degenerate structures, and ordering variants; 2 to 4 of them are large, seeded inputs. A file stays under 300 KB.
 - Every `expected` value is computed by an independent reference solution; inputs respect the stated constraints. The reference must pass every case well within the time limit, and the starter code and a deliberately wrong solution must each fail at least one case (`tools/validate.py`).
 - Where several answers are valid, `compare` or `checker` is set accordingly.
-- Statements are written in the project's own words and checked against at least one public source; premium LeetCode problems follow NeetCode's version with LeetCode's Python 3 signature. Figures are not copied: trees, lists and grids are shown as LeetCode's arrays.
+- Statements are written in the project's own words and checked against at least one public source; premium LeetCode problems follow NeetCode's version with LeetCode's Python 3 signature. Images belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; they are kept in `assets/img/<slug>-<n>`; trees, lists and grids are also given as LeetCode's arrays.
 - The manifest lists every problem in study order; a problem without a challenge file yet opens as a stub.
 
 ### 5.7 M-09 Dial, M-10 Roadmap and M-11 Tools: design
@@ -725,7 +728,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 ├── .editorconfig  .gitignore  .nojekyll
 ├── assets/
 │   ├── css/styles.css
-│   ├── js/{app.js, wheel.js, dial.js, roadmap.js, pyodide-worker.js}
+│   ├── js/{app.js, wheel.js, dial.js, roadmap.js, board.js, pyodide-worker.js}
 │   ├── python/harness.py
 │   └── img/ (favicon.svg, PNG icons, og-image.png)
 ├── data/
@@ -794,7 +797,7 @@ Status values: **Verified (static)** = evidenced by file analysis (section 11); 
 | UT-16 | `spinWheel` | Landing position | Each index 0 to n-1 | Final angle places the target segment under the pointer | FR-08 | Planned |
 | UT-17 | Challenge schema | Required fields and types | Every challenge file | All required fields present; `args` is an array; `hidden` is boolean | FR-14 | Verified (static) |
 | UT-18 | Challenge data | Expected values | Every test case | Matches an independent reference solution; inputs within the stated constraints | FR-04 | Verified (static) |
-| UT-19 | JavaScript sources | Syntax | `app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `pyodide-worker.js` | Parse without errors | NFR-07 | Verified (static) |
+| UT-19 | JavaScript sources | Syntax | `app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `board.js`, `pyodide-worker.js` | Parse without errors | NFR-07 | Verified (static) |
 | UT-20 | Site files | Well-formedness | `site.webmanifest`, `data/assessment.json`, `data/manifest.json`, `sitemap.xml`, JSON-LD block | Parse without errors | NFR-08 | Verified (static) |
 | UT-21 | `harness` data structures | Conversion both ways | Reverse a list (`ListNode`), invert a tree (`TreeNode`), clone a graph (`Node`) | Answers converted back to LeetCode's arrays and judged right; a wrong answer judged wrong | FR-25 | Verified (automated) |
 | UT-22 | `harness` call forms | In place, design, driver, checker | Merge Sorted Array (`inPlace`), Min Stack (`design`), Guess Number (`driver`), Course Schedule II (`checker`) | Each judged right with a correct solution and wrong with a wrong one | FR-25, FR-15 | Verified (automated) |
@@ -853,6 +856,7 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-35 | Pages and titles | Tab titles | Visit each of the seven pages | Tab titles as in section 4.4.1 | FR-18 | Planned |
 | IT-36 | Wheel and session storage | New tab spins | After IT-28, open the site in a new tab and start an assessment | The wheel spins again | FR-08 | Planned |
 | IT-37 | Editor clipboard | Paste by mode | Paste into the editor in practice, then during an assessment | Pasted in practice; blocked in the assessment | FR-13 | Planned |
+| IT-38 | Marker board | Draw on a problem | Open the board; draw on the text and on the editor; scroll; erase; Undo; Clear; Ctrl+Z; Done; type in the editor; open another problem and come back | Marks on the text scroll with it; each step undone once; the page works again after Done; each problem shows its own marks | FR-26 | Verified (automated) |
 
 Exit criterion: all integration tests pass; every message type in section 4.7.1 has been exercised.
 
@@ -1014,6 +1018,7 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-23 | DD-12, DD-16, 4.4.1 | M-03 `backTo`, `showGate`, M-02 | n/a | IT-18, IT-24, IT-25, IT-32 | ST-34 | AT-11 |
 | FR-24 | DD-15, 4.6.3 | M-07 manifest, M-10, M-03 `drawPractice`, `problemLinks`, M-11 | UT-26, UT-27, UT-29 | IT-22, IT-33, IT-34 | n/a | AT-07 |
 | FR-25 | DD-04, 5.5 | M-06 | UT-21, UT-22, UT-23 | IT-30 | ST-37 | AT-10 |
+| FR-26 | n/a | M-12, M-03 `showProblem`, M-01, M-02 | UT-19 | IT-38 | n/a | n/a |
 | NFR-01 | DD-01, 4.9 | all | n/a | n/a | ST-30 | AT-08 |
 | NFR-02 | 4.10 | M-02, M-03 | n/a | n/a | ST-23 | AT-02 |
 | NFR-03 | 4.10 | M-05 | n/a | IT-01 | ST-20, ST-22 | AT-02 |
@@ -1046,7 +1051,7 @@ Coverage rule: every requirement has at least one system-level test; every funct
 | R-09 | Public repository and public site | Challenges and tests are indexable | Accept for the practice use case; use a private host for confidential banks |
 | R-10 | Timer and saved code are held in the browser | Clearing site data resets them | Documented; acceptable for the intended use |
 | R-11 | Functional tests not yet executed | Residual defects possible | Execute the Planned tests of sections 7 to 10 before relying on the System in hiring decisions |
-| R-12 | Problem statements derive from LeetCode and NeetCode problems | Copied text or figures would infringe copyright | Statements in the project's own words; no figures copied; structures shown as arrays; links send users to the original pages (NFR-11) |
+| R-12 | Problem statements derive from LeetCode and NeetCode problems | Copied text or figures would infringe copyright | Statements in the project's own words; the README states that the images belong to LeetCode (or to NeetCode or Wikimedia Commons, where credited) and are excluded from the MIT License; credit is not permission, so an owner's takedown request is answered by removing the image; links send users to the original pages (NFR-11) |
 | R-13 | Statements and tests written by agents can contain mistakes | A wrong statement or `expected` value misjudges a candidate | Each file checked against a public source and by `tools/validate.py` with a reference and a wrong solution; spot-checks by the maintainer; ST-37 |
 | R-14 | External URLs in the manifest can change or disappear | A link button leads to a missing page | URLs kept in one file; fixed by editing the manifest |
 | R-15 | Browsers skip history entries the user never interacted with | Back could skip the wheel page | The wheel's address is replaced once it stops, and its pick is kept for the tab, so Back reaches the rules with the same pick (DD-08, DD-18) |
@@ -1124,5 +1129,6 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-24 | Initial V-model documentation |
+| 1.3 | 2026-12-25 | Marker board on the coding page (FR-26, M-12); Title and difficulty of a problem on one row, its link buttons in the bar above; Images in 75 problem statements, saved in `assets/img` and written `![alt](assets/img/<file>)` in `description` and `explanation`; `tools/validate.py --data` checks that they exist; NFR-11 and R-12 changed to allow them, stating that they belong to LeetCode |
 | 1.2 | 2026-12-18 | Every page of a mode named after it (`code-rules`, `code-selection`, `code-assessment`, `code-practice`, `code-category`, `code-problem`), with no redirects from earlier names; problems and challenges named by LeetCode number in addresses; practice data split into `data/manifest.json`, `data/categories.json` and `data/assessment.json`; `tools/validate.py --data` replaces `tools/build_manifest.py`; release number (`?v=`) on every file the page loads; sitemap of every practice page, assessment challenges `noindex`; pages laid out like the coding view, with no countdown |
 | 1.1 | 2026-12-18 | Two modes of four pages each (section 4.4.1): mode dial, practice roadmap, problem lists and practice coding page; addresses and browser history for every page; ← Back on every page; practice timer; all practice data in `data/manifest.json`; harness for every LeetCode problem kind; `tools/validate.py` and `tools/build_manifest.py`; NeetCode 250 challenge bank in progress. New SN-10, SN-11, FR-21 to FR-25, NFR-12, DD-11 to DD-18, M-11, UT-21 to UT-29, IT-23 to IT-37, ST-33 to ST-37, AT-10, AT-11, R-12 to R-16 |
