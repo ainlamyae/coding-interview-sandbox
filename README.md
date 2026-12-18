@@ -22,6 +22,7 @@ No server, no database, no API keys. Host it on GitHub Pages.
 - [Overview](#overview)
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Offline use](#offline-use)
 - [How it works](#how-it-works)
 - [Using it in an interview](#using-it-in-an-interview)
 - [Challenge bank](#challenge-bank)
@@ -61,6 +62,7 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Page in the address, with working Back and Forward:** every step has its own address and history entry, and its own tab title. See [Addresses](#addresses).
 - **Challenge bank:** each challenge is one JSON file, with no code change needed to add one.
 - **Protected statement:** the problem text cannot be selected, copied or dragged.
+- **Works offline:** one script downloads the editor, Python and the videos, and runs the app with no Internet. See [Offline use](#offline-use).
 - **Search-ready:** meta tags, Open Graph and Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, favicon set and a web manifest.
 
 ## Quick start
@@ -77,6 +79,44 @@ Open <http://localhost:8000>.
 
 > Opening `index.html` by double-clicking it does not work. Browsers block `fetch` on `file://`, so the challenge files cannot load. Always serve the folder.
 
+## Offline use
+
+`tools/offline.py` downloads what the page normally takes from the Internet (the editor, Python and the 250 YouTube videos) and then runs the app without a connection.
+
+**1. Install what the download needs** (once): Python 3, ffmpeg, and Node.js or Deno. On Windows:
+
+```bash
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS
+```
+
+**2. Download everything** (once, with Internet). It is about 3 GB and can take a few hours. Stop it at any time with Ctrl+C; the same command continues where it stopped and retries what failed.
+
+```bash
+python -I tools/offline.py download
+```
+
+**3. Use the app** (any time, no Internet). This opens <http://localhost:8765> and needs only Python 3.
+
+```bash
+python -I tools/offline.py serve
+```
+
+`python -I tools/offline.py status` shows what is downloaded and what is missing.
+
+| Option of `download` | Effect |
+| --- | --- |
+| `--first <category>` | Starts with one category, then does the rest, e.g. `--first 2-d-dynamic-programming`. The names are the slugs in `data/categories.json` |
+| `--limit <n>` | Fetches at most `n` videos now |
+| `--height <pixels>` | Largest video height: 480 by default, 360 for smaller files, 720 for sharper ones. Videos already downloaded are kept; delete one to fetch it at another size |
+| `--jobs <n>` | Videos downloaded at the same time: 2 by default. More can make YouTube refuse downloads |
+| `--no-videos` | Only the editor and Python |
+| `--cookies-from-browser <browser>` | Uses that browser's YouTube sign-in, for when YouTube asks to confirm you are not a bot |
+
+- **Video names:** each video is named like its challenge file: `offline/videos/two-sum.mp4` for `challenges/two-sum.json`.
+- **Differences offline:** 🎥 plays the local video, or opens YouTube if it is not downloaded yet. The NeetCode and LeetCode buttons are left out because those sites need Internet. Code saved at another address, such as the live site or port 8000, does not appear here. If port 8765 is taken, use `serve --port <number>`.
+- **Keep `offline/` out of the repository:** git ignores it. The videos belong to their authors and are for your own offline use, subject to YouTube's terms.
+
 ## How it works
 
 ```
@@ -86,7 +126,7 @@ Open <http://localhost:8000>.
  │                 fetch ─► challenges/*.json   problem, starter code, tests
  │
  └── Web Worker ── assets/js/pyodide-worker.js
-                   └── Pyodide (from CDN) + assets/python/harness.py
+                   └── Pyodide (from CDN, or offline/) + assets/python/harness.py
                        runs the candidate's code once per test case
 ```
 
@@ -228,8 +268,10 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 ├── challenges/
 │   └── <slug>.json             one file per challenge
 ├── tools/
-│   └── validate.py             checks a challenge file against reference and wrong solutions,
-│                               and with --data the manifest, categories and pool
+│   ├── validate.py             checks a challenge file against reference and wrong solutions,
+│   │                           and with --data the manifest, categories and pool
+│   └── offline.py              downloads the editor, Python and videos, and serves the app offline
+├── offline/                    made by offline.py, ignored by git: videos/<slug>.mp4, vendor/, venv/
 └── docs/
     └── V-MODEL.md              requirements, design and test plan
 ```

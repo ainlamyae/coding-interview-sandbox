@@ -737,7 +737,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 │   └── assessment.json   the assessment wheel's pool
 ├── challenges/
 │   └── <slug>.json       one file per challenge
-├── tools/validate.py
+├── tools/{validate.py, offline.py}
 └── docs/V-MODEL.md
 ```
 
@@ -1042,7 +1042,7 @@ Coverage rule: every requirement has at least one system-level test; every funct
 | --- | --- | --- | --- |
 | R-01 | Tests are static files and can be read with developer tools | A determined candidate can see the hidden tests | Keep the bank current; use interviewer observation; use a server-side runner if secrecy is required |
 | R-02 | The rules screen, full-screen mode and copy block are honor-system controls | They cannot detect other tools, a second device or leaving full screen | Combine with a live interview; this is a deterrent, not a proctoring system |
-| R-03 | Dependency on public CDNs | Page cannot run Python if a CDN is blocked or down | Versions are pinned; self-hosting Pyodide is a future option |
+| R-03 | Dependency on public CDNs | Page cannot run Python if a CDN is blocked or down | Versions are pinned; `tools/offline.py` runs the app from local copies |
 | R-04 | First load downloads about 10 MB | Slow start on poor connections | Load in the background behind the rules screen; cached afterwards |
 | R-05 | Python's default recursion limit applies | Deep recursive solutions fail with a runtime error | Challenges avoid inputs that need recursion deeper than about 1 000 |
 | R-06 | Execution time in WebAssembly is slower than native Python | Valid but slow solutions may hit the time limit | Limits set to 5 s per case; inputs sized for linear and n log n solutions |
