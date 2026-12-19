@@ -5,3 +5,4 @@ Thumbs.db
 .idea/
 __pycache__/
 offline/
+*.mp4
