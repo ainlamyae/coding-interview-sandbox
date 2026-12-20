@@ -29,6 +29,12 @@
     "`-10^4 <= x^n <= 10^4`"
   ],
   "function": "myPow",
+  "types": {
+    "args": [
+      "float",
+      null
+    ]
+  },
   "params": [
     "x",
     "n"
@@ -36,6 +42,27 @@
   "compare": "float",
   "starterCode": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if x == 0:\n            return 0\n        if n == 0:\n            return 1\n\n        res = 1\n        for i in range(abs(n)):\n            res *= x\n        return res if n >= 0 else 1 / res\n"
+    },
+    {
+      "name": "Binary Exponentiation (Recursive)",
+      "time": "O(log n)",
+      "space": "O(log n) for recursion stack",
+      "code": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        def helper(x, n):\n            if x == 0:\n                return 0\n            if n == 0:\n                return 1\n\n            res = helper(x * x, n // 2)\n            return x * res if n % 2 else res\n\n        res = helper(x, abs(n))\n        return res if n >= 0 else 1 / res\n"
+    },
+    {
+      "name": "Binary Exponentiation (Iterative)",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if x == 0:\n            return 0\n        if n == 0:\n            return 1\n\n        res = 1\n        power = abs(n)\n\n        while power:\n            if power & 1:\n                res *= x\n            x *= x\n            power >>= 1\n\n        return res if n >= 0 else 1 / res\n"
+    }
+  ],
   "testcases": [
     {"args": [2.0, 10], "expected": 1024.0, "hidden": false},
     {"args": [2.1, 3], "expected": 9.261000000000001, "hidden": false},

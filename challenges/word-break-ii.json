@@ -38,6 +38,38 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(m + n * 2^n)",
+      "space": "O(m + 2^n)",
+      "code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        wordDict = set(wordDict)\n\n        def backtrack(i):\n            if i == len(s):\n                res.append(\" \".join(cur))\n                return\n\n            for j in range(i, len(s)):\n                w = s[i:j + 1]\n                if w in wordDict:\n                    cur.append(w)\n                    backtrack(j + 1)\n                    cur.pop()\n\n        cur = []\n        res = []\n        backtrack(0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking + Trie",
+      "time": "O(m + n * 2^n)",
+      "space": "O(m + 2^n)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.isWord = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word):\n        curr = self.root\n        for c in word:\n            if c not in curr.children:\n                curr.children[c] = TrieNode()\n            curr = curr.children[c]\n        curr.isWord = True\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        trie = Trie()\n        for word in wordDict:\n            trie.addWord(word)\n\n        def backtrack(i, path):\n            if i == len(s):\n                res.append(\" \".join(path))\n                return\n\n            node = trie.root\n            word = []\n            for i in range(i, len(s)):\n                char = s[i]\n                if char not in node.children:\n                    break\n\n                word.append(char)\n                node = node.children[char]\n\n                if node.isWord:\n                    path.append(\"\".join(word))\n                    backtrack(i + 1, path)\n                    path.pop()\n\n        res = []\n        backtrack(0, [])\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m + n * 2^n)",
+      "space": "O(m + n * 2^n)",
+      "code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        wordDict = set(wordDict)\n        cache = {}\n\n        def backtrack(i):\n            if i == len(s):\n                return [\"\"]\n            if i in cache:\n                return cache[i]\n\n            res = []\n            for j in range(i, len(s)):\n                w = s[i:j + 1]\n                if w not in wordDict:\n                    continue\n                strings = backtrack(j + 1)\n                for substr in strings:\n                    sentence = w\n                    if substr:\n                        sentence += \" \" + substr\n                    res.append(sentence)\n            cache[i] = res\n            return res\n\n        return backtrack(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(m + n * 2^n)",
+      "space": "O(m + n * 2^n)",
+      "code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        wordSet = set(wordDict)\n        n = len(s)\n        dp = [[] for _ in range(n + 1)]\n        dp[0] = [\"\"]\n\n        for i in range(1, n + 1):\n            for j in range(i):\n                if s[j:i] in wordSet:\n                    for sentence in dp[j]:\n                        dp[i].append((sentence + \" \" + s[j:i]).strip())\n\n        return dp[n]\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) Using Trie",
+      "time": "O(m + n * 2^n)",
+      "space": "O(m + n * 2^n)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.isWord = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word):\n        curr = self.root\n        for c in word:\n            if c not in curr.children:\n                curr.children[c] = TrieNode()\n            curr = curr.children[c]\n        curr.isWord = True\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        trie = Trie()\n        for word in wordDict:\n            trie.addWord(word)\n\n        cache = {}\n\n        def backtrack(index):\n            if index == len(s):\n                return [\"\"]\n            if index in cache:\n                return cache[index]\n\n            res = []\n            curr = trie.root\n            for i in range(index, len(s)):\n                char = s[i]\n                if char not in curr.children:\n                    break\n                curr = curr.children[char]\n                if curr.isWord:\n                    for suffix in backtrack(i + 1):\n                        if suffix:\n                            res.append(s[index:i + 1] + \" \" + suffix)\n                        else:\n                            res.append(s[index:i + 1])\n\n            cache[index] = res\n            return res\n\n        return backtrack(0)\n"
+    }
+  ],
   "testcases": [
     {"args":["catsanddog",["cat","cats","and","sand","dog"]],"expected":["cat sand dog","cats and dog"],"hidden":false},
     {"args":["pineapplepenapple",["apple","pen","applepen","pine","pineapple"]],"expected":["pine apple pen apple","pine applepen apple","pineapple pen apple"],"hidden":false},

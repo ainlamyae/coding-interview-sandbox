@@ -35,6 +35,34 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Dynamic Programming (Top-Down) - I",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        n = len(stoneValue)\n        dp = [[None] * 2 for _ in range(n)]\n\n        def dfs(i, alice):\n            if i >= n:\n                return 0\n            if dp[i][alice] is not None:\n                return dp[i][alice]\n\n            res = float(\"-inf\") if alice == 1 else float(\"inf\")\n            score = 0\n            for j in range(i, min(i + 3, n)):\n                if alice == 1:\n                    score += stoneValue[j]\n                    res = max(res, score + dfs(j + 1, 0))\n                else:\n                    score -= stoneValue[j]\n                    res = min(res, score + dfs(j + 1, 1))\n\n            dp[i][alice] = res\n            return res\n\n        result = dfs(0, 1)\n        if result == 0:\n            return \"Tie\"\n        return \"Alice\" if result > 0 else \"Bob\"\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) - II",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        n = len(stoneValue)\n        dp = {}\n\n        def dfs(i):\n            if i >= n:\n                return 0\n            if i in dp:\n                return dp[i]\n\n            res, total = float(\"-inf\"), 0\n            for j in range(i, min(i + 3, n)):\n                total += stoneValue[j]\n                res = max(res, total - dfs(j + 1))\n\n            dp[i] = res\n            return res\n\n        result = dfs(0)\n        if result == 0:\n            return \"Tie\"\n        return \"Alice\" if result > 0 else \"Bob\"\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        n = len(stoneValue)\n        dp = [float(\"-inf\")] * (n + 1)\n        dp[n] = 0\n\n        for i in range(n - 1, -1, -1):\n            total = 0\n            for j in range(i, min(i + 3, n)):\n                total += stoneValue[j]\n                dp[i] = max(dp[i], total - dp[j + 1])\n\n        result = dp[0]\n        if result == 0:\n            return \"Tie\"\n        return \"Alice\" if result > 0 else \"Bob\"\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        n = len(stoneValue)\n        dp = [0] * 4\n\n        for i in range(n - 1, -1, -1):\n            total = 0\n            dp[i % 4] = float(\"-inf\")\n            for j in range(i, min(i + 3, n)):\n                total += stoneValue[j]\n                dp[i % 4] = max(dp[i % 4], total - dp[(j + 1) % 4])\n\n        if dp[0] == 0:\n            return \"Tie\"\n        return \"Alice\" if dp[0] > 0 else \"Bob\"\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,7]],"expected":"Bob","hidden":false},
     {"args":[[1,2,3,-9]],"expected":"Alice","hidden":false},

@@ -33,6 +33,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(m * n)",
+      "space": "O(1) extra space; O(m) space for the output array",
+      "code": "class Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        n = len(intervals)\n        res = []\n        for q in queries:\n            cur = -1\n            for l, r in intervals:\n                if l <= q <= r:\n                    if cur == -1 or (r - l + 1) < cur:\n                        cur = r - l + 1\n            res.append(cur)\n        return res\n"
+    },
+    {
+      "name": "Sweep Line Algorithm",
+      "time": "O((n + m) log (n + m))",
+      "space": "O(n + m)",
+      "code": "class Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        events = []\n        # Create events for intervals\n        for idx, (start, end) in enumerate(intervals):\n            events.append((start, 0, end - start + 1, idx))\n            events.append((end, 2, end - start + 1, idx))\n\n        # Create events for queries\n        for i, q in enumerate(queries):\n            events.append((q, 1, i))\n\n        # Sort by time and type (end before query)\n        events.sort(key=lambda x: (x[0], x[1]))\n\n        # Min heap storing [size, index]\n        sizes = []\n        ans = [-1] * len(queries)\n        inactive = [False] * len(intervals)\n\n        for time, type, *rest in events:\n            if type == 0:  # Interval start\n                interval_size, idx = rest\n                heapq.heappush(sizes, (interval_size, idx))\n            elif type == 2: #Interval end\n                idx = rest[1]\n                inactive[idx] = True\n            else: # Query\n                query_idx = rest[0]\n                while sizes and inactive[sizes[0][1]]:\n                    heapq.heappop(sizes)\n                if sizes:\n                    ans[query_idx] = sizes[0][0]\n\n        return ans\n"
+    },
+    {
+      "name": "Min Heap",
+      "time": "O(n log n + m log m)",
+      "space": "O(n + m)",
+      "code": "class Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        intervals.sort()\n        minHeap = []\n        res = {}\n        i = 0\n        for q in sorted(queries):\n            while i < len(intervals) and intervals[i][0] <= q:\n                l, r = intervals[i]\n                heapq.heappush(minHeap, (r - l + 1, r))\n                i += 1\n\n            while minHeap and minHeap[0][1] < q:\n                heapq.heappop(minHeap)\n            res[q] = minHeap[0][0] if minHeap else -1\n        return [res[q] for q in queries]\n"
+    },
+    {
+      "name": "Min Segment Tree (Lazy Propagation)",
+      "time": "O((n + m) log k)",
+      "space": "O(k) extra space; O(m) space for the output array",
+      "code": "class SegmentTree:\n    def __init__(self, N):\n        self.n = N\n        self.tree = [float('inf')] * (4 * N)\n        self.lazy = [float('inf')] * (4 * N)\n\n    def propagate(self, treeidx, lo, hi):\n        if self.lazy[treeidx] != float('inf'):\n            self.tree[treeidx] = min(self.tree[treeidx], self.lazy[treeidx])\n            if lo != hi:\n                self.lazy[2 * treeidx + 1] = min(self.lazy[2 * treeidx + 1], self.lazy[treeidx])\n                self.lazy[2 * treeidx + 2] = min(self.lazy[2 * treeidx + 2], self.lazy[treeidx])\n            self.lazy[treeidx] = float('inf')\n\n    def update(self, treeidx, lo, hi, left, right, val):\n        self.propagate(treeidx, lo, hi)\n        if lo > right or hi < left:\n            return\n        if lo >= left and hi <= right:\n            self.lazy[treeidx] = min(self.lazy[treeidx], val)\n            self.propagate(treeidx, lo, hi)\n            return\n        mid = (lo + hi) // 2\n        self.update(2 * treeidx + 1, lo, mid, left, right, val)\n        self.update(2 * treeidx + 2, mid + 1, hi, left, right, val)\n        self.tree[treeidx] = min(self.tree[2 * treeidx + 1], self.tree[2 * treeidx + 2])\n\n    def query(self, treeidx, lo, hi, idx):\n        self.propagate(treeidx, lo, hi)\n        if lo == hi:\n            return self.tree[treeidx]\n        mid = (lo + hi) // 2\n        if idx <= mid:\n            return self.query(2 * treeidx + 1, lo, mid, idx)\n        else:\n            return self.query(2 * treeidx + 2, mid + 1, hi, idx)\n\n    def update_range(self, left, right, val):\n        self.update(0, 0, self.n - 1, left, right, val)\n\n    def query_point(self, idx):\n        return self.query(0, 0, self.n - 1, idx)\n\nclass Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        points = []\n        for interval in intervals:\n            points.append(interval[0])\n            points.append(interval[1])\n        for q in queries:\n            points.append(q)\n\n        # Compress the coordinates\n        points = sorted(set(points))\n        compress = {points[i]: i for i in range(len(points))}\n\n        # Lazy Segment Tree\n        segTree = SegmentTree(len(points))\n\n        for interval in intervals:\n            start = compress[interval[0]]\n            end = compress[interval[1]]\n            length = interval[1] - interval[0] + 1\n            segTree.update_range(start, end, length)\n\n        ans = []\n        for q in queries:\n            idx = compress[q]\n\n            # query for minSize\n            res = segTree.query_point(idx)\n            ans.append(res if res != float('inf') else -1)\n        return ans\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,4],[2,4],[3,6],[4,4]],[2,3,4,5]],"expected":[3,3,1,4],"hidden":false},
     {"args":[[[2,3],[2,5],[1,8],[20,25]],[2,19,5,22]],"expected":[2,-1,4,6],"hidden":false},

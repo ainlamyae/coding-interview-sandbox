@@ -40,6 +40,38 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(V * E)",
+      "space": "O(V + E)",
+      "code": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        adj = defaultdict(list)\n        for u, v, w in times:\n            adj[u].append((v, w))\n\n        dist = {node: float(\"inf\") for node in range(1, n + 1)}\n\n        def dfs(node, time):\n            if time >= dist[node]:\n                return\n\n            dist[node] = time\n            for nei, w in adj[node]:\n                dfs(nei, time + w)\n\n        dfs(k, 0)\n        res = max(dist.values())\n        return res if res < float('inf') else -1\n"
+    },
+    {
+      "name": "Floyd Warshall Algorithm",
+      "time": "O(V^3)",
+      "space": "O(V^2)",
+      "code": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        inf = float('inf')\n        dist = [[inf] * n for _ in range(n)]\n\n        for u, v, w in times:\n            dist[u-1][v-1] = w\n        for i in range(n):\n            dist[i][i] = 0\n\n        for mid in range(n):\n            for i in range(n):\n                for j in range(n):\n                    dist[i][j] = min(dist[i][j], dist[i][mid] + dist[mid][j])\n\n        res = max(dist[k-1])\n        return res if res < inf else -1\n"
+    },
+    {
+      "name": "Bellman Ford Algorithm",
+      "time": "O(V * E)",
+      "space": "O(V)",
+      "code": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        dist = [float('inf')] * n\n        dist[k - 1] = 0\n        for _ in range(n - 1):\n            for u, v, w in times:\n                if dist[u - 1] + w < dist[v - 1]:\n                    dist[v - 1] = dist[u - 1] + w\n        max_dist = max(dist)\n        return max_dist if max_dist < float('inf') else -1\n"
+    },
+    {
+      "name": "Shortest Path Faster Algorithm",
+      "time": "O(V + E) in average case, O(V * E) in worst case",
+      "space": "O(V + E)",
+      "code": "class Solution:\n    def networkDelayTime(self, times, n, k):\n        adj = defaultdict(list)\n        for u, v, w in times:\n            adj[u].append((v, w))\n\n        dist = {node: float(\"inf\") for node in range(1, n + 1)}\n        q = deque([(k, 0)])\n        dist[k] = 0\n\n        while q:\n            node, time = q.popleft()\n            if dist[node] < time:\n                continue\n            for nei, w in adj[node]:\n                if time + w < dist[nei]:\n                    dist[nei] = time + w\n                    q.append((nei, time + w))\n\n        res = max(dist.values())\n        return res if res < float('inf') else -1\n"
+    },
+    {
+      "name": "Dijkstra's Algorithm",
+      "time": "O(E log V)",
+      "space": "O(V + E)",
+      "code": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        edges = collections.defaultdict(list)\n        for u, v, w in times:\n            edges[u].append((v, w))\n\n        minHeap = [(0, k)]\n        visit = set()\n        t = 0\n        while minHeap:\n            w1, n1 = heapq.heappop(minHeap)\n            if n1 in visit:\n                continue\n            visit.add(n1)\n            t = w1\n\n            for n2, w2 in edges[n1]:\n                if n2 not in visit:\n                    heapq.heappush(minHeap, (w1 + w2, n2))\n        return t if len(visit) == n else -1\n"
+    }
+  ],
   "testcases": [
     {"args":[[[2,1,1],[2,3,1],[3,4,1]],4,2],"expected":2,"hidden":false},
     {"args":[[[1,2,1]],2,1],"expected":1,"hidden":false},

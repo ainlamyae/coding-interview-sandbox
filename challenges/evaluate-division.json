@@ -44,6 +44,32 @@
   "compare": "float",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Breadth First Search",
+      "time": "O(m * n)",
+      "space": "O(n + m)",
+      "code": "class Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        adj = collections.defaultdict(list)  # Map a -> list of [b, a/b]\n\n        for i, eq in enumerate(equations):\n            a, b = eq\n            adj[a].append((b, values[i]))\n            adj[b].append((a, 1 / values[i]))\n\n        def bfs(src, target):\n            if src not in adj or target not in adj:\n                return -1\n            q, visit = deque([(src, 1)]), set()\n            visit.add(src)\n\n            while q:\n                node, w = q.popleft()\n                if node == target:\n                    return w\n                for nei, weight in adj[node]:\n                    if nei not in visit:\n                        q.append((nei, w * weight))\n                        visit.add(nei)\n            return -1\n\n        return [bfs(q[0], q[1]) for q in queries]\n"
+    },
+    {
+      "name": "Depth First Search",
+      "time": "O(e + m * (n + e))",
+      "space": "O(n + e + m)",
+      "code": "class Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        adj = collections.defaultdict(list)  # Map a -> list of [b, a/b]\n\n        for i, eq in enumerate(equations):\n            a, b = eq\n            adj[a].append((b, values[i]))\n            adj[b].append((a, 1 / values[i]))\n\n        def dfs(src, target, visited):\n            if src not in adj or target not in adj:\n                return -1\n            if src == target:\n                return 1\n\n            visited.add(src)\n\n            for nei, weight in adj[src]:\n                if nei not in visited:\n                    result = dfs(nei, target, visited)\n                    if result != -1:\n                        return weight * result\n\n            return -1\n\n        return [dfs(q[0], q[1], set()) for q in queries]\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "time": "O((m + n) log n)",
+      "space": "O(n + m)",
+      "code": "class UnionFind:\n    def __init__(self):\n        self.parent = {}\n        self.weight = {}\n\n    def add(self, x):\n        if x not in self.parent:\n            self.parent[x] = x\n            self.weight[x] = 1.0\n\n    def find(self, x):\n        if x != self.parent[x]:\n            orig_parent = self.parent[x]\n            self.parent[x] = self.find(self.parent[x])\n            self.weight[x] *= self.weight[orig_parent]\n        return self.parent[x]\n\n    def union(self, x, y, value):\n        self.add(x)\n        self.add(y)\n        root_x = self.find(x)\n        root_y = self.find(y)\n\n        if root_x != root_y:\n            self.parent[root_x] = root_y\n            self.weight[root_x] = value * self.weight[y] / self.weight[x]\n\n    def get_ratio(self, x, y):\n        if x not in self.parent or y not in self.parent or self.find(x) != self.find(y):\n            return -1.0\n        return self.weight[x] / self.weight[y]\n\nclass Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        uf = UnionFind()\n\n        for (a, b), value in zip(equations, values):\n            uf.union(a, b, value)\n\n        return [uf.get_ratio(a, b) for a, b in queries]\n"
+    },
+    {
+      "name": "Floyd Warshall",
+      "time": "O(m + n^3)",
+      "space": "O(n^2 + m)",
+      "code": "class Solution:\n    def calcEquation(self, equations, values, queries):\n        graph = collections.defaultdict(dict)\n\n        for (a, b), value in zip(equations, values):\n            graph[a][b] = value\n            graph[b][a] = 1.0 / value\n\n        for k in graph:\n            for i in graph[k]:\n                for j in graph[k]:\n                    if j not in graph[i]:\n                        graph[i][j] = graph[i][k] * graph[k][j]\n\n        result = []\n        for a, b in queries:\n            if a in graph and b in graph[a]:\n                result.append(graph[a][b])\n            else:\n                result.append(-1.0)\n        return result\n"
+    }
+  ],
   "testcases": [
     {"args":[[["a","b"],["b","c"]],[2.0,3.0],[["a","c"],["b","a"],["a","e"],["a","a"],["x","x"]]],"expected":[6.0,0.5,-1.0,1.0,-1.0],"hidden":false},
     {"args":[[["a","b"],["b","c"],["bc","cd"]],[1.5,2.5,5.0],[["a","c"],["c","b"],["bc","cd"],["cd","bc"]]],"expected":[3.75,0.4,5.0,0.2],"hidden":false},

@@ -36,6 +36,38 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Linear Search",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        for i in range(len(nums)):\n            if nums[i] >= target:\n                return i\n        return len(nums)\n"
+    },
+    {
+      "name": "Binary Search - I",
+      "time": "O(log n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        res = len(nums)\n        l, r = 0, len(nums) - 1\n        while l <= r:\n            mid = (l + r) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] > target:\n                res = mid\n                r = mid - 1\n            else:\n                l = mid + 1\n        return res\n"
+    },
+    {
+      "name": "Binary Search - II",
+      "time": "O(log n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums) - 1\n        while l <= r:\n            mid = (l + r) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] > target:\n                r = mid - 1\n            else:\n                l = mid + 1\n        return l\n"
+    },
+    {
+      "name": "Binary Search (Lower Bound)",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums)\n        while l < r:\n            m = l + ((r - l) // 2)\n            if nums[m] >= target:\n                r = m\n            elif nums[m] < target:\n                l = m + 1\n        return l\n"
+    },
+    {
+      "name": "Built-In Binary Search Function",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "import bisect\nclass Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        return bisect.bisect_left(nums, target)\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,3,5,6],5],"expected":2,"hidden":false},
     {"args":[[1,3,5,6],2],"expected":1,"hidden":false},

@@ -34,6 +34,27 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(m * n * 4^(m * n))",
+      "space": "O(m * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        ROWS, COLS = len(matrix), len(matrix[0])\n        directions = [[-1, 0], [1, 0], [0, -1], [0, 1]]\n\n        def dfs(r, c, prevVal):\n            if (min(r, c) < 0 or r >= ROWS or\n                c >= COLS or matrix[r][c] <= prevVal\n            ):\n                return 0\n\n            res = 1\n            for d in directions:\n                res = max(res, 1 + dfs(r + d[0], c + d[1], matrix[r][c]))\n            return res\n\n        LIP = 0\n        for r in range(ROWS):\n            for c in range(COLS):\n                LIP = max(LIP, dfs(r, c, float('-inf')))\n        return LIP\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        ROWS, COLS = len(matrix), len(matrix[0])\n        dp = {}  # (r, c) -> LIP\n\n        def dfs(r, c, prevVal):\n            if (r < 0 or r == ROWS or c < 0 or\n                c == COLS or matrix[r][c] <= prevVal\n            ):\n                return 0\n            if (r, c) in dp:\n                return dp[(r, c)]\n\n            res = 1\n            res = max(res, 1 + dfs(r + 1, c, matrix[r][c]))\n            res = max(res, 1 + dfs(r - 1, c, matrix[r][c]))\n            res = max(res, 1 + dfs(r, c + 1, matrix[r][c]))\n            res = max(res, 1 + dfs(r, c - 1, matrix[r][c]))\n            dp[(r, c)] = res\n            return res\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                dfs(r, c, -1)\n        return max(dp.values())\n"
+    },
+    {
+      "name": "Topological Sort (Kahn's Algorithm)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        ROWS, COLS = len(matrix), len(matrix[0])\n        directions = [[-1, 0], [1, 0], [0, -1], [0, 1]]\n        indegree = [[0] * COLS for _ in range(ROWS)]\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                for d in directions:\n                    nr, nc = d[0] + r, d[1] + c\n                    if (0 <= nr < ROWS and 0 <= nc < COLS and\n                        matrix[nr][nc] < matrix[r][c]\n                    ):\n                        indegree[r][c] += 1\n\n        q = deque()\n        for r in range(ROWS):\n            for c in range(COLS):\n                if indegree[r][c] == 0:\n                    q.append([r, c])\n\n        LIS = 0\n        while q:\n            for _ in range(len(q)):\n                r, c = q.popleft()\n                for d in directions:\n                    nr, nc = r + d[0], c + d[1]\n                    if (0 <= nr < ROWS and 0 <= nc < COLS and\n                        matrix[nr][nc] > matrix[r][c]\n                    ):\n                        indegree[nr][nc] -= 1\n                        if indegree[nr][nc] == 0:\n                            q.append([nr, nc])\n            LIS += 1\n        return LIS\n"
+    }
+  ],
   "testcases": [
     {"args":[[[9,9,4],[6,6,8],[2,1,1]]],"expected":4,"hidden":false},
     {"args":[[[3,4,5],[3,2,6],[2,2,1]]],"expected":4,"hidden":false},

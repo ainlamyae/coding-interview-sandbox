@@ -31,6 +31,39 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        def dfs(l, r):\n            if l > r:\n                return 0\n            even = (r - l + 1) % 2 == 0\n            left = piles[l] if even else 0\n            right = piles[r] if even else 0\n            return max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)\n\n        total = sum(piles)\n        alice_score = dfs(0, len(piles) - 1)\n        return alice_score > total - alice_score\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        dp = {}\n\n        def dfs(l, r):\n            if l > r:\n                return 0\n            if (l, r) in dp:\n                return dp[(l, r)]\n            even = (r - l + 1) % 2 == 0\n            left = piles[l] if even else 0\n            right = piles[r] if even else 0\n            dp[(l, r)] = max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)\n            return dp[(l, r)]\n\n        total = sum(piles)\n        alice_score = dfs(0, len(piles) - 1)\n        return alice_score > total - alice_score\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        n = len(piles)\n        dp = [[0] * n for _ in range(n)]\n\n        for l in range(n - 1, -1, -1):\n            for r in range(l, n):\n                even = (r - l + 1) % 2 == 0\n                left = piles[l] if even else 0\n                right = piles[r] if even else 0\n                if l == r:\n                    dp[l][r] = left\n                else:\n                    dp[l][r] = max(dp[l + 1][r] + left, dp[l][r - 1] + right)\n\n        total = sum(piles)\n        alice_score = dp[0][n - 1]\n        return alice_score > total - alice_score\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        n = len(piles)\n        dp = [0] * n\n\n        for l in reversed(range(n)):\n            for r in range(l, n):\n                even = ((r - l + 1) % 2 == 0)\n                left = piles[l] if even else 0\n                right = piles[r] if even else 0\n\n                if l == r:\n                    dp[r] = left\n                else:\n                    dp[r] = max(dp[r] + left, dp[r - 1] + right)\n\n        total = sum(piles)\n        alice_score = dp[n - 1]\n        return alice_score > (total - alice_score)\n"
+    },
+    {
+      "name": "Return TRUE",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[[5,3,4,5]],"expected":true,"hidden":false},
     {"args":[[3,7,2,3]],"expected":true,"hidden":false},

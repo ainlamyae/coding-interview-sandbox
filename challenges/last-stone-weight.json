@@ -30,6 +30,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n^2 log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n\n        while len(stones) > 1:\n            stones.sort()\n            cur = stones.pop() - stones.pop()\n            if cur:\n                stones.append(cur)\n\n        return stones[0] if stones else 0\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(n^2)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        stones.sort()\n        n = len(stones)\n\n        while n > 1:\n            cur = stones.pop() - stones.pop()\n            n -= 2\n            if cur > 0:\n                l, r = 0, n\n                while l < r:\n                    mid = (l + r) // 2\n                    if stones[mid] < cur:\n                        l = mid + 1\n                    else:\n                        r = mid\n                pos = l\n                n += 1\n                stones.append(0)\n                for i in range(n - 1, pos, -1):\n                    stones[i] = stones[i - 1]\n                stones[pos] = cur\n\n        return stones[0] if n > 0 else 0\n"
+    },
+    {
+      "name": "Heap",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        stones = [-s for s in stones]\n        heapq.heapify(stones)\n\n        while len(stones) > 1:\n            first = heapq.heappop(stones)\n            second = heapq.heappop(stones)\n            if second > first:\n                heapq.heappush(stones, first - second)\n\n        stones.append(0)\n        return abs(stones[0])\n"
+    },
+    {
+      "name": "Bucket Sort",
+      "time": "O(n + w)",
+      "space": "O(w)",
+      "code": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n\n        maxStone = max(stones)\n        bucket = [0] * (maxStone + 1)\n        for stone in stones:\n            bucket[stone] += 1\n\n        first = second = maxStone\n        while first > 0:\n            if bucket[first] % 2 == 0:\n                first -= 1\n                continue\n\n            j = min(first - 1, second)\n            while j > 0 and bucket[j] == 0:\n                j -= 1\n\n            if j == 0:\n                return first\n            second = j\n            bucket[first] -= 1\n            bucket[second] -= 1\n            bucket[first - second] += 1\n            first = max(first - second, second)\n        return first\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,7,4,1,8,1]],"expected":1,"hidden":false},
     {"args":[[1]],"expected":1,"hidden":false},

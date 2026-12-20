@@ -30,6 +30,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        dp = {}\n\n        def dfs(alice, i, M):\n            if i == len(piles):\n                return 0\n            if (alice, i, M) in dp:\n                return dp[(alice, i, M)]\n\n            res = 0 if alice else float(\"inf\")\n            total = 0\n            for X in range(1, 2 * M + 1):\n                if i + X > len(piles):\n                    break\n                total += piles[i + X - 1]\n                if alice:\n                    res = max(res, total + dfs(not alice, i + X, max(M, X)))\n                else:\n                    res = min(res, dfs(not alice, i + X, max(M, X)))\n\n            dp[(alice, i, M)] = res\n            return res\n\n        return dfs(True, 0, 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) + Suffix Sum",
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        n = len(piles)\n        dp = [[None] * (n + 1) for _ in range(n)]\n        suffix_sum = [0] * n\n        suffix_sum[-1] = piles[-1]\n        for i in range(n - 2, -1, -1):\n            suffix_sum[i] = piles[i] + suffix_sum[i + 1]\n\n        def dfs(i, M):\n            if i == n:\n                return 0\n            if dp[i][M] is not None:\n                return dp[i][M]\n\n            res = 0\n            for X in range(1, 2 * M + 1):\n                if i + X > n:\n                    break\n                res = max(res, suffix_sum[i] - dfs(i + X, max(M, X)))\n            dp[i][M] = res\n            return res\n\n        return dfs(0, 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        n = len(piles)\n        dp = [[[0] * (n + 1) for _ in range(n + 1)] for _ in range(2)]\n\n        for i in range(n - 1, -1, -1):\n            for M in range(1, n + 1):\n                total = 0\n                dp[1][i][M] = 0\n                dp[0][i][M] = float(\"inf\")\n\n                for X in range(1, 2 * M + 1):\n                    if i + X > n:\n                        break\n                    total += piles[i + X - 1]\n\n                    dp[1][i][M] = max(dp[1][i][M], total + dp[0][i + X][max(M, X)])\n                    dp[0][i][M] = min(dp[0][i][M], dp[1][i + X][max(M, X)])\n\n        return dp[1][0][1]\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up) + Suffix Sum",
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        n = len(piles)\n        suffix_sum = [0] * n\n        suffix_sum[-1] = piles[-1]\n        for i in range(n - 2, -1, -1):\n            suffix_sum[i] = piles[i] + suffix_sum[i + 1]\n\n        dp = [[0] * (n + 1) for _ in range(n + 1)]\n\n        for i in range(n - 1, -1, -1):\n            for M in range(1, n + 1):\n                for X in range(1, 2 * M + 1):\n                    if i + X > n:\n                        break\n                    dp[i][M] = max(dp[i][M], suffix_sum[i] - dp[i + X][max(M, X)])\n\n        return dp[0][1]\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,7,9,4,4]],"expected":10,"hidden":false},
     {"args":[[1,2,3,4,5,100]],"expected":104,"hidden":false},

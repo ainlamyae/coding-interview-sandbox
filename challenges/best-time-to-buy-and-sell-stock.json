@@ -29,6 +29,27 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        res = 0\n        for i in range(len(prices)):\n            buy = prices[i]\n            for j in range(i + 1, len(prices)):\n                sell  = prices[j]\n                res = max(res, sell - buy)\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        l, r = 0, 1\n        maxP = 0\n\n        while r < len(prices):\n            if prices[l] < prices[r]:\n                profit = prices[r] - prices[l]\n                maxP = max(maxP, profit)\n            else:\n                l = r\n            r += 1\n        return maxP\n"
+    },
+    {
+      "name": "Dynamic Programming",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        maxP = 0\n        minBuy = prices[0]\n\n        for sell in prices:\n            maxP = max(maxP, sell - minBuy)\n            minBuy = min(minBuy, sell)\n        return maxP\n"
+    }
+  ],
   "testcases": [
     {"args":[[7,1,5,3,6,4]],"expected":5,"hidden":false},
     {"args":[[7,6,4,3,1]],"expected":0,"hidden":false},

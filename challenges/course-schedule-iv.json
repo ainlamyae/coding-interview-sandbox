@@ -46,6 +46,39 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force (DFS)",
+      "time": "O((V + E) * m)",
+      "space": "O(V + E + m)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        adj = [[] for _ in range(numCourses)]\n        for u, v in prerequisites:\n            adj[u].append(v)\n\n        def dfs(node, target):\n            if node == target:\n                return True\n            for nei in adj[node]:\n                if dfs(nei, target):\n                    return True\n            return False\n\n        res = []\n        for u, v in queries:\n            res.append(dfs(u, v))\n        return res\n"
+    },
+    {
+      "name": "Depth First Search (Hash Set)",
+      "time": "O(V * (V + E) + m)",
+      "space": "O(V^2 + E + m)",
+      "code": "class Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        adj = defaultdict(list)\n        for prereq, crs in prerequisites:\n            adj[crs].append(prereq)\n\n        def dfs(crs):\n            if crs not in prereqMap:\n                prereqMap[crs] = set()\n                for prereq in adj[crs]:\n                    prereqMap[crs] |= dfs(prereq)\n                prereqMap[crs].add(crs)\n            return prereqMap[crs]\n\n        prereqMap = {}\n        for crs in range(numCourses):\n            dfs(crs)\n\n        res = []\n        for u, v in queries:\n            res.append(u in prereqMap[v])\n        return res\n"
+    },
+    {
+      "name": "Depth First Search (Memoization)",
+      "time": "O(V * (V + E) + m)",
+      "space": "O(V^2 + E + m)",
+      "code": "class Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        adj = [[] for _ in range(numCourses)]\n        isPrereq = [[-1] * numCourses for _ in range(numCourses)]\n        for prereq, crs in prerequisites:\n            adj[crs].append(prereq)\n            isPrereq[crs][prereq] = True\n\n        def dfs(crs, prereq):\n            if isPrereq[crs][prereq] != -1:\n                return isPrereq[crs][prereq] == 1\n\n            for pre in adj[crs]:\n                if pre == prereq or dfs(pre, prereq):\n                    isPrereq[crs][prereq] = 1\n                    return True\n\n            isPrereq[crs][prereq] = 0\n            return False\n\n        res = []\n        for u, v in queries:\n            res.append(dfs(v, u))\n        return res\n"
+    },
+    {
+      "name": "Topological Sort (Kahn's Algorithm)",
+      "time": "O(V * (V + E) + m)",
+      "space": "O(V^2 + E + m)",
+      "code": "class Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        adj = [set() for _ in range(numCourses)]\n        indegree = [0] * numCourses\n        isPrereq = [set() for _ in range(numCourses)]\n\n        for pre, crs in prerequisites:\n            adj[pre].add(crs)\n            indegree[crs] += 1\n\n        q = deque([i for i in range(numCourses) if indegree[i] == 0])\n\n        while q:\n            node = q.popleft()\n            for neighbor in adj[node]:\n                isPrereq[neighbor].add(node)\n                isPrereq[neighbor].update(isPrereq[node])\n                indegree[neighbor] -= 1\n                if indegree[neighbor] == 0:\n                    q.append(neighbor)\n\n        return [u in isPrereq[v] for u, v in queries]\n"
+    },
+    {
+      "name": "Floyd Warshall Algorithm",
+      "time": "O(V^3 + E + m)",
+      "space": "O(V^2 + E + m)",
+      "code": "class Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        res = []\n        adj = [[False] * numCourses for _ in range(numCourses)]\n\n        for pre, crs in prerequisites:\n            adj[pre][crs] = True\n\n        for k in range(numCourses):\n            for i in range(numCourses):\n                for j in range(numCourses):\n                    adj[i][j] = adj[i][j] or (adj[i][k] and adj[k][j])\n\n        for u, v in queries:\n            res.append(adj[u][v])\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[2,[[1,0]],[[0,1],[1,0]]],"expected":[false,true],"hidden":false},
     {"args":[2,[],[[1,0],[0,1]]],"expected":[false,false],"hidden":false},

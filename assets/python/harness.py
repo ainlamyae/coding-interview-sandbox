@@ -6,7 +6,8 @@ says how to call the code and how to check it; every key is optional:
   "types":   {"args": ["ListNode", null, ...], "return": "TreeNode"}
              converts JSON to and from ListNode, TreeNode and Node (graph): a list is
              [1,2,3]; a tree is LeetCode's level order [3,9,20,null,null,15,7]; a graph is
-             an adjacency list [[2,4],[1,3],...] of nodes 1..n.
+             an adjacency list [[2,4],[1,3],...] of nodes 1..n. "float" keeps a whole number
+             a float: the page's JavaScript sends 2.0 as 2, which Python would read as an int.
   "inPlace": 0          the answer is argument 0 after the call (the method returns nothing)
   "design":  true       a class-design problem: args are [operations, arguments], as on
                         LeetCode; the answer is the list of what each call returned
@@ -143,7 +144,7 @@ def graph_values(node):
     return [sorted(m.val for m in seen[v].neighbors) for v in sorted(seen)]
 
 
-TO_PY = {"ListNode": build_list, "TreeNode": build_tree, "Node": build_graph}
+TO_PY = {"ListNode": build_list, "TreeNode": build_tree, "Node": build_graph, "float": float}
 TO_JSON = {"ListNode": list_values, "TreeNode": tree_values, "Node": graph_values}
 
 

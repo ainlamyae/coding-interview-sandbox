@@ -29,6 +29,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^(m + n))",
+      "space": "O(m + n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        def dfs(r, c):\n            if r == len(grid) - 1 and c == len(grid[0]) - 1:\n                return grid[r][c]\n            if r == len(grid) or c == len(grid[0]):\n                return float('inf')\n            return grid[r][c] + min(dfs(r + 1, c), dfs(r, c + 1))\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        m, n = len(grid), len(grid[0])\n        dp = [[-1] * n for _ in range(m)]\n\n        def dfs(r, c):\n            if r == m - 1 and c == n - 1:\n                return grid[r][c]\n            if r == m or c == n:\n                return float('inf')\n            if dp[r][c] != -1:\n                return dp[r][c]\n\n            dp[r][c] = grid[r][c] + min(dfs(r + 1, c), dfs(r, c + 1))\n            return dp[r][c]\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        dp = [[float(\"inf\")] * (COLS + 1) for _ in range(ROWS + 1)]\n        dp[ROWS - 1][COLS] = 0\n\n        for r in range(ROWS - 1, -1, -1):\n            for c in range(COLS - 1, -1, -1):\n                dp[r][c] = grid[r][c] + min(dp[r + 1][c], dp[r][c + 1])\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        dp = [float(\"inf\")] * (COLS + 1)\n        dp[COLS - 1] = 0\n\n        for r in range(ROWS - 1, -1, -1):\n            for c in range(COLS - 1, -1, -1):\n                dp[c] = grid[r][c] + min(dp[c], dp[c + 1])\n\n        return dp[0]\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,3,1],[1,5,1],[4,2,1]]],"expected":7,"hidden":false},
     {"args":[[[1,2,3],[4,5,6]]],"expected":12,"hidden":false},

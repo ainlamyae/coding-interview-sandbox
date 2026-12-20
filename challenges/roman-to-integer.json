@@ -38,6 +38,14 @@
   ],
   "starterCode": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Hash Map",
+      "time": "O(n)",
+      "space": "O(1) since we have 7 characters in the hash map",
+      "code": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        roman = {\n            \"I\": 1, \"V\": 5, \"X\": 10,\n            \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000\n        }\n        res = 0\n        for i in range(len(s)):\n            if i + 1 < len(s) and roman[s[i]] < roman[s[i + 1]]:\n                res -= roman[s[i]]\n            else:\n                res += roman[s[i]]\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":["III"],"expected":3,"hidden":false},
     {"args":["LVIII"],"expected":58,"hidden":false},

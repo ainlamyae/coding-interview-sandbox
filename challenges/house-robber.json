@@ -28,6 +28,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n\n        def dfs(i):\n            if i >= len(nums):\n                return 0\n            return max(dfs(i + 1),\n                       nums[i] + dfs(i + 2))\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        memo = [-1] * len(nums)\n\n        def dfs(i):\n            if i >= len(nums):\n                return 0\n            if memo[i] != -1:\n                return memo[i]\n            memo[i] = max(dfs(i + 1), nums[i] + dfs(i + 2))\n            return memo[i]\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        if not nums:\n            return 0\n        if len(nums) == 1:\n            return nums[0]\n\n        dp = [0] * len(nums)\n        dp[0] = nums[0]\n        dp[1] = max(nums[0], nums[1])\n\n        for i in range(2, len(nums)):\n            dp[i] = max(dp[i - 1], nums[i] + dp[i - 2])\n\n        return dp[-1]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        rob1, rob2 = 0, 0\n\n        for num in nums:\n            temp = max(num + rob1, rob2)\n            rob1 = rob2\n            rob2 = temp\n        return rob2\n"
+    }
+  ],
   "testcases": [
     {
       "args": [

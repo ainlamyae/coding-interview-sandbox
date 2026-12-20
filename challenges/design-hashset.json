@@ -30,6 +30,38 @@
   ],
   "starterCode": "class MyHashSet:\n\n    def __init__(self):\n        pass\n\n    def add(self, key: int) -> None:\n        pass\n\n    def remove(self, key: int) -> None:\n        pass\n\n    def contains(self, key: int) -> bool:\n        pass\n\n\n# Your MyHashSet object will be instantiated and called as such:\n# obj = MyHashSet()\n# obj.add(key)\n# obj.remove(key)\n# param_3 = obj.contains(key)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n) for each function call",
+      "space": "O(n)",
+      "code": "class MyHashSet:\n\n    def __init__(self):\n        self.data = []\n\n    def add(self, key: int) -> None:\n        if key not in self.data:\n            self.data.append(key)\n\n    def remove(self, key: int) -> None:\n        if key in self.data:\n            self.data.remove(key)\n\n    def contains(self, key: int) -> bool:\n        return key in self.data\n"
+    },
+    {
+      "name": "Boolean Array",
+      "time": "O(1) for each function call",
+      "space": "O(1000000) since the key is in the range [0, 1000000]",
+      "code": "class MyHashSet:\n\n    def __init__(self):\n        self.data = [False] * 1000001\n\n    def add(self, key: int) -> None:\n        self.data[key] = True\n\n    def remove(self, key: int) -> None:\n        self.data[key] = False\n\n    def contains(self, key: int) -> bool:\n        return self.data[key]\n"
+    },
+    {
+      "name": "Linked List",
+      "time": "O(n/k) for each function call",
+      "space": "O(k + m)",
+      "code": "class ListNode:\n    def __init__(self, key: int):\n        self.key = key\n        self.next = None\n\nclass MyHashSet:\n\n    def __init__(self):\n        self.set = [ListNode(0) for _ in range(10**4)]\n\n    def add(self, key: int) -> None:\n        cur = self.set[key % len(self.set)]\n        while cur.next:\n            if cur.next.key == key:\n                return\n            cur = cur.next\n        cur.next = ListNode(key)\n\n    def remove(self, key: int) -> None:\n        cur = self.set[key % len(self.set)]\n        while cur.next:\n            if cur.next.key == key:\n                cur.next = cur.next.next\n                return\n            cur = cur.next\n\n    def contains(self, key: int) -> bool:\n        cur = self.set[key % len(self.set)]\n        while cur.next:\n            if cur.next.key == key:\n                return True\n            cur = cur.next\n        return False\n"
+    },
+    {
+      "name": "Binary Search Tree",
+      "time": "O(log (n/k)) in average case, O(n/k) in worst case for each function call",
+      "space": "O(k + m)",
+      "code": "class TreeNode:\n    def __init__(self, key):\n        self.key = key\n        self.left = None\n        self.right = None\n\nclass BST:\n    def __init__(self):\n        self.root = None\n\n    def insert(self, root, key):\n        if not root:\n            return TreeNode(key)\n        if key < root.key:\n            root.left = self.insert(root.left, key)\n        elif key > root.key:\n            root.right = self.insert(root.right, key)\n        return root\n\n    def delete(self, root, key):\n        if not root:\n            return None\n        if key < root.key:\n            root.left = self.delete(root.left, key)\n        elif key > root.key:\n            root.right = self.delete(root.right, key)\n        else:\n            if not root.left:\n                return root.right\n            if not root.right:\n                return root.left\n            temp = self.minValueNode(root.right)\n            root.key = temp.key\n            root.right = self.delete(root.right, temp.key)\n        return root\n\n    def minValueNode(self, root):\n        while root.left:\n            root = root.left\n        return root\n\n    def search(self, root, key):\n        if not root:\n            return False\n        if key == root.key:\n            return True\n        elif key < root.key:\n            return self.search(root.left, key)\n        else:\n            return self.search(root.right, key)\n\n    def add(self, key):\n        self.root = self.insert(self.root, key)\n\n    def remove(self, key):\n        self.root = self.delete(self.root, key)\n\n    def contains(self, key):\n        return self.search(self.root, key)\n\nclass MyHashSet:\n    def __init__(self):\n        self.size = 10000\n        self.buckets = [BST() for _ in range(self.size)]\n\n    def _hash(self, key):\n        return key % self.size\n\n    def add(self, key: int) -> None:\n        idx = self._hash(key)\n        if not self.contains(key):\n            self.buckets[idx].add(key)\n\n    def remove(self, key: int) -> None:\n        idx = self._hash(key)\n        self.buckets[idx].remove(key)\n\n    def contains(self, key: int) -> bool:\n        idx = self._hash(key)\n        return self.buckets[idx].contains(key)\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(1) for each function call",
+      "space": "O(k)",
+      "code": "class MyHashSet:\n\n    def __init__(self):\n        # key is in the range [0, 1000000]\n        # 31251 * 32 = 1000032\n        self.set = [0] * 31251\n\n    def add(self, key: int) -> None:\n        self.set[key // 32] |= self.getMask(key)\n\n    def remove(self, key: int) -> None:\n        if self.contains(key):\n            self.set[key // 32] ^= self.getMask(key)\n\n    def contains(self, key: int) -> bool:\n        return self.set[key // 32] & self.getMask(key) != 0\n\n    def getMask(self, key: int) -> int:\n        return 1 << (key % 32)\n"
+    }
+  ],
   "testcases": [
     {"args":[["MyHashSet","add","add","contains","contains","add","contains","remove","contains"],[[],[1],[2],[1],[3],[2],[2],[2],[2]]],"expected":[null,null,null,true,false,null,true,null,false],"hidden":false},
     {"args":[["MyHashSet","remove","contains","add","add","contains","contains","remove","contains","contains"],[[],[5],[5],[0],[1000000],[0],[1000000],[0],[0],[1000000]]],"expected":[null,null,false,null,null,true,true,null,false,true],"hidden":false},

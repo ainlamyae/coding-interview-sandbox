@@ -34,6 +34,39 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force (DFS)",
+      "time": "O(n^2 log m)",
+      "space": "O(n^2)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        n = len(nums)\n        visit = [False] * n\n        adj = [[] for _ in range(n)]\n        for i in range(n):\n            for j in range(i + 1, n):\n                if math.gcd(nums[i], nums[j]) > 1:\n                    adj[i].append(j)\n                    adj[j].append(i)\n\n        def dfs(node):\n            visit[node] = True\n            for nei in adj[node]:\n                if not visit[nei]:\n                    dfs(nei)\n\n        dfs(0)\n        for node in visit:\n            if not node:\n                return False\n        return True\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "time": "O(m + n * sqrt(m))",
+      "space": "O(n log m)",
+      "code": "class UnionFind:\n    def __init__(self, n):\n        self.n = n\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        self.n -= 1\n        if self.Size[pu] < self.Size[pv]:\n            pu, pv = pv, pu\n        self.Size[pu] += self.Size[pv]\n        self.Parent[pv] = pu\n        return True\n\n    def isConnected(self):\n        return self.n == 1\n\nclass Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        uf = UnionFind(len(nums))\n\n        factor_index = {}  # f -> index of value with factor f\n        for i, n in enumerate(nums):\n            f = 2\n            while f * f <= n:\n                if n % f == 0:\n                    if f in factor_index:\n                        uf.union(i, factor_index[f])\n                    else:\n                        factor_index[f] = i\n                    while n % f == 0:\n                        n = n // f\n                f += 1\n            if n > 1:\n                if n in factor_index:\n                    uf.union(i, factor_index[n])\n                else:\n                    factor_index[n] = i\n\n        return uf.isConnected()\n"
+    },
+    {
+      "name": "Sieve of Eratosthenes + DSU",
+      "time": "O(m + n log m)",
+      "space": "O(n + m)",
+      "code": "class UnionFind:\n    def __init__(self, n):\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        if self.Size[pu] < self.Size[pv]:\n            pu, pv = pv, pu\n        self.Size[pu] += self.Size[pv]\n        self.Parent[pv] = pu\n        return True\n\nclass Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        N = len(nums)\n        if N == 1:\n            return True\n        if any(num == 1 for num in nums):\n            return False\n\n        MAX = max(nums)\n        sieve = [0] * (MAX + 1)\n        p = 2\n        while p * p <= MAX:\n            if sieve[p] == 0:\n                for composite in range(p * p, MAX + 1, p):\n                    sieve[composite] = p\n            p += 1\n\n        uf = UnionFind(N + MAX + 1)\n        for i in range(N):\n            num = nums[i]\n            if sieve[num] == 0:  # num is prime\n                uf.union(i, N + num)\n                continue\n\n            while num > 1:\n                prime = sieve[num] if sieve[num] != 0 else num\n                uf.union(i, N + prime)\n                while num % prime == 0:\n                    num //= prime\n\n        root = uf.find(0)\n        for i in range(1, N):\n            if uf.find(i) != root:\n                return False\n        return True\n"
+    },
+    {
+      "name": "Sieve of Eratosthenes + DFS",
+      "time": "O(m + n log m)",
+      "space": "O(n + m)",
+      "code": "class Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        N = len(nums)\n        if N == 1:\n            return True\n        if any(num == 1 for num in nums):\n            return False\n\n        MAX = max(nums)\n        sieve = [0] * (MAX + 1)\n        p = 2\n        while p * p <= MAX:\n            if sieve[p] == 0:\n                for composite in range(p * p, MAX + 1, p):\n                    sieve[composite] = p\n            p += 1\n\n        adj = defaultdict(list)\n        for i in range(N):\n            num = nums[i]\n            if sieve[num] == 0:  # num is prime\n                adj[i].append(N + num)\n                adj[N + num].append(i)\n                continue\n\n            while num > 1:\n                prime = sieve[num] if sieve[num] != 0 else num\n                adj[i].append(N + prime)\n                adj[N + prime].append(i)\n                while num % prime == 0:\n                    num //= prime\n\n        visited = set()\n        def dfs(node):\n            visited.add(node)\n            for nei in adj[node]:\n                if nei not in visited:\n                    dfs(nei)\n\n        dfs(0)\n        for i in range(N):\n            if i not in visited:\n                return False\n        return True\n"
+    },
+    {
+      "name": "Sieve of Eratosthenes + BFS",
+      "time": "O(m + n log m)",
+      "space": "O(n + m)",
+      "code": "class Solution:\n    def canTraverseAllPairs(self, nums: List[int]) -> bool:\n        N = len(nums)\n        if N == 1:\n            return True\n        if any(num == 1 for num in nums):\n            return False\n\n        MAX = max(nums)\n        sieve = [0] * (MAX + 1)\n        p = 2\n        while p * p <= MAX:\n            if sieve[p] == 0:\n                for composite in range(p * p, MAX + 1, p):\n                    sieve[composite] = p\n            p += 1\n\n        adj = defaultdict(list)\n        for i in range(N):\n            num = nums[i]\n            if sieve[num] == 0:  # num is prime\n                adj[i].append(N + num)\n                adj[N + num].append(i)\n                continue\n\n            while num > 1:\n                prime = sieve[num] if sieve[num] != 0 else num\n                adj[i].append(N + prime)\n                adj[N + prime].append(i)\n                while num % prime == 0:\n                    num //= prime\n\n        visited = set()\n        queue = deque([0])\n        visited.add(0)\n        while queue:\n            node = queue.popleft()\n            for nei in adj[node]:\n                if nei not in visited:\n                    visited.add(nei)\n                    queue.append(nei)\n\n        for i in range(N):\n            if i not in visited:\n                return False\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,3,6]],"expected":true,"hidden":false},
     {"args":[[3,9,5]],"expected":false,"hidden":false},

@@ -33,6 +33,26 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def removeDuplicates(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    (nums,) = args\n    if method is None:\n        raise NameError(\"Define class Solution with method removeDuplicates\")\n    k = method(nums)\n    if not isinstance(k, int) or isinstance(k, bool):\n        raise TypeError(\"removeDuplicates must return an int k, got %r\" % (k,))\n    if k < 0 or k > len(nums):\n        raise ValueError(\"k = %d is outside 0..%d (the length of nums)\" % (k, len(nums)))\n    # the judge checks k and the first k elements of nums, in order\n    return [k, list(nums[:k])]\n",
+  "solutions": [
+    {
+      "name": "Sorted Set",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def removeDuplicates(self, nums: list[int]) -> int:\n        unique = sorted(set(nums))\n        nums[:len(unique)] = unique\n        return len(unique)\n"
+    },
+    {
+      "name": "Two Pointers - I",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def removeDuplicates(self, nums: list[int]) -> int:\n        n = len(nums)\n        l = r = 0\n        while r < n:\n            nums[l] = nums[r]\n            while r < n and nums[r] == nums[l]:\n                r += 1\n            l += 1\n        return l\n"
+    },
+    {
+      "name": "Two Pointers - II",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def removeDuplicates(self, nums: list[int]) -> int:\n        l = 1\n        for r in range(1, len(nums)):\n            if nums[r] != nums[r - 1]:\n                nums[l] = nums[r]\n                l += 1\n        return l\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,1,2]],"expected":[2,[1,2]],"hidden":false},
     {"args":[[0,0,1,1,1,2,2,3,3,4]],"expected":[5,[0,1,2,3,4]],"hidden":false},

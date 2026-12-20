@@ -41,6 +41,35 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "note": "may exceed the recursion limit",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        if not preorder or not inorder:\n            return None\n\n        root = TreeNode(preorder[0])\n        mid = inorder.index(preorder[0])\n        root.left = self.buildTree(preorder[1 : mid + 1], inorder[:mid])\n        root.right = self.buildTree(preorder[mid + 1 :], inorder[mid + 1 :])\n        return root\n"
+    },
+    {
+      "name": "Hash Map + Depth First Search",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        indices = {val: idx for idx, val in enumerate(inorder)}\n\n        self.pre_idx = 0\n        def dfs(l, r):\n            if l > r:\n                return None\n\n            root_val = preorder[self.pre_idx]\n            self.pre_idx += 1\n            root = TreeNode(root_val)\n            mid = indices[root_val]\n            root.left = dfs(l, mid - 1)\n            root.right = dfs(mid + 1, r)\n            return root\n\n        return dfs(0, len(inorder) - 1)\n"
+    },
+    {
+      "name": "Depth First Search (Optimal)",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the recursion limit",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        preIdx = inIdx = 0\n        def dfs(limit):\n            nonlocal preIdx, inIdx\n            if preIdx >= len(preorder):\n                return None\n            if inorder[inIdx] == limit:\n                inIdx += 1\n                return None\n\n            root = TreeNode(preorder[preIdx])\n            preIdx += 1\n            root.left = dfs(root.val)\n            root.right = dfs(limit)\n            return root\n        return dfs(float('inf'))\n"
+    },
+    {
+      "name": "Morris Traversal",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) for the output tree",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        head = TreeNode(None)\n        curr = head\n        i, j, n = 0, 0, len(preorder)\n        while i < n and j < n:\n            # Go right and then as far left as possible\n            curr.right = TreeNode(preorder[i], right = curr.right)\n            curr = curr.right\n            i += 1\n            while i < n and curr.val != inorder[j]:\n                curr.left = TreeNode(preorder[i], right=curr)\n                curr = curr.left\n                i += 1\n            j += 1\n            while curr.right and j < n and curr.right.val == inorder[j]:\n                prev = curr.right\n                curr.right = None\n                curr = prev\n                j += 1\n\n        return head.right\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,9,20,15,7],[9,3,15,20,7]],"expected":[3,9,20,null,null,15,7],"hidden":false},
     {"args":[[-1],[-1]],"expected":[-1],"hidden":false},

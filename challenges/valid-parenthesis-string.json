@@ -33,6 +33,45 @@
   ],
   "starterCode": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(3^n)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n\n        def dfs(i, open):\n            if open < 0:\n                return False\n            if i == len(s):\n                return open == 0\n\n            if s[i] == '(':\n                return dfs(i + 1, open + 1)\n            elif s[i] == ')':\n                return dfs(i + 1, open - 1)\n            else:\n                return (dfs(i + 1, open) or\n                        dfs(i + 1, open + 1) or\n                        dfs(i + 1, open - 1))\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        n = len(s)\n        memo = [[None] * (n + 1) for _ in range(n + 1)]\n\n        def dfs(i, open):\n            if open < 0:\n                return False\n            if i == n:\n                return open == 0\n            if memo[i][open] is not None:\n                return memo[i][open]\n\n            if s[i] == '(':\n                result = dfs(i + 1, open + 1)\n            elif s[i] == ')':\n                result = dfs(i + 1, open - 1)\n            else:\n                result = (dfs(i + 1, open) or\n                          dfs(i + 1, open + 1) or\n                          dfs(i + 1, open - 1))\n\n            memo[i][open] = result\n            return result\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        n = len(s)\n        dp = [[False] * (n + 1) for _ in range(n + 1)]\n        dp[n][0] = True\n\n        for i in range(n - 1, -1, -1):\n            for open in range(n):\n                res = False\n                if s[i] == '*':\n                    res |= dp[i + 1][open + 1]\n                    if open > 0:\n                        res |= dp[i + 1][open - 1]\n                    res |= dp[i + 1][open]\n                else:\n                    if s[i] == '(':\n                        res |= dp[i + 1][open + 1]\n                    elif open > 0:\n                        res |= dp[i + 1][open - 1]\n                dp[i][open] = res\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        n = len(s)\n        dp = [False] * (n + 1)\n        dp[0] = True\n\n        for i in range(n - 1, -1, -1):\n            new_dp = [False] * (n + 1)\n            for open in range(n):\n                if s[i] == '*':\n                    new_dp[open] = (dp[open + 1] or\n                                    (open > 0 and dp[open - 1]) or\n                                    dp[open])\n                elif s[i] == '(':\n                    new_dp[open] = dp[open + 1]\n                elif open > 0:\n                    new_dp[open] = dp[open - 1]\n            dp = new_dp\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        left = []\n        star = []\n        for i, ch in enumerate(s):\n            if ch == '(':\n                left.append(i)\n            elif ch == '*':\n                star.append(i)\n            else:\n                if not left and not star:\n                    return False\n                if left:\n                    left.pop()\n                else:\n                    star.pop()\n\n        while left and star:\n            if left.pop() > star.pop():\n                return False\n        return not left\n"
+    },
+    {
+      "name": "Greedy",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        leftMin, leftMax = 0, 0\n\n        for c in s:\n            if c == \"(\":\n                leftMin, leftMax = leftMin + 1, leftMax + 1\n            elif c == \")\":\n                leftMin, leftMax = leftMin - 1, leftMax - 1\n            else:\n                leftMin, leftMax = leftMin - 1, leftMax + 1\n            if leftMax < 0:\n                return False\n            if leftMin < 0:\n                leftMin = 0\n        return leftMin == 0\n"
+    }
+  ],
   "testcases": [
     {"args":["()"],"expected":true,"hidden":false},
     {"args":["(*)"],"expected":true,"hidden":false},

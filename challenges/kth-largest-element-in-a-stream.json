@@ -34,6 +34,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass KthLargest:\n\n    def __init__(self, k: int, nums: List[int]):\n        pass\n\n    def add(self, val: int) -> int:\n        pass\n\n\n# Your KthLargest object will be instantiated and called as such:\n# obj = KthLargest(k, nums)\n# param_1 = obj.add(val)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(m * n log n)",
+      "space": "O(m) extra space; O(1) or O(n) space depending on the sorting algorithm",
+      "code": "class KthLargest:\n\n    def __init__(self, k: int, nums: List[int]):\n        self.k = k\n        self.arr = nums\n\n    def add(self, val: int) -> int:\n        self.arr.append(val)\n        self.arr.sort()\n        return self.arr[len(self.arr) - self.k]\n"
+    },
+    {
+      "name": "Min-Heap",
+      "time": "O(n + (n - k) log n + m log(k + 1))",
+      "space": "O(n + k)",
+      "code": "class KthLargest:\n\n    def __init__(self, k: int, nums: List[int]):\n        self.minHeap, self.k = nums, k\n        heapq.heapify(self.minHeap)\n        while len(self.minHeap) > k:\n            heapq.heappop(self.minHeap)\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.minHeap, val)\n        if len(self.minHeap) > self.k:\n            heapq.heappop(self.minHeap)\n        return self.minHeap[0]\n"
+    }
+  ],
   "testcases": [
     {"args":[["KthLargest","add","add","add","add","add"],[[3,[4,5,8,2]],[3],[5],[10],[9],[4]]],"expected":[null,4,5,5,8,8],"hidden":false},
     {"args":[["KthLargest","add","add","add","add"],[[4,[7,7,7,7,8,3]],[2],[10],[9],[9]]],"expected":[null,7,7,7,8],"hidden":false},

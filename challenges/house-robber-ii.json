@@ -32,6 +32,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        if len(nums) == 1:\n            return nums[0]\n        def dfs(i, flag):\n            if i >= len(nums) or (flag and i == len(nums) - 1):\n                return 0\n\n            return max(dfs(i + 1, flag),\n                       nums[i] + dfs(i + 2, flag or i == 0))\n        return max(dfs(0, True), dfs(1, False))\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        if len(nums) == 1:\n            return nums[0]\n\n        memo = [[-1] * 2 for _ in range(len(nums))]\n\n        def dfs(i, flag):\n            if i >= len(nums) or (flag and i == len(nums) - 1):\n                return 0\n            if memo[i][flag] != -1:\n                return memo[i][flag]\n            memo[i][flag] = max(dfs(i + 1, flag),\n                            nums[i] + dfs(i + 2, flag or (i == 0)))\n            return memo[i][flag]\n\n        return max(dfs(0, True), dfs(1, False))\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        if len(nums) == 1:\n            return nums[0]\n        return max(self.helper(nums[1:]),\n                   self.helper(nums[:-1]))\n\n    def helper(self, nums: List[int]) -> int:\n        if not nums:\n            return 0\n        if len(nums) == 1:\n            return nums[0]\n\n        dp = [0] * len(nums)\n        dp[0] = nums[0]\n        dp[1] = max(nums[0], nums[1])\n\n        for i in range(2, len(nums)):\n            dp[i] = max(dp[i - 1], nums[i] + dp[i - 2])\n\n        return dp[-1]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n\n    def rob(self, nums: List[int]) -> int:\n        return max(nums[0], self.helper(nums[1:]),\n                            self.helper(nums[:-1]))\n\n    def helper(self, nums):\n        rob1, rob2 = 0, 0\n\n        for num in nums:\n            newRob = max(rob1 + num, rob2)\n            rob1 = rob2\n            rob2 = newRob\n        return rob2\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,3,2]],"expected":3,"hidden":false},
     {"args":[[1,2,3,1]],"expected":4,"hidden":false},

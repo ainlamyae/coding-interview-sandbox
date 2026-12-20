@@ -29,6 +29,27 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking (Brute Force)",
+      "time": "O(4^n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        if sum(matchsticks) % 4 != 0:\n            return False\n\n        sides = [0] * 4\n\n        def dfs(i):\n            if i == len(matchsticks):\n                return sides[0] == sides[1] == sides[2] == sides[3]\n\n            for side in range(4):\n                sides[side] += matchsticks[i]\n                if dfs(i + 1):\n                    return True\n                sides[side] -= matchsticks[i]\n\n            return False\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Backtracking (Pruning)",
+      "time": "O(4^n)",
+      "space": "O(n) for recursion stack",
+      "code": "class Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        total_length = sum(matchsticks)\n        if total_length % 4 != 0:\n            return False\n\n        length = total_length // 4\n        sides = [0] * 4\n        matchsticks.sort(reverse=True)\n\n        def dfs(i):\n            if i == len(matchsticks):\n                return True\n\n            for side in range(4):\n                if sides[side] + matchsticks[i] <= length:\n                    sides[side] += matchsticks[i]\n                    if dfs(i + 1):\n                        return True\n                    sides[side] -= matchsticks[i]\n\n                if sides[side] == 0:\n                    break\n\n            return False\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bit Mask)",
+      "time": "O(n * 2^n)",
+      "space": "O(n + 2^n)",
+      "code": "class Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        total_length = sum(matchsticks)\n        if total_length % 4 != 0:\n            return False\n\n        length = total_length // 4\n        if max(matchsticks) > length:\n            return False\n\n        n = len(matchsticks)\n        dp = [float(\"-inf\")] * (1 << n)\n        matchsticks.sort(reverse=True)\n\n        def dfs(mask):\n            if mask == 0:\n                return 0\n            if dp[mask] != float(\"-inf\"):\n                return dp[mask]\n\n            for i in range(n):\n                if mask & (1 << i):\n                    res = dfs(mask ^ (1 << i))\n                    if res >= 0 and res + matchsticks[i] <= length:\n                        dp[mask] = (res + matchsticks[i]) % length\n                        return dp[mask]\n                    if mask == (1 << n) - 1:\n                        dp[mask] = -1\n                        return -1\n\n            dp[mask] = -1\n            return -1\n\n        return not dfs((1 << n) - 1)\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,1,2,2,2]],"expected":true,"hidden":false},
     {"args":[[3,3,3,3,4]],"expected":false,"hidden":false},

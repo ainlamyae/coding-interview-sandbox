@@ -35,6 +35,20 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        res = -float('inf')\n        def dfs(root):\n            nonlocal res\n            if not root:\n                return\n            left = self.getMax(root.left)\n            right = self.getMax(root.right)\n            res =max(res, root.val + left + right)\n            dfs(root.left)\n            dfs(root.right)\n        dfs(root)\n        return res\n\n    def getMax(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        left = self.getMax(root.left)\n        right = self.getMax(root.right)\n        path = root.val + max(left, right)\n        return max(0, path)\n"
+    },
+    {
+      "name": "Depth First Search (Optimal)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        res = [root.val]\n\n        def dfs(root):\n            if not root:\n                return 0\n\n            leftMax = dfs(root.left)\n            rightMax = dfs(root.right)\n            leftMax = max(leftMax, 0)\n            rightMax = max(rightMax, 0)\n\n            res[0] = max(res[0], root.val + leftMax + rightMax)\n            return root.val + max(leftMax, rightMax)\n\n        dfs(root)\n        return res[0]\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3]],"expected":6,"hidden":false},
     {"args":[[-10,9,20,null,null,15,7]],"expected":42,"hidden":false},

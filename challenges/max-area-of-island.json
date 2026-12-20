@@ -31,6 +31,27 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        visit = set()\n\n        def dfs(r, c):\n            if (r < 0 or r == ROWS or c < 0 or\n                c == COLS or grid[r][c] == 0 or\n                (r, c) in visit\n            ):\n                return 0\n            visit.add((r, c))\n            return (1 + dfs(r + 1, c) +\n                        dfs(r - 1, c) +\n                        dfs(r, c + 1) +\n                        dfs(r, c - 1))\n\n        area = 0\n        for r in range(ROWS):\n            for c in range(COLS):\n                area = max(area, dfs(r, c))\n        return area\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]\n        ROWS, COLS = len(grid), len(grid[0])\n        area = 0\n\n        def bfs(r, c):\n            q = deque()\n            grid[r][c] = 0\n            q.append((r, c))\n            res = 1\n\n            while q:\n                row, col = q.popleft()\n                for dr, dc in directions:\n                    nr, nc = dr + row, dc + col\n                    if (nr < 0 or nc < 0 or nr >= ROWS or\n                        nc >= COLS or grid[nr][nc] == 0\n                    ):\n                        continue\n                    q.append((nr, nc))\n                    grid[nr][nc] = 0\n                    res += 1\n            return res\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == 1:\n                    area = max(area, bfs(r, c))\n\n        return area\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class DSU:\n    def __init__(self, n):\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        if self.Size[pu] >= self.Size[pv]:\n            self.Size[pu] += self.Size[pv]\n            self.Parent[pv] = pu\n        else:\n            self.Size[pv] += self.Size[pu]\n            self.Parent[pu] = pv\n        return True\n\n    def getSize(self, node):\n        par = self.find(node)\n        return self.Size[par]\n\nclass Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        dsu = DSU(ROWS * COLS)\n\n        def index(r, c):\n            return r * COLS + c\n\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n        area = 0\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == 1:\n                    for dr, dc in directions:\n                        nr, nc = r + dr, c + dc\n                        if (nr < 0 or nc < 0 or nr >= ROWS or\n                            nc >= COLS or grid[nr][nc] == 0\n                        ):\n                            continue\n\n                        dsu.union(index(r, c), index(nr, nc))\n\n                    area = max(area, dsu.getSize(index(r, c)))\n\n        return area\n"
+    }
+  ],
   "testcases": [
     {"args":[[[0,0,1,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,1,1,0,1,0,0,0,0,0,0,0,0],[0,1,0,0,1,1,0,0,1,0,1,0,0],[0,1,0,0,1,1,0,0,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0]]],"expected":6,"hidden":false},
     {"args":[[[0,0,0,0,0,0,0,0]]],"expected":0,"hidden":false},

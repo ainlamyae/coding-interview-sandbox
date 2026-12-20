@@ -34,6 +34,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        for i in range(len(nums)):\n            flag = True\n            for j in range(len(nums)):\n                if i != j and nums[i] == nums[j]:\n                    flag = False\n                    break\n            if flag:\n                return nums[i]\n"
+    },
+    {
+      "name": "Hash Set",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        seen = set()\n        for num in nums:\n            if num in seen:\n                seen.remove(num)\n            else:\n                seen.add(num)\n        return list(seen)[0]\n"
+    },
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        nums.sort()\n        i = 0\n        while i < len(nums) - 1:\n            if nums[i] == nums[i + 1]:\n                i += 2\n            else:\n                return nums[i]\n        return nums[i]\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        res = 0\n        for num in nums:\n            res = num ^ res\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,2,1]],"expected":1,"hidden":false},
     {"args":[[4,1,2,1,2]],"expected":4,"hidden":false},

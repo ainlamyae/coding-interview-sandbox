@@ -32,6 +32,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def transpose(self, matrix: List[List[int]]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Iteration - I",
+      "time": "O(n * m)",
+      "space": "O(n * m) for the output array",
+      "code": "class Solution:\n    def transpose(self, matrix: List[List[int]]) -> List[List[int]]:\n        ROWS, COLS = len(matrix), len(matrix[0])\n        res = [[0] * ROWS for _ in range(COLS)]\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                res[c][r] = matrix[r][c]\n\n        return res\n"
+    },
+    {
+      "name": "Iteration - II",
+      "time": "O(n * m)",
+      "space": "O(n * m)",
+      "code": "class Solution:\n    def transpose(self, matrix: List[List[int]]) -> List[List[int]]:\n        ROWS, COLS = len(matrix), len(matrix[0])\n\n        if ROWS == COLS:\n            for r in range(ROWS):\n                for c in range(r):\n                    matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]\n\n            return matrix\n\n        res = [[0] * ROWS for _ in range(COLS)]\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                res[c][r] = matrix[r][c]\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,2,3],[4,5,6],[7,8,9]]],"expected":[[1,4,7],[2,5,8],[3,6,9]],"hidden":false},
     {"args":[[[1,2,3],[4,5,6]]],"expected":[[1,4],[2,5],[3,6]],"hidden":false},

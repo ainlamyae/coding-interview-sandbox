@@ -33,6 +33,32 @@
   ],
   "starterCode": "class MyCircularQueue:\n\n    def __init__(self, k: int):\n        pass\n\n    def enQueue(self, value: int) -> bool:\n        pass\n\n    def deQueue(self) -> bool:\n        pass\n\n    def Front(self) -> int:\n        pass\n\n    def Rear(self) -> int:\n        pass\n\n    def isEmpty(self) -> bool:\n        pass\n\n    def isFull(self) -> bool:\n        pass\n\n\n# Your MyCircularQueue object will be instantiated and called as such:\n# obj = MyCircularQueue(k)\n# param_1 = obj.enQueue(value)\n# param_2 = obj.deQueue()\n# param_3 = obj.Front()\n# param_4 = obj.Rear()\n# param_5 = obj.isEmpty()\n# param_6 = obj.isFull()\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1) time for initialization; O(1) time for each enQueue(), Front(), Rear(), isEmpty() and isFull() function calls; O(n) time for each deQueue() function call",
+      "space": "O(n)",
+      "code": "class MyCircularQueue:\n\n    def __init__(self, k: int):\n        self.q = []\n        self.k = k\n\n    def enQueue(self, value: int) -> bool:\n        if len(self.q) == self.k:\n            return False\n        self.q.append(value)\n        return True\n\n    def deQueue(self) -> bool:\n        if not self.q:\n            return False\n        self.q.pop(0)\n        return True\n\n    def Front(self) -> int:\n        if self.q:\n            return self.q[0]\n        return -1\n\n    def Rear(self) -> int:\n        if self.q:\n            return self.q[-1]\n        return -1\n\n    def isEmpty(self) -> bool:\n        return len(self.q) == 0\n\n    def isFull(self) -> bool:\n        return len(self.q) == self.k\n"
+    },
+    {
+      "name": "Array",
+      "time": "O(n) time for initialization; O(1) time for each enQueue(), deQueue(), Front(), Rear(), isEmpty() and isFull() function calls",
+      "space": "O(n)",
+      "code": "class MyCircularQueue:\n\n    def __init__(self, k: int):\n        self.q = [0] * k\n        self.k = k\n        self.front = 0\n        self.rear = -1\n        self.size = 0\n\n    def enQueue(self, value: int) -> bool:\n        if self.isFull():\n            return False\n        self.rear = (self.rear + 1) % self.k\n        self.q[self.rear] = value\n        self.size += 1\n        return True\n\n    def deQueue(self) -> bool:\n        if self.isEmpty():\n            return False\n        self.front = (self.front + 1) % self.k\n        self.size -= 1\n        return True\n\n    def Front(self) -> int:\n        if self.isEmpty():\n            return -1\n        return self.q[self.front]\n\n    def Rear(self) -> int:\n        if self.isEmpty():\n            return -1\n        return self.q[self.rear]\n\n    def isEmpty(self) -> bool:\n        return self.size == 0\n\n    def isFull(self) -> bool:\n        return self.size == self.k\n"
+    },
+    {
+      "name": "Doubly Linked List",
+      "time": "O(n) time for initialization; O(1) time for each enQueue(), deQueue(), Front(), Rear(), isEmpty() and isFull() function calls",
+      "space": "O(n)",
+      "code": "class ListNode:\n\n    def __init__(self, val, nxt, prev):\n        self.val, self.next, self.prev = val, nxt, prev\n\nclass MyCircularQueue:\n\n    def __init__(self, k: int):\n        self.space = k\n        self.left = ListNode(0, None, None)\n        self.right = ListNode(0, None, self.left)\n        self.left.next = self.right\n\n    def enQueue(self, value: int) -> bool:\n        if self.isFull(): return False\n        cur = ListNode(value, self.right, self.right.prev)\n        self.right.prev.next = cur\n        self.right.prev = cur\n        self.space -= 1\n        return True\n\n    def deQueue(self) -> bool:\n        if self.isEmpty(): return False\n        self.left.next = self.left.next.next\n        self.left.next.prev = self.left\n        self.space += 1\n        return True\n\n    def Front(self) -> int:\n        if self.isEmpty(): return -1\n        return self.left.next.val\n\n    def Rear(self) -> int:\n        if self.isEmpty(): return -1\n        return self.right.prev.val\n\n    def isEmpty(self) -> bool:\n        return self.left.next == self.right\n\n    def isFull(self) -> bool:\n        return self.space == 0\n"
+    },
+    {
+      "name": "Singly Linked List",
+      "time": "O(n) time for initialization; O(1) time for each enQueue(), deQueue(), Front(), Rear(), isEmpty() and isFull() function calls",
+      "space": "O(n)",
+      "code": "class ListNode:\n    def __init__(self, val, nxt=None):\n        self.val = val\n        self.next = nxt\n\nclass MyCircularQueue:\n    def __init__(self, k: int):\n        self.space = k\n        self.left = ListNode(0)\n        self.right = self.left\n\n    def enQueue(self, value: int) -> bool:\n        if self.isFull(): return False\n\n        cur = ListNode(value)\n        if self.isEmpty():\n            self.left.next = cur\n            self.right = cur\n        else:\n            self.right.next = cur\n            self.right = cur\n\n        self.space -= 1\n        return True\n\n    def deQueue(self) -> bool:\n        if self.isEmpty(): return False\n\n        self.left.next = self.left.next.next\n        if self.left.next is None:\n            self.right = self.left\n\n        self.space += 1\n        return True\n\n    def Front(self) -> int:\n        if self.isEmpty(): return -1\n        return self.left.next.val\n\n    def Rear(self) -> int:\n        if self.isEmpty(): return -1\n        return self.right.val\n\n    def isEmpty(self) -> bool:\n        return self.left.next is None\n\n    def isFull(self) -> bool:\n        return self.space == 0\n"
+    }
+  ],
   "testcases": [
     {"args":[["MyCircularQueue","enQueue","enQueue","enQueue","enQueue","Rear","isFull","deQueue","enQueue","Rear"],[[3],[1],[2],[3],[4],[],[],[],[4],[]]],"expected":[null,true,true,true,false,3,true,true,true,4],"hidden":false},
     {"args":[["MyCircularQueue","isEmpty","Front","Rear","deQueue","enQueue","isFull","enQueue","Front","Rear","deQueue","isEmpty","Rear"],[[1],[],[],[],[],[7],[],[8],[],[],[],[],[]]],"expected":[null,true,-1,-1,false,true,true,false,7,7,true,true,-1],"hidden":false},

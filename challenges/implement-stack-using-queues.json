@@ -34,6 +34,20 @@
   ],
   "starterCode": "class MyStack:\n\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n\n\n# Your MyStack object will be instantiated and called as such:\n# obj = MyStack()\n# obj.push(x)\n# param_2 = obj.pop()\n# param_3 = obj.top()\n# param_4 = obj.empty()\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Using Two Queues",
+      "time": "O(1) time for initialization; O(n) time for each push() function call; O(1) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class MyStack:\n\n    def __init__(self):\n        self.q1 = deque()\n        self.q2 = deque()\n\n    def push(self, x: int) -> None:\n        self.q2.append(x)\n        while self.q1:\n            self.q2.append(self.q1.popleft())\n\n        self.q1, self.q2 = self.q2, self.q1\n\n    def pop(self) -> int:\n        return self.q1.popleft()\n\n    def top(self) -> int:\n        return self.q1[0]\n\n    def empty(self) -> bool:\n        return len(self.q1) == 0\n"
+    },
+    {
+      "name": "Using One Queue",
+      "time": "O(1) time for initialization; O(n) time for each push() function call; O(1) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class MyStack:\n\n    def __init__(self):\n        self.q = deque()\n\n    def push(self, x: int) -> None:\n        self.q.append(x)\n        for _ in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())\n\n    def pop(self) -> int:\n        return self.q.popleft()\n\n    def top(self) -> int:\n        return self.q[0]\n\n    def empty(self) -> bool:\n        return len(self.q) == 0\n"
+    }
+  ],
   "testcases": [
     {"args":[["MyStack","push","push","top","pop","empty"],[[],[1],[2],[],[],[]]],"expected":[null,null,null,2,2,false],"hidden":false},
     {"args":[["MyStack","empty","push","push","push","top","pop","top","pop","top","pop","empty"],[[],[],[9],[4],[4],[],[],[],[],[],[],[]]],"expected":[null,true,null,null,null,4,4,4,4,9,9,true],"hidden":false},

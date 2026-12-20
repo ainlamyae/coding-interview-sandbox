@@ -28,6 +28,44 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Quick Sort",
+      "time": "O(n log n) in average case, O(n^2) in worst case",
+      "space": "O(log n) for recursive stack",
+      "code": "class Solution:\n    def partition(self, nums: List[int], left: int, right: int) -> int:\n        mid = (left + right) >> 1\n        nums[mid], nums[left + 1] = nums[left + 1], nums[mid]\n\n        if nums[left] > nums[right]:\n            nums[left], nums[right] = nums[right], nums[left]\n        if nums[left + 1] > nums[right]:\n            nums[left + 1], nums[right] = nums[right], nums[left + 1]\n        if nums[left] > nums[left + 1]:\n            nums[left], nums[left + 1] = nums[left + 1], nums[left]\n\n        pivot = nums[left + 1]\n        i = left + 1\n        j = right\n\n        while True:\n            while True:\n                i += 1\n                if not nums[i] < pivot:\n                    break\n            while True:\n                j -= 1\n                if not nums[j] > pivot:\n                    break\n            if i > j:\n                break\n            nums[i], nums[j] = nums[j], nums[i]\n\n        nums[left + 1], nums[j] = nums[j], nums[left + 1]\n        return j\n\n    def quickSort(self, nums: List[int], left: int, right: int) -> None:\n        if right <= left + 1:\n            if right == left + 1 and nums[right] < nums[left]:\n                nums[left], nums[right] = nums[right], nums[left]\n            return\n\n        j = self.partition(nums, left, right)\n        self.quickSort(nums, left, j - 1)\n        self.quickSort(nums, j + 1, right)\n\n    def sortArray(self, nums: List[int]) -> List[int]:\n        self.quickSort(nums, 0, len(nums) - 1)\n        return nums\n"
+    },
+    {
+      "name": "Merge Sort",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        def merge(arr, L, M, R):\n            left, right = arr[L:M+1], arr[M+1:R+1]\n            i, j, k = L, 0, 0\n\n            while j < len(left) and k < len(right):\n                if left[j] <= right[k]:\n                    arr[i] = left[j]\n                    j += 1\n                else:\n                    arr[i] = right[k]\n                    k += 1\n                i += 1\n\n            while j < len(left):\n                arr[i] = left[j]\n                j += 1\n                i += 1\n\n            while k < len(right):\n                arr[i] = right[k]\n                k += 1\n                i += 1\n\n        def mergeSort(arr, l, r):\n            if l >= r:\n                return\n            m = (l + r) // 2\n            mergeSort(arr, l, m)\n            mergeSort(arr, m + 1, r)\n            merge(arr, l, m, r)\n\n        mergeSort(nums, 0, len(nums) - 1)\n        return nums\n"
+    },
+    {
+      "name": "Heap Sort",
+      "time": "O(n log n)",
+      "space": "O(log n) for recursive stack",
+      "code": "class Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        self.heapSort(nums)\n        return nums\n\n    def heapify(self, arr, n, i):\n        l = (i << 1) + 1\n        r = (i << 1) + 2\n        largestNode = i\n\n        if l < n and arr[l] > arr[largestNode]:\n            largestNode = l\n\n        if r < n and arr[r] > arr[largestNode]:\n            largestNode = r\n\n        if largestNode != i:\n            arr[i], arr[largestNode] = arr[largestNode], arr[i]\n            self.heapify(arr, n, largestNode)\n\n    def heapSort(self, arr):\n        n = len(arr)\n        for i in range(n // 2 - 1, -1, -1):\n            self.heapify(arr, n, i)\n\n        for i in range(n - 1, 0, -1):\n            arr[0], arr[i] = arr[i], arr[0]\n            self.heapify(arr, i, 0)\n"
+    },
+    {
+      "name": "Counting Sort",
+      "time": "O(n + k)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        def counting_sort():\n            count = defaultdict(int)\n            minVal, maxVal = min(nums), max(nums)\n            for val in nums:\n                count[val] += 1\n\n            index = 0\n            for val in range(minVal, maxVal + 1):\n                while count[val] > 0:\n                    nums[index] = val\n                    index += 1\n                    count[val] -= 1\n\n        counting_sort()\n        return nums\n"
+    },
+    {
+      "name": "Radix Sort",
+      "time": "O(d * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        def countSort(arr, n, d):\n            count = [0] * 10\n            for num in arr:\n                count[(num // d) % 10] += 1\n            for i in range(1, 10):\n                count[i] += count[i - 1]\n\n            res = [0] * n\n            for i in range(n - 1, -1, -1):\n                idx = (arr[i] // d) % 10\n                res[count[idx] - 1] = arr[i]\n                count[idx] -= 1\n\n            for i in range(n):\n                arr[i] = res[i]\n\n        def radixSort(arr):\n            n = len(arr)\n            max_element = max(arr)\n            d = 1\n            while max_element // d > 0:\n                countSort(arr, n, d)\n                d *= 10\n\n        negatives = [-num for num in nums if num < 0]\n        positives = [num for num in nums if num >= 0]\n\n        if negatives:\n            radixSort(negatives)\n            negatives = [-num for num in reversed(negatives)]\n\n        if positives:\n            radixSort(positives)\n\n        return negatives + positives\n"
+    },
+    {
+      "name": "Shell Sort",
+      "time": "O(n log n) in average case, O(n^2) in worst case",
+      "space": "O(1)",
+      "code": "class Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        def shell_sort(nums, n):\n            gap = n // 2\n            while gap >= 1:\n                for i in range(gap, n):\n                    tmp = nums[i]\n                    j = i - gap\n                    while j >= 0 and nums[j] > tmp:\n                        nums[j + gap] = nums[j]\n                        j -= gap\n                    nums[j + gap] = tmp\n                gap //= 2\n\n        n = len(nums)\n        if n == 1:\n            return nums\n        shell_sort(nums, n)\n        return nums\n"
+    }
+  ],
   "testcases": [
     {"args":[[5,2,3,1]],"expected":[1,2,3,5],"hidden":false},
     {"args":[[5,1,1,2,0,0]],"expected":[0,0,1,1,2,5],"hidden":false},

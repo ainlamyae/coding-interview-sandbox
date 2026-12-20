@@ -38,6 +38,20 @@
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.next = None\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    values, pos = args\n    if method is None:\n        raise NameError(\"Define class Solution with method hasCycle\")\n    head = build_list(values)\n    if pos >= 0:\n        nodes = []\n        cur = head\n        while cur is not None:\n            nodes.append(cur)\n            cur = cur.next\n        nodes[-1].next = nodes[pos]\n    return method(head)\n",
+  "solutions": [
+    {
+      "name": "Hash Set",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        seen = set()\n        cur = head\n        while cur:\n            if cur in seen:\n                return True\n            seen.add(cur)\n            cur = cur.next\n        return False\n"
+    },
+    {
+      "name": "Fast And Slow Pointers",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow, fast = head, head\n\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow == fast:\n                return True\n        return False\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,2,0,-4],1],"expected":true,"hidden":false},
     {"args":[[1,2],0],"expected":true,"hidden":false},

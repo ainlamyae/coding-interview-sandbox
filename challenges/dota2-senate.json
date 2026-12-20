@@ -33,6 +33,27 @@
   ],
   "starterCode": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        s = list(senate)\n        while True:\n            i = 0\n            while i < len(s):\n                if 'R' not in s:\n                    return \"Dire\"\n                if 'D' not in s:\n                    return \"Radiant\"\n                if s[i] == 'R':\n                    j = (i + 1) % len(s)\n                    while s[j] == 'R':\n                        j = (j + 1) % len(s)\n                    s.pop(j)\n                    if j < i:\n                        i -= 1\n                else:\n                    j = (i + 1) % len(s)\n                    while s[j] == 'D':\n                        j = (j + 1) % len(s)\n                    s.pop(j)\n                    if j < i:\n                        i -= 1\n                i += 1\n"
+    },
+    {
+      "name": "Greedy (Two Queues)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        D, R = deque(), deque()\n        n = len(senate)\n\n        for i, c in enumerate(senate):\n            if c == 'R':\n                R.append(i)\n            else:\n                D.append(i)\n\n        while D and R:\n            dTurn = D.popleft()\n            rTurn = R.popleft()\n\n            if rTurn < dTurn:\n                R.append(rTurn + n)\n            else:\n                D.append(dTurn + n)\n\n        return \"Radiant\" if R else \"Dire\"\n"
+    },
+    {
+      "name": "Greedy",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        senate = list(senate)\n        cnt = i = 0\n\n        while i < len(senate):\n            c = senate[i]\n            if c == 'R':\n                if cnt < 0:\n                    senate.append('D')\n                cnt += 1\n            else:\n                if cnt > 0:\n                    senate.append('R')\n                cnt -= 1\n            i += 1\n\n        return \"Radiant\" if cnt > 0 else \"Dire\"\n"
+    }
+  ],
   "testcases": [
     {"args":["RD"],"expected":"Radiant","hidden":false},
     {"args":["RDD"],"expected":"Dire","hidden":false},

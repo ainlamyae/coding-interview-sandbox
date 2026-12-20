@@ -34,6 +34,32 @@
   ],
   "starterCode": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Iteration",
+      "time": "O(min(m, n) * (m + n))",
+      "space": "O(m + n)",
+      "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        len1, len2 = len(str1), len(str2)\n\n        def isDivisor(l):\n            if len1 % l != 0 or len2 % l != 0:\n                return False\n            f1, f2 = len1 // l, len2 // l\n            return str1[:l] * f1 == str1 and str1[:l] * f2 == str2\n\n        for l in range(min(len1, len2), 0, -1):\n            if isDivisor(l):\n                return str1[:l]\n\n        return \"\"\n"
+    },
+    {
+      "name": "Iteration (Space Optimized)",
+      "time": "O(min(m, n) * (m + n))",
+      "space": "O(g) for the output string",
+      "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        m, n = len(str1), len(str2)\n        if m < n:\n            m, n = n, m\n            str1, str2 = str2, str1\n\n        for l in range(n, 0, -1):\n            if m % l != 0 or n % l != 0:\n                continue\n\n            valid = True\n            for i in range(m):\n                if str1[i] != str2[i % l]:\n                    valid = False\n                    break\n            if not valid: continue\n\n            for i in range(l, n):\n                if str2[i] != str2[i % l]:\n                    valid = False\n                    break\n            if valid: return str2[:l]\n\n        return \"\"\n"
+    },
+    {
+      "name": "Greatest Common Divisor",
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        if str1 + str2 != str2 + str1:\n            return \"\"\n\n        g = math.gcd(len(str1), len(str2))\n        return str1[:g]\n"
+    },
+    {
+      "name": "Greatest Common Divisor (Space Optimized)",
+      "time": "O(m + n)",
+      "space": "O(g) for the output string",
+      "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        g = math.gcd(len(str1), len(str2))\n\n        if all(str1[i] == str1[i % g] for i in range(len(str1))) and \\\n           all(str2[i] == str1[i % g] for i in range(len(str2))):\n            return str1[:g]\n        return \"\"\n"
+    }
+  ],
   "testcases": [
     {"args":["ABCABC","ABC"],"expected":"ABC","hidden":false},
     {"args":["ABABAB","ABAB"],"expected":"AB","hidden":false},

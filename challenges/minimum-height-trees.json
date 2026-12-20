@@ -36,6 +36,35 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force (DFS)",
+      "time": "O(V * (V + E))",
+      "space": "O(V)",
+      "note": "may exceed the time and recursion limits",
+      "code": "class Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        def dfs(node, parent):\n            hgt = 0\n            for nei in adj[node]:\n                if nei == parent:\n                    continue\n                hgt = max(hgt, 1 + dfs(nei, node))\n            return hgt\n\n        minHgt = n\n        res = []\n        for i in range(n):\n            curHgt = dfs(i, -1)\n            if curHgt == minHgt:\n                res.append(i)\n            elif curHgt < minHgt:\n                res = [i]\n                minHgt = curHgt\n\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming On Trees (Rerooting)",
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        dp = [[0] * 2 for _ in range(n)] # top two heights for each node\n\n        def dfs(node, parent):\n            for nei in adj[node]:\n                if nei == parent:\n                    continue\n                dfs(nei, node)\n                curHgt = 1 + dp[nei][0]\n                if curHgt > dp[node][0]:\n                    dp[node][1] = dp[node][0]\n                    dp[node][0] = curHgt\n                elif curHgt > dp[node][1]:\n                    dp[node][1] = curHgt\n\n        def dfs1(node, parent, topHgt):\n            if topHgt > dp[node][0]:\n                dp[node][1] = dp[node][0]\n                dp[node][0] = topHgt\n            elif topHgt > dp[node][1]:\n                dp[node][1] = topHgt\n\n            for nei in adj[node]:\n                if nei == parent:\n                    continue\n                toChild = 1 + (dp[node][1] if dp[node][0] == 1 + dp[nei][0] else dp[node][0])\n                dfs1(nei, node, toChild)\n\n        dfs(0, -1)\n        dfs1(0, -1, 0)\n\n        minHgt, res = n, []\n        for i in range(n):\n            minHgt = min(minHgt, dp[i][0])\n        for i in range(n):\n            if minHgt == dp[i][0]:\n                res.append(i)\n        return res\n"
+    },
+    {
+      "name": "Find Centroids of the Tree (DFS)",
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        if n == 1:\n            return [0]\n\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        def dfs(node, parent):\n            farthest_node = node\n            max_distance = 0\n            for nei in adj[node]:\n                if nei != parent:\n                    nei_node, nei_distance = dfs(nei, node)\n                    if nei_distance + 1 > max_distance:\n                        max_distance = nei_distance + 1\n                        farthest_node = nei_node\n            return farthest_node, max_distance\n\n        node_a, _ = dfs(0, -1)\n        node_b, diameter = dfs(node_a, -1)\n\n        centroids = []\n\n        def find_centroids(node, parent):\n            if node == node_b:\n                centroids.append(node)\n                return True\n            for nei in adj[node]:\n                if nei != parent:\n                    if find_centroids(nei, node):\n                        centroids.append(node)\n                        return True\n            return False\n\n        find_centroids(node_a, -1)\n        L = len(centroids)\n        if diameter % 2 == 0:\n            return [centroids[L // 2]]\n        else:\n            return [centroids[L // 2 - 1], centroids[L // 2]]\n"
+    },
+    {
+      "name": "Topological Sorting (BFS)",
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "code": "class Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        if n == 1:\n            return [0]\n\n        adj = defaultdict(list)\n        for n1, n2 in edges:\n            adj[n1].append(n2)\n            adj[n2].append(n1)\n\n        edge_cnt = {}\n        leaves = deque()\n\n        for src, neighbors in adj.items():\n            edge_cnt[src] = len(neighbors)\n            if len(neighbors) == 1:\n                leaves.append(src)\n\n        while leaves:\n            if n <= 2:\n                return list(leaves)\n            for _ in range(len(leaves)):\n                node = leaves.popleft()\n                n -= 1\n                for nei in adj[node]:\n                    edge_cnt[nei] -= 1\n                    if edge_cnt[nei] == 1:\n                        leaves.append(nei)\n"
+    }
+  ],
   "testcases": [
     {"args":[4,[[1,0],[1,2],[1,3]]],"expected":[1],"hidden":false},
     {"args":[6,[[3,0],[3,1],[3,2],[3,4],[5,4]]],"expected":[3,4],"hidden":false},

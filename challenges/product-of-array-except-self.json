@@ -31,6 +31,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1) extra space; O(n) space for the output array",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n\n        for i in range(n):\n            prod = 1\n            for j in range(n):\n                if i == j:\n                    continue\n                prod *= nums[j]\n\n            res[i] = prod\n        return res\n"
+    },
+    {
+      "name": "Division",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output array",
+      "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        prod, zero_cnt = 1, 0\n        for num in nums:\n            if num:\n                prod *= num\n            else:\n                zero_cnt +=  1\n        if zero_cnt > 1: return [0] * len(nums)\n\n        res = [0] * len(nums)\n        for i, c in enumerate(nums):\n            if zero_cnt: res[i] = 0 if c else prod\n            else: res[i] = prod // c\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n        pref = [0] * n\n        suff = [0] * n\n\n        pref[0] = suff[n - 1] = 1\n        for i in range(1, n):\n            pref[i] = nums[i - 1] * pref[i - 1]\n        for i in range(n - 2, -1, -1):\n            suff[i] = nums[i + 1] * suff[i + 1]\n        for i in range(n):\n            res[i] = pref[i] * suff[i]\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix (Optimal)",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output array",
+      "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        res = [1] * (len(nums))\n\n        prefix = 1\n        for i in range(len(nums)):\n            res[i] = prefix\n            prefix *= nums[i]\n        postfix = 1\n        for i in range(len(nums) - 1, -1, -1):\n            res[i] *= postfix\n            postfix *= nums[i]\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4]],"expected":[24,12,8,6],"hidden":false},
     {"args":[[-1,1,0,-3,3]],"expected":[0,0,9,0,0],"hidden":false},

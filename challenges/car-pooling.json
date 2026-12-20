@@ -34,6 +34,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        trips.sort(key=lambda x: x[1])\n\n        for i in range(len(trips)):\n            curPass = trips[i][0]\n            for j in range(i):\n                if trips[j][2] > trips[i][1]:\n                    curPass += trips[j][0]\n            if curPass > capacity:\n                return False\n\n        return True\n"
+    },
+    {
+      "name": "Min-Heap",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        trips.sort(key=lambda t: t[1])\n\n        minHeap = []  # pair of [end, numPassengers]\n        curPass = 0\n\n        for numPass, start, end in trips:\n            while minHeap and minHeap[0][0] <= start:\n                curPass -= heapq.heappop(minHeap)[1]\n\n            curPass += numPass\n            if curPass > capacity:\n                return False\n\n            heapq.heappush(minHeap, [end, numPass])\n\n        return True\n"
+    },
+    {
+      "name": "Line Sweep - I",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        points = []\n        for passengers, start, end in trips:\n            points.append([start, passengers])\n            points.append([end, -passengers])\n\n        points.sort()\n        curPass = 0\n        for point, passengers in points:\n            curPass += passengers\n            if curPass > capacity:\n                return False\n\n        return True\n"
+    },
+    {
+      "name": "Line Sweep - II",
+      "time": "O(n + N)",
+      "space": "O(N)",
+      "code": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        L, R = float(\"inf\"), float(\"-inf\")\n        for _, start, end in trips:\n            L = min(L, start)\n            R = max(R, end)\n\n        N = R - L + 1\n        passChange = [0] * (N + 1)\n        for passengers, start, end in trips:\n            passChange[start - L] += passengers\n            passChange[end - L] -= passengers\n\n        curPass = 0\n        for change in passChange:\n            curPass += change\n            if curPass > capacity:\n                return False\n\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[[[2,1,5],[3,3,7]],4],"expected":false,"hidden":false},
     {"args":[[[2,1,5],[3,3,7]],5],"expected":true,"hidden":false},

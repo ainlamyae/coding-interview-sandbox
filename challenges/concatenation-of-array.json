@@ -29,6 +29,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Iteration (Two Pass)",
+      "time": "O(n) where n is the length of the input array. We iterate through the array twice, performing 2n operations",
+      "space": "O(n) if we consider the space required for the output array of size 2n",
+      "code": "class Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        ans = []\n        for i in range(2):\n            for num in nums:\n                ans.append(num)\n        return ans\n"
+    },
+    {
+      "name": "Iteration (One Pass)",
+      "time": "O(n) where n is the length of the input array. Although we iterate through the input once, we still perform 2n total writes to the output array",
+      "space": "O(n) as we must allocate an array of size 2n for the output",
+      "code": "class Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        ans = [0] * (2 * n)\n        for i, num in enumerate(nums):\n            ans[i] = ans[i + n] = num\n        return ans\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,1]],"expected":[1,2,1,1,2,1],"hidden":false},
     {"args":[[1,3,2,1]],"expected":[1,3,2,1,1,3,2,1],"hidden":false},

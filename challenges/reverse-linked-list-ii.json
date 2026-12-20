@@ -41,6 +41,32 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion - I",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        dummy = ListNode(0)\n        dummy.next = head\n        prev = dummy\n        for _ in range(left - 1):\n            prev = prev.next\n\n        sublist_head = prev.next\n        sublist_tail = sublist_head\n        for _ in range(right - left):\n            sublist_tail = sublist_tail.next\n\n        next_node = sublist_tail.next\n        sublist_tail.next = None\n        reversed_sublist = self.reverseList(sublist_head)\n        prev.next = reversed_sublist\n        sublist_head.next = next_node\n\n        return dummy.next\n\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head:\n            return None\n\n        newHead = head\n        if head.next:\n            newHead = self.reverseList(head.next)\n            head.next.next = head\n        head.next = None\n\n        return newHead\n"
+    },
+    {
+      "name": "Recursion - II",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        def reverseList(node, n):\n            if n == 1:\n                return node, node.next\n            new_head, next_node = reverseList(node.next, n - 1)\n            node.next.next = node\n            node.next = next_node\n            return new_head, next_node\n\n        if left == 1:\n            new_head, _ = reverseList(head, right)\n            return new_head\n\n        head.next = self.reverseBetween(head.next, left - 1, right - 1)\n        return head\n"
+    },
+    {
+      "name": "Iteration - I",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        dummy = ListNode(0)\n        dummy.next = head\n        prev = dummy\n        for _ in range(left - 1):\n            prev = prev.next\n\n        sublist_head = prev.next\n        sublist_tail = sublist_head\n        for _ in range(right - left):\n            sublist_tail = sublist_tail.next\n\n        next_node = sublist_tail.next\n        sublist_tail.next = None\n        reversed_sublist = self.reverseList(sublist_head)\n        prev.next = reversed_sublist\n        sublist_head.next = next_node\n\n        return dummy.next\n\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        prev, curr = None, head\n\n        while curr:\n            temp = curr.next\n            curr.next = prev\n            prev = curr\n            curr = temp\n        return prev\n"
+    },
+    {
+      "name": "Iteration - II",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        leftPrev, cur = dummy, head\n\n        for _ in range(left - 1):\n            leftPrev, cur = cur, cur.next\n\n        prev = None\n        for _ in range(right - left + 1):\n            tmpNext = cur.next\n            cur.next = prev\n            prev, cur = cur, tmpNext\n\n        leftPrev.next.next = cur\n        leftPrev.next = prev\n\n        return dummy.next\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5],2,4],"expected":[1,4,3,2,5],"hidden":false},
     {"args":[[5],1,1],"expected":[5],"hidden":false},

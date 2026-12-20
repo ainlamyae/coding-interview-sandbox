@@ -33,6 +33,20 @@
   ],
   "starterCode": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Reverse String",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        newStr = ''\n        for c in s:\n            if c.isalnum():\n                newStr += c.lower()\n        return newStr == newStr[::-1]\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n\n        while l < r:\n            while l < r and not self.alphaNum(s[l]):\n                l += 1\n            while r > l and not self.alphaNum(s[r]):\n                r -= 1\n            if s[l].lower() != s[r].lower():\n                return False\n            l, r = l + 1, r - 1\n        return True\n\n    def alphaNum(self, c):\n        return (ord('A') <= ord(c) <= ord('Z') or\n                ord('a') <= ord(c) <= ord('z') or\n                ord('0') <= ord(c) <= ord('9'))\n"
+    }
+  ],
   "testcases": [
     {"args":["A man, a plan, a canal: Panama"],"expected":true,"hidden":false},
     {"args":["race a car"],"expected":false,"hidden":false},

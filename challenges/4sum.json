@@ -32,6 +32,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^4)",
+      "space": "O(m)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        n = len(nums)\n        nums.sort()\n        res = set()\n\n        for a in range(n):\n            for b in range(a + 1, n):\n                for c in range(b + 1, n):\n                    for d in range(c + 1, n):\n                        if nums[a] + nums[b] + nums[c] + nums[d] == target:\n                            res.add((nums[a], nums[b], nums[c], nums[d]))\n        return list(res)\n"
+    },
+    {
+      "name": "Hash Map",
+      "time": "O(n^3)",
+      "space": "O(n) space for the hash map; O(m) space for the output array",
+      "code": "class Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        nums.sort()\n        count = defaultdict(int)\n        for num in nums:\n            count[num] += 1\n\n        res = []\n        for i in range(len(nums)):\n            count[nums[i]] -= 1\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n\n            for j in range(i + 1, len(nums)):\n                count[nums[j]] -= 1\n                if j > i + 1 and nums[j] == nums[j - 1]:\n                    continue\n\n                for k in range(j + 1, len(nums)):\n                    count[nums[k]] -= 1\n                    if k > j + 1 and nums[k] == nums[k - 1]:\n                        continue\n\n                    fourth = target - (nums[i] + nums[j] + nums[k])\n                    if count[fourth] > 0:\n                        res.append([nums[i], nums[j], nums[k], fourth])\n\n                for k in range(j + 1, len(nums)):\n                    count[nums[k]] += 1\n\n            for j in range(i + 1, len(nums)):\n                count[nums[j]] += 1\n\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n^3)",
+      "space": "O(1) or O(n) space depending on the sorting algorithm; O(m) space for the output array",
+      "code": "class Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        nums.sort()\n        n = len(nums)\n        res = []\n\n        for i in range(n):\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n            for j in range(i + 1, n):\n                if j > i + 1 and nums[j] == nums[j - 1]:\n                    continue\n                left, right = j + 1, n - 1\n                while left < right:\n                    total = nums[i] + nums[j] + nums[left] + nums[right]\n                    if total == target:\n                        res.append([nums[i], nums[j], nums[left], nums[right]])\n                        left += 1\n                        right -= 1\n                        while left < right and nums[left] == nums[left - 1]:\n                            left += 1\n                        while left < right and nums[right] == nums[right + 1]:\n                            right -= 1\n                    elif total < target:\n                        left += 1\n                    else:\n                        right -= 1\n\n        return res\n"
+    },
+    {
+      "name": "K-Sum + Two Pointers",
+      "time": "O(n^3)",
+      "space": "O(1) or O(n) space depending on the sorting algorithm; O(m) space for the output array",
+      "code": "class Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        nums.sort()\n        res, quad = [], []\n\n        def kSum(k, start, target):\n            if k == 2:\n                l, r = start, len(nums) - 1\n                while l < r:\n                    if nums[l] + nums[r] < target:\n                        l += 1\n                    elif nums[l] + nums[r] > target:\n                        r -= 1\n                    else:\n                        res.append(quad + [nums[l], nums[r]])\n                        l += 1\n                        r -= 1\n                        while l < r and nums[l] == nums[l - 1]:\n                            l += 1\n                        while l < r and nums[r] == nums[r + 1]:\n                            r -= 1\n                return\n\n            for i in range(start, len(nums) - k + 1):\n                if i > start and nums[i] == nums[i - 1]:\n                    continue\n                quad.append(nums[i])\n                kSum(k - 1, i + 1, target - nums[i])\n                quad.pop()\n\n        kSum(4, 0, target)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,0,-1,0,-2,2],0],"expected":[[-2,-1,1,2],[-2,0,0,2],[-1,0,0,1]],"hidden":false},
     {"args":[[2,2,2,2,2],8],"expected":[[2,2,2,2]],"hidden":false},

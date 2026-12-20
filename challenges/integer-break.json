@@ -27,6 +27,52 @@
   ],
   "starterCode": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion (Brute Force)",
+      "time": "O(n^n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        def dfs(num):\n            if num == 1:\n                return 1\n            res = 0 if num == n else num\n            for i in range(1, num):\n                val = dfs(i) * dfs(num - i)\n                res = max(res, val)\n            return res\n        return dfs(n)\n"
+    },
+    {
+      "name": "Recursion",
+      "time": "O(n^2)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        def dfs(num, i):\n            if min(num, i) == 0:\n                return 1\n\n            if i > num:\n                return dfs(num, num)\n\n            return max(i * dfs(num - i, i), dfs(num, i - 1))\n\n        return dfs(n, n - 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) - I",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        dp = {1: 1}\n\n        def dfs(num):\n            if num in dp:\n                return dp[num]\n\n            dp[num] = 0 if num == n else num\n            for i in range(1, num):\n                val = dfs(i) * dfs(num - i)\n                dp[num] = max(dp[num], val)\n            return dp[num]\n\n        return dfs(n)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) - II",
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        dp = {}\n        def dfs(num, i):\n            if min(num, i) == 0:\n                return 1\n            if (num, i) in dp:\n                return dp[(num, i)]\n            if i > num:\n                dp[(num, i)] = dfs(num, num)\n                return dp[(num, i)]\n\n            dp[(num, i)] = max(i * dfs(num - i, i), dfs(num, i - 1))\n            return dp[(num, i)]\n\n        return dfs(n, n - 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        dp = [0] * (n + 1)\n        dp[1] = 1\n\n        for num in range(2, n + 1):\n            dp[num] = 0 if num == n else num\n            for i in range(1, num):\n                dp[num] = max(dp[num], dp[i] * dp[num - i])\n\n        return dp[n]\n"
+    },
+    {
+      "name": "Math",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        if n <= 3:\n            return n - 1\n\n        res = 1\n        while n > 4:\n            res *= 3\n            n -= 3\n        return res * n\n"
+    },
+    {
+      "name": "Math (Optimal)",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        if n <= 3:\n            return n - 1\n\n        res = 3 ** (n // 3)\n        if n % 3 == 1:\n            return (res // 3) * 4\n\n        return res * max(1, (n % 3))\n"
+    }
+  ],
   "testcases": [
     {
       "args": [

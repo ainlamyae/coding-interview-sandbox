@@ -41,6 +41,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        stack = []\n        for a in asteroids:\n            while stack and a < 0 and stack[-1] > 0:\n                diff = a + stack[-1]\n                if diff < 0:\n                    stack.pop()\n                elif diff > 0:\n                    a = 0\n                else:\n                    a = 0\n                    stack.pop()\n            if a:\n                stack.append(a)\n        return stack\n"
+    },
+    {
+      "name": "Without Stack",
+      "time": "O(n)",
+      "space": "O(n) for the output array",
+      "code": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        n = len(asteroids)\n        j = -1\n\n        for a in asteroids:\n            while j >= 0 and asteroids[j] > 0 and a < 0:\n                if asteroids[j] > abs(a):\n                    a = 0\n                    break\n                elif asteroids[j] == abs(a):\n                    j -= 1\n                    a = 0\n                    break\n                else:\n                    j -= 1\n            if a:\n                j += 1\n                asteroids[j] = a\n\n        return asteroids[:j + 1]\n"
+    }
+  ],
   "testcases": [
     {"args":[[5,10,-5]],"expected":[5,10],"hidden":false},
     {"args":[[8,-8]],"expected":[],"hidden":false},

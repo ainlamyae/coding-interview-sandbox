@@ -30,6 +30,20 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(n * 4^n)",
+      "space": "O(n) extra space; O(n * 4^n) space for the output list",
+      "code": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        res = []\n        digitToChar = {\n            \"2\": \"abc\",\n            \"3\": \"def\",\n            \"4\": \"ghi\",\n            \"5\": \"jkl\",\n            \"6\": \"mno\",\n            \"7\": \"qprs\",\n            \"8\": \"tuv\",\n            \"9\": \"wxyz\",\n        }\n\n        def backtrack(i, curStr):\n            if len(curStr) == len(digits):\n                res.append(curStr)\n                return\n            for c in digitToChar[digits[i]]:\n                backtrack(i + 1, curStr + c)\n\n        if digits:\n            backtrack(0, \"\")\n\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(n * 4^n)",
+      "space": "O(n) extra space; O(n * 4^n) space for the output list",
+      "code": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        if not digits:\n            return []\n\n        res = [\"\"]\n        digitToChar = {\n            \"2\": \"abc\",\n            \"3\": \"def\",\n            \"4\": \"ghi\",\n            \"5\": \"jkl\",\n            \"6\": \"mno\",\n            \"7\": \"qprs\",\n            \"8\": \"tuv\",\n            \"9\": \"wxyz\",\n        }\n\n        for digit in digits:\n            tmp = []\n            for curStr in res:\n                for c in digitToChar[digit]:\n                    tmp.append(curStr + c)\n            res = tmp\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":["23"],"expected":["ad","ae","af","bd","be","bf","cd","ce","cf"],"hidden":false},
     {"args":["2"],"expected":["a","b","c"],"hidden":false},

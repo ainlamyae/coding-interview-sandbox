@@ -38,6 +38,26 @@
   ],
   "starterCode": "class Solution:\n    def decodeString(self, s: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(nN), using the problem's fixed upper bound of 300 on repeat counts",
+      "space": "O(n + N)",
+      "code": "class Solution:\n    def decodeString(self, s: str) -> str:\n        self.i = 0\n\n        def helper():\n            res = \"\"\n            k = 0\n\n            while self.i < len(s):\n                c = s[self.i]\n\n                if c.isdigit():\n                    k = k * 10 + int(c)\n                elif c == \"[\":\n                    self.i += 1\n                    res += k * helper()\n                    k = 0\n                elif c == \"]\":\n                    return res\n                else:\n                    res += c\n\n                self.i += 1\n            return res\n\n        return helper()\n"
+    },
+    {
+      "name": "One Stack",
+      "time": "O(nN)",
+      "space": "O(n + N)",
+      "code": "class Solution:\n    def decodeString(self, s: str) -> str:\n        stack = []\n\n        for i in range(len(s)):\n            if s[i] != \"]\":\n                stack.append(s[i])\n            else:\n                substr = \"\"\n                while stack[-1] != \"[\":\n                    substr = stack.pop() + substr\n                stack.pop()\n\n                k = \"\"\n                while stack and stack[-1].isdigit():\n                    k = stack.pop() + k\n                stack.append(int(k) * substr)\n\n        return \"\".join(stack)\n"
+    },
+    {
+      "name": "Two Stacks",
+      "time": "O(nN), using the problem's fixed upper bound of 300 on repeat counts",
+      "space": "O(n + N)",
+      "code": "class Solution:\n    def decodeString(self, s: str) -> str:\n        string_stack = []\n        count_stack = []\n        cur = \"\"\n        k = 0\n\n        for c in s:\n            if c.isdigit():\n                k = k * 10 + int(c)\n            elif c == \"[\":\n                string_stack.append(cur)\n                count_stack.append(k)\n                cur = \"\"\n                k = 0\n            elif c == \"]\":\n                temp = cur\n                cur = string_stack.pop()\n                count = count_stack.pop()\n                cur += temp * count\n            else:\n                cur += c\n\n        return cur\n"
+    }
+  ],
   "testcases": [
     {"args": ["3[a]2[bc]"], "expected": "aaabcbc", "hidden": false},
     {"args": ["3[a2[c]]"], "expected": "accaccacc", "hidden": false},

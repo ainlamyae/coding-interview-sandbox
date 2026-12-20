@@ -38,6 +38,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []\n"
+    },
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        A = []\n        for i, num in enumerate(nums):\n            A.append([num, i])\n\n        A.sort()\n        i, j = 0, len(nums) - 1\n        while i < j:\n            cur = A[i][0] + A[j][0]\n            if cur == target:\n                return [min(A[i][1], A[j][1]),\n                        max(A[i][1], A[j][1])]\n            elif cur < target:\n                i += 1\n            else:\n                j -= 1\n        return []\n"
+    },
+    {
+      "name": "Hash Map (Two Pass)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        indices = {}  # val -> index\n\n        for i, n in enumerate(nums):\n            indices[n] = i\n\n        for i, n in enumerate(nums):\n            diff = target - n\n            if diff in indices and indices[diff] != i:\n                return [i, indices[diff]]\n        return []\n"
+    },
+    {
+      "name": "Hash Map (One Pass)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        prevMap = {}  # val -> index\n\n        for i, n in enumerate(nums):\n            diff = target - n\n            if diff in prevMap:\n                return [prevMap[diff], i]\n            prevMap[n] = i\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,7,11,15],9],"expected":[0,1],"hidden":false},
     {"args":[[3,2,4],6],"expected":[1,2],"hidden":false},

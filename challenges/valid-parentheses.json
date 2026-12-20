@@ -43,6 +43,20 @@
   ],
   "starterCode": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        while '()' in s or '{}' in s or '[]' in s:\n            s = s.replace('()', '')\n            s = s.replace('{}', '')\n            s = s.replace('[]', '')\n        return s == ''\n"
+    },
+    {
+      "name": "Stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        stack = []\n        closeToOpen = { \")\" : \"(\", \"]\" : \"[\", \"}\" : \"{\" }\n\n        for c in s:\n            if c in closeToOpen:\n                if stack and stack[-1] == closeToOpen[c]:\n                    stack.pop()\n                else:\n                    return False\n            else:\n                stack.append(c)\n\n        return True if not stack else False\n"
+    }
+  ],
   "testcases": [
     {"args":["()"],"expected":true,"hidden":false},
     {"args":["()[]{}"],"expected":true,"hidden":false},

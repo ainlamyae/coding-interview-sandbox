@@ -29,6 +29,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = nums[0]\n\n        for i in range(len(nums)):\n            cur = nums[i]\n            res = max(res, cur)\n            for j in range(i + 1, len(nums)):\n                cur *= nums[j]\n                res = max(res, cur)\n\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        A = []\n        cur = []\n        res = float('-inf')\n\n        for num in nums:\n            res = max(res, num)\n            if num == 0:\n                if cur:\n                    A.append(cur)\n                cur = []\n            else:\n                cur.append(num)\n\n        if cur:\n            A.append(cur)\n\n        for sub in A:\n            negs = sum(1 for i in sub if i < 0)\n            prod = 1\n            need = negs if negs % 2 == 0 else negs - 1\n            negs = 0\n            j = 0\n\n            for i in range(len(sub)):\n                prod *= sub[i]\n                if sub[i] < 0:\n                    negs += 1\n                    while negs > need:\n                        prod //= sub[j]\n                        if sub[j] < 0:\n                            negs -= 1\n                        j += 1\n                if j <= i:\n                    res = max(res, prod)\n\n        return res\n"
+    },
+    {
+      "name": "Kadane's Algorithm",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = nums[0]\n        curMin, curMax = 1, 1\n\n        for num in nums:\n            tmp = curMax * num\n            curMax = max(num * curMax, num * curMin, num)\n            curMin = min(tmp, num * curMin, num)\n            res = max(res, curMax)\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        n, res = len(nums), nums[0]\n        prefix = suffix = 0\n\n        for i in range(n):\n            prefix = nums[i] * (prefix or 1)\n            suffix = nums[n - 1 - i] * (suffix or 1)\n            res = max(res, max(prefix, suffix))\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,3,-2,4]],"expected":6,"hidden":false},
     {"args":[[-2,0,-1]],"expected":0,"hidden":false},

@@ -37,6 +37,27 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(w * m * n * 4 * 3^t - 1)",
+      "space": "O(t)",
+      "code": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        ROWS, COLS = len(board), len(board[0])\n        res = []\n\n        def backtrack(r, c, i):\n            if i == len(word):\n                return True\n            if (r < 0 or c < 0 or r >= ROWS or\n                c >= COLS or board[r][c] != word[i]\n            ):\n                return False\n\n            board[r][c] = '*'\n            ret = (backtrack(r + 1, c, i + 1) or\n                   backtrack(r - 1, c, i + 1) or\n                   backtrack(r, c + 1, i + 1) or\n                   backtrack(r, c - 1, i + 1))\n            board[r][c] = word[i]\n            return ret\n\n        for word in words:\n            flag = False\n            for r in range(ROWS):\n                if flag:\n                    break\n                for c in range(COLS):\n                    if board[r][c] != word[0]:\n                        continue\n                    if backtrack(r, c, 0):\n                        res.append(word)\n                        flag = True\n                        break\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Trie + Hash Set)",
+      "time": "O(m * n * 4 * 3^(t - 1) + s)",
+      "space": "O(s)",
+      "note": "may exceed the time limit",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.isWord = False\n\n    def addWord(self, word):\n        cur = self\n        for c in word:\n            if c not in cur.children:\n                cur.children[c] = TrieNode()\n            cur = cur.children[c]\n        cur.isWord = True\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        root = TrieNode()\n        for w in words:\n            root.addWord(w)\n\n        ROWS, COLS = len(board), len(board[0])\n        res, visit = set(), set()\n\n        def dfs(r, c, node, word):\n            if (r < 0 or c < 0 or r >= ROWS or\n                c >= COLS or (r, c) in visit or\n                board[r][c] not in node.children\n            ):\n                return\n\n            visit.add((r, c))\n            node = node.children[board[r][c]]\n            word += board[r][c]\n            if node.isWord:\n                res.add(word)\n\n            dfs(r + 1, c, node, word)\n            dfs(r - 1, c, node, word)\n            dfs(r, c + 1, node, word)\n            dfs(r, c - 1, node, word)\n            visit.remove((r, c))\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                dfs(r, c, root, \"\")\n\n        return list(res)\n"
+    },
+    {
+      "name": "Backtracking (Trie)",
+      "time": "O(m * n * 4 * 3^(t - 1) + s)",
+      "space": "O(s)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = [None] * 26\n        self.idx = -1\n        self.refs = 0\n\n    def addWord(self, word, i):\n        cur = self\n        cur.refs += 1\n        for c in word:\n            index = ord(c) - ord('a')\n            if not cur.children[index]:\n                cur.children[index] = TrieNode()\n            cur = cur.children[index]\n            cur.refs += 1\n        cur.idx = i\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        root = TrieNode()\n        for i in range(len(words)):\n            root.addWord(words[i], i)\n\n        ROWS, COLS = len(board), len(board[0])\n        res = []\n\n        def getIndex(c):\n            index = ord(c) - ord('a')\n            return index\n\n        def dfs(r, c, node):\n            if (r < 0 or c < 0 or r >= ROWS or\n                c >= COLS or board[r][c] == '*' or\n                not node.children[getIndex(board[r][c])]):\n                return 0\n\n            tmp = board[r][c]\n            board[r][c] = '*'\n            prev = node\n            node = node.children[getIndex(tmp)]\n            found = 0\n            if node.idx != -1:\n                res.append(words[node.idx])\n                node.idx = -1\n                found += 1\n\n            found += dfs(r + 1, c, node)\n            found += dfs(r - 1, c, node)\n            found += dfs(r, c + 1, node)\n            found += dfs(r, c - 1, node)\n\n            board[r][c] = tmp\n            node.refs -= found\n            if not node.refs:\n                prev.children[getIndex(tmp)] = None\n            return found\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                root.refs -= dfs(r, c, root)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],["i","f","l","v"]],["oath","pea","eat","rain"]],"expected":["eat","oath"],"hidden":false},
     {"args":[[["a","b"],["c","d"]],["abcb"]],"expected":[],"hidden":false},

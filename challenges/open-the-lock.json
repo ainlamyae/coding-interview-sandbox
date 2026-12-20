@@ -39,6 +39,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Breadth First Search - I",
+      "time": "O(d^n + m)",
+      "space": "O(d^n)",
+      "code": "class Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        if \"0000\" in deadends:\n            return -1\n\n        def children(lock):\n            res = []\n            for i in range(4):\n                digit = str((int(lock[i]) + 1) % 10)\n                res.append(lock[:i] + digit + lock[i+1:])\n                digit = str((int(lock[i]) - 1 + 10) % 10)\n                res.append(lock[:i] + digit + lock[i+1:])\n            return res\n\n        q = deque([(\"0000\", 0)])\n        visit = set(deadends)\n\n        while q:\n            lock, turns = q.popleft()\n            if lock == target:\n                return turns\n            for child in children(lock):\n                if child not in visit:\n                    visit.add(child)\n                    q.append((child, turns + 1))\n        return -1\n"
+    },
+    {
+      "name": "Breadth First Search - II",
+      "time": "O(d^n + m)",
+      "space": "O(d^n)",
+      "code": "class Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        if target == \"0000\":\n            return 0\n\n        visit = set(deadends)\n        if \"0000\" in visit:\n            return -1\n\n        q = deque([\"0000\"])\n        visit.add(\"0000\")\n        steps = 0\n\n        while q:\n            steps += 1\n            for _ in range(len(q)):\n                lock = q.popleft()\n                for i in range(4):\n                    for j in [1, -1]:\n                        digit = str((int(lock[i]) + j + 10) % 10)\n                        nextLock = lock[:i] + digit + lock[i+1:]\n                        if nextLock in visit:\n                            continue\n                        if nextLock == target:\n                            return steps\n                        q.append(nextLock)\n                        visit.add(nextLock)\n        return -1\n"
+    },
+    {
+      "name": "Bidirectional Breadth First Search",
+      "time": "O(d^n + m)",
+      "space": "O(d^n)",
+      "code": "class Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        if target == \"0000\":\n            return 0\n\n        visit = set(deadends)\n        if \"0000\" in visit:\n            return -1\n\n        begin = {\"0000\"}\n        end = {target}\n        steps = 0\n\n        while begin and end:\n            if len(begin) > len(end):\n                begin, end = end, begin\n\n            steps += 1\n            temp = set()\n            for lock in begin:\n                for i in range(4):\n                    for j in [-1, 1]:\n                        digit = str((int(lock[i]) + j + 10) % 10)\n                        nextLock = lock[:i] + digit + lock[i+1:]\n\n                        if nextLock in end:\n                            return steps\n                        if nextLock in visit:\n                            continue\n                        visit.add(nextLock)\n                        temp.add(nextLock)\n            begin = temp\n        return -1\n"
+    }
+  ],
   "testcases": [
     {"args":[["0201","0101","0102","1212","2002"],"0202"],"expected":6,"hidden":false},
     {"args":[["8888"],"0009"],"expected":1,"hidden":false},

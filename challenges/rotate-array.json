@@ -33,6 +33,39 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n * k)",
+      "space": "O(1) extra space",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        n = len(nums)\n        k %= n\n        while k:\n            tmp = nums[n - 1]\n            for i in range(n - 1, 0, -1):\n                nums[i] = nums[i - 1]\n            nums[0] = tmp\n            k -= 1\n"
+    },
+    {
+      "name": "Extra Space",
+      "time": "O(n)",
+      "space": "O(n) extra space",
+      "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        n = len(nums)\n        tmp = [0] * n\n        for i in range(n):\n            tmp[(i + k) % n] = nums[i]\n\n        nums[:] = tmp\n"
+    },
+    {
+      "name": "Cyclic Traversal",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        n = len(nums)\n        k %= n\n        count = start = 0\n\n        while count < n:\n            current = start\n            prev = nums[start]\n            while True:\n                next_idx = (current + k) % n\n                nums[next_idx], prev = prev, nums[next_idx]\n                current = next_idx\n                count += 1\n\n                if start == current:\n                    break\n            start += 1\n"
+    },
+    {
+      "name": "Using Reverse",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        n = len(nums)\n        k %= n\n\n        def reverse(l: int, r: int) -> None:\n            while l < r:\n                nums[l], nums[r] = nums[r], nums[l]\n                l, r = l + 1, r - 1\n\n        reverse(0, n - 1)\n        reverse(0, k - 1)\n        reverse(k, n - 1)\n"
+    },
+    {
+      "name": "One Liner",
+      "time": "O(n)",
+      "space": "O(1) or O(n) depending on the language",
+      "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        nums[:] = nums[-k % len(nums):] + nums[:-k % len(nums)]\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5,6,7],3],"expected":[5,6,7,1,2,3,4],"hidden":false},
     {"args":[[-1,-100,3,99],2],"expected":[3,99,-1,-100],"hidden":false},

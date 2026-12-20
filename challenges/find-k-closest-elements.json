@@ -33,6 +33,38 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting (Custom Comparator)",
+      "time": "O(n log n + k log k)",
+      "space": "O(1) or O(n) space depending on the sorting algorithm; O(k) space for the output array",
+      "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        arr.sort(key=lambda num: (abs(num - x), num))\n        return sorted(arr[:k])\n"
+    },
+    {
+      "name": "Linear Scan + Two Pointers",
+      "time": "O(n + k log k)",
+      "space": "O(1) or O(k) space depending on the sorting algorithm; O(k) space for the output array",
+      "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        n = len(arr)\n        idx = 0\n        for i in range(1, n):\n            if abs(x - arr[idx]) > abs(x - arr[i]):\n                idx = i\n\n        res = [arr[idx]]\n        l, r = idx - 1, idx + 1\n\n        while len(res) < k:\n            if l >= 0 and r < n:\n                if abs(x - arr[l]) <= abs(x - arr[r]):\n                    res.append(arr[l])\n                    l -= 1\n                else:\n                    res.append(arr[r])\n                    r += 1\n            elif l >= 0:\n                res.append(arr[l])\n                l -= 1\n            elif r < n:\n                res.append(arr[r])\n                r += 1\n\n        return sorted(res)\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n - k)",
+      "space": "O(k) for the output array",
+      "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        l, r = 0, len(arr) - 1\n        while r - l >= k:\n            if abs(x - arr[l]) <= abs(x - arr[r]):\n                r -= 1\n            else:\n                l += 1\n\n        return arr[l: r + 1]\n"
+    },
+    {
+      "name": "Binary Search + Two Pointers",
+      "time": "O(log n + k)",
+      "space": "O(k) for the output array",
+      "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        l, r = 0, len(arr) - 1\n        while l < r:\n            mid = (l + r) // 2\n            if arr[mid] < x:\n                l = mid + 1\n            else:\n                r = mid\n\n        l, r = l - 1, l\n        while r - l - 1 < k:\n            if l < 0:\n                r += 1\n            elif r >= len(arr):\n                l -= 1\n            elif abs(arr[l] - x) <= abs(arr[r] - x):\n                l -= 1\n            else:\n                r += 1\n\n        return arr[l + 1:r]\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(log (n - k) + k)",
+      "space": "O(k) for the output array",
+      "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        l, r = 0, len(arr) - k\n        while l < r:\n            m = (l + r) // 2\n            if x - arr[m] > arr[m + k] - x:\n                l = m + 1\n            else:\n                r = m\n        return arr[l:l + k]\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5],4,3],"expected":[1,2,3,4],"hidden":false},
     {"args":[[1,1,2,3,4,5],4,-1],"expected":[1,1,2,3],"hidden":false},

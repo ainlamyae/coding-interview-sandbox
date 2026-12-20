@@ -30,6 +30,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        return nums[len(nums) - k]\n"
+    },
+    {
+      "name": "Min-Heap",
+      "time": "O(n log k)",
+      "space": "O(k)",
+      "code": "class Solution:\n    def findKthLargest(self, nums, k):\n        return heapq.nlargest(k, nums)[-1]\n"
+    },
+    {
+      "name": "Quick Select",
+      "time": "O(n) in average case, O(n^2) in worst case",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        k = len(nums) - k\n\n        def quickSelect(l, r):\n            pivot, p = nums[r], l\n            for i in range(l, r):\n                if nums[i] <= pivot:\n                    nums[p], nums[i] = nums[i], nums[p]\n                    p += 1\n            nums[p], nums[r] = nums[r], nums[p]\n\n            if p > k:\n                return quickSelect(l, p - 1)\n            elif p < k:\n                return quickSelect(p + 1, r)\n            else:\n                return nums[p]\n\n        return quickSelect(0, len(nums) - 1)\n"
+    },
+    {
+      "name": "Quick Select (Optimal)",
+      "time": "O(n) in average case, O(n^2) in worst case",
+      "space": "O(1)",
+      "code": "class Solution:\n    def partition(self, nums: List[int], left: int, right: int) -> int:\n        mid = (left + right) >> 1\n        nums[mid], nums[left + 1] = nums[left + 1], nums[mid]\n\n        if nums[left] < nums[right]:\n            nums[left], nums[right] = nums[right], nums[left]\n        if nums[left + 1] < nums[right]:\n            nums[left + 1], nums[right] = nums[right], nums[left + 1]\n        if nums[left] < nums[left + 1]:\n            nums[left], nums[left + 1] = nums[left + 1], nums[left]\n\n        pivot = nums[left + 1]\n        i = left + 1\n        j = right\n\n        while True:\n            while True:\n                i += 1\n                if not nums[i] > pivot:\n                    break\n            while True:\n                j -= 1\n                if not nums[j] < pivot:\n                    break\n            if i > j:\n                break\n            nums[i], nums[j] = nums[j], nums[i]\n\n        nums[left + 1], nums[j] = nums[j], nums[left + 1]\n        return j\n\n    def quickSelect(self, nums: List[int], k: int) -> int:\n        left = 0\n        right = len(nums) - 1\n\n        while True:\n            if right <= left + 1:\n                if right == left + 1 and nums[right] > nums[left]:\n                    nums[left], nums[right] = nums[right], nums[left]\n                return nums[k]\n\n            j = self.partition(nums, left, right)\n\n            if j >= k:\n                right = j - 1\n            if j <= k:\n                left = j + 1\n\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        return self.quickSelect(nums, k - 1)\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,2,1,5,6,4],2],"expected":5,"hidden":false},
     {"args":[[3,2,3,1,2,4,5,5,6],4],"expected":4,"hidden":false},

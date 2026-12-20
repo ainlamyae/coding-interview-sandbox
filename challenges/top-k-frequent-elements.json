@@ -30,6 +30,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = {}\n        for num in nums:\n            count[num] = 1 + count.get(num, 0)\n\n        arr = []\n        for num, cnt in count.items():\n            arr.append([cnt, num])\n        arr.sort()\n\n        res = []\n        while len(res) < k:\n            res.append(arr.pop()[1])\n        return res\n"
+    },
+    {
+      "name": "Min-Heap",
+      "time": "O(n log k)",
+      "space": "O(n + k)",
+      "code": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = {}\n        for num in nums:\n            count[num] = 1 + count.get(num, 0)\n\n        heap = []\n        for num in count.keys():\n            heapq.heappush(heap, (count[num], num))\n            if len(heap) > k:\n                heapq.heappop(heap)\n\n        res = []\n        for i in range(k):\n            res.append(heapq.heappop(heap)[1])\n        return res\n"
+    },
+    {
+      "name": "Bucket Sort",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = {}\n        freq = [[] for i in range(len(nums) + 1)]\n\n        for num in nums:\n            count[num] = 1 + count.get(num, 0)\n        for num, cnt in count.items():\n            freq[cnt].append(num)\n\n        res = []\n        for i in range(len(freq) - 1, 0, -1):\n            for num in freq[i]:\n                res.append(num)\n                if len(res) == k:\n                    return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,1,1,2,2,3],2],"expected":[1,2],"hidden":false},
     {"args":[[1],1],"expected":[1],"hidden":false},

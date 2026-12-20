@@ -32,6 +32,32 @@
   ],
   "starterCode": "class FreqStack:\n\n    def __init__(self):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n\n# Your FreqStack object will be instantiated and called as such:\n# obj = FreqStack()\n# obj.push(val)\n# param_2 = obj.pop()\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1) time for each push() function call; O(n) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class FreqStack:\n\n    def __init__(self):\n        self.cnt = defaultdict(int)\n        self.stack = []\n\n    def push(self, val: int) -> None:\n        self.stack.append(val)\n        self.cnt[val] += 1\n\n    def pop(self) -> int:\n        maxCnt = max(self.cnt.values())\n        i = len(self.stack) - 1\n        while self.cnt[self.stack[i]] != maxCnt:\n            i -= 1\n        self.cnt[self.stack[i]] -= 1\n        return self.stack.pop(i)\n"
+    },
+    {
+      "name": "Heap",
+      "time": "O(log n) time for each push() function call; O(log n) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class FreqStack:\n\n    def __init__(self):\n        self.heap = []\n        self.cnt = defaultdict(int)\n        self.index = 0\n\n    def push(self, val: int) -> None:\n        self.cnt[val] += 1\n        heapq.heappush(self.heap, (-self.cnt[val], -self.index, val))\n        self.index += 1\n\n    def pop(self) -> int:\n        _, _, val = heapq.heappop(self.heap)\n        self.cnt[val] -= 1\n        return val\n"
+    },
+    {
+      "name": "Stack Of Stacks (Hash Map)",
+      "time": "O(1) time for each push() function call; O(1) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class FreqStack:\n\n    def __init__(self):\n        self.cnt = {}\n        self.maxCnt = 0\n        self.stacks = {}\n\n    def push(self, val: int) -> None:\n        valCnt = 1 + self.cnt.get(val, 0)\n        self.cnt[val] = valCnt\n        if valCnt > self.maxCnt:\n            self.maxCnt = valCnt\n            self.stacks[valCnt] = []\n        self.stacks[valCnt].append(val)\n\n    def pop(self) -> int:\n        res = self.stacks[self.maxCnt].pop()\n        self.cnt[res] -= 1\n        if not self.stacks[self.maxCnt]:\n            self.maxCnt -= 1\n        return res\n"
+    },
+    {
+      "name": "Stack Of Stacks (Dynamic Array)",
+      "time": "O(1) time for each push() function call; O(1) time for each pop() function call",
+      "space": "O(n)",
+      "code": "class FreqStack:\n\n    def __init__(self):\n        self.cnt = {}\n        self.stacks = [[]]\n\n    def push(self, val: int) -> None:\n        valCnt = 1 + self.cnt.get(val, 0)\n        self.cnt[val] = valCnt\n        if valCnt == len(self.stacks):\n            self.stacks.append([])\n        self.stacks[valCnt].append(val)\n\n    def pop(self) -> int:\n        res = self.stacks[-1].pop()\n        self.cnt[res] -= 1\n        if not self.stacks[-1]:\n            self.stacks.pop()\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[["FreqStack","push","push","push","push","push","push","pop","pop","pop","pop"],[[],[5],[7],[5],[7],[4],[5],[],[],[],[]]],"expected":[null,null,null,null,null,null,null,5,7,5,4],"hidden":false},
     {"args":[["FreqStack","push","push","push","push","push","pop","pop","pop","push","pop","pop"],[[],[1],[2],[3],[2],[1],[],[],[],[9],[],[]]],"expected":[null,null,null,null,null,null,1,2,3,null,9,2],"hidden":false},

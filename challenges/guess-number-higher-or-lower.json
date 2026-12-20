@@ -37,6 +37,27 @@
   "starterCode": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "MAX_CALLS = 1000000\n\n\ndef run(ns, method, args):\n    n, pick = args\n    if method is None:\n        raise NameError(\"Define class Solution with method guessNumber\")\n    calls = [0]\n\n    def guess(num):\n        calls[0] += 1\n        if calls[0] > MAX_CALLS:\n            raise RuntimeError(\"guess was called more than %d times: use binary search\" % MAX_CALLS)\n        if num > pick:\n            return -1\n        if num < pick:\n            return 1\n        return 0\n\n    old = ns.get(\"guess\")\n    ns[\"guess\"] = guess\n    try:\n        return method(n)\n    finally:\n        if old is None:\n            ns.pop(\"guess\", None)\n        else:\n            ns[\"guess\"] = old\n",
+  "solutions": [
+    {
+      "name": "Linear Search",
+      "time": "O(n)",
+      "space": "O(1)",
+      "note": "exceeds the limit on API calls",
+      "code": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        for num in range(1, n + 1):\n            if guess(num) == 0:\n                return num\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        l, r = 1, n\n        while True:\n            m = (l + r) // 2\n            res = guess(m)\n            if res > 0:\n                l = m + 1\n            elif res < 0:\n                r = m - 1\n            else:\n                return m\n"
+    },
+    {
+      "name": "Ternary Search",
+      "time": "O(log_3 n)",
+      "space": "O(1)",
+      "code": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        l, r = 1, n\n        while True:\n            m1 = l + (r - l) // 3\n            m2 = r - (r - l) // 3\n            if guess(m1) == 0:\n                return m1\n            if guess(m2) == 0:\n                return m2\n            if guess(m1) + guess(m2) == 0:\n                l = m1 + 1\n                r = m2 - 1\n            elif guess(m1) == -1:\n                r = m1 - 1\n            else:\n                l = m2 + 1\n"
+    }
+  ],
   "testcases": [
     {"args":[10,6],"expected":6,"hidden":false},
     {"args":[1,1],"expected":1,"hidden":false},

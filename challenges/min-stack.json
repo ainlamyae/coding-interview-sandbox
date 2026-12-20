@@ -32,6 +32,26 @@
   ],
   "starterCode": "class MinStack:\n\n    def __init__(self):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> None:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def getMin(self) -> int:\n        pass\n\n\n# Your MinStack object will be instantiated and called as such:\n# obj = MinStack()\n# obj.push(val)\n# obj.pop()\n# param_3 = obj.top()\n# param_4 = obj.getMin()\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n) for getMin() and O(1) for other operations",
+      "space": "O(n) for getMin() and O(1) for other operations",
+      "code": "class MinStack:\n\n    def __init__(self):\n        self.stack = []\n\n    def push(self, val: int) -> None:\n        self.stack.append(val)\n\n    def pop(self) -> None:\n        self.stack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1]\n\n    def getMin(self) -> int:\n        tmp = []\n        mini = self.stack[-1]\n\n        while len(self.stack):\n            mini = min(mini, self.stack[-1])\n            tmp.append(self.stack.pop())\n\n        while len(tmp):\n            self.stack.append(tmp.pop())\n\n        return mini\n"
+    },
+    {
+      "name": "Two Stacks",
+      "time": "O(1) for all operations",
+      "space": "O(n)",
+      "code": "class MinStack:\n    def __init__(self):\n        self.stack = []\n        self.minStack = []\n\n    def push(self, val: int) -> None:\n        self.stack.append(val)\n        val = min(val, self.minStack[-1] if self.minStack else val)\n        self.minStack.append(val)\n\n    def pop(self) -> None:\n        self.stack.pop()\n        self.minStack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1]\n\n    def getMin(self) -> int:\n        return self.minStack[-1]\n"
+    },
+    {
+      "name": "One Stack",
+      "time": "O(1) for all operations",
+      "space": "O(n)",
+      "code": "class MinStack:\n    def __init__(self):\n        self.min = float('inf')\n        self.stack = []\n\n    def push(self, val: int) -> None:\n        if not self.stack:\n            self.stack.append(0)\n            self.min = val\n        else:\n            self.stack.append(val - self.min)\n            if val < self.min:\n                self.min = val\n\n    def pop(self) -> None:\n        if not self.stack:\n            return\n\n        pop = self.stack.pop()\n\n        if pop < 0:\n            self.min = self.min - pop\n\n    def top(self) -> int:\n        top = self.stack[-1]\n        if top > 0:\n            return top + self.min\n        else:\n            return self.min\n\n    def getMin(self) -> int:\n        return self.min\n"
+    }
+  ],
   "testcases": [
     {"args":[["MinStack","push","push","push","getMin","pop","top","getMin"],[[],[-2],[0],[-3],[],[],[],[]]],"expected":[null,null,null,null,-3,null,0,-2],"hidden":false},
     {"args":[["MinStack","push","push","push","getMin","pop","getMin","pop","getMin","top"],[[],[5],[3],[3],[],[],[],[],[],[]]],"expected":[null,null,null,null,3,null,3,null,5,5],"hidden":false},

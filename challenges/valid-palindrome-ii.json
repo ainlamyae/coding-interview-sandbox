@@ -33,6 +33,27 @@
   ],
   "starterCode": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        if s == s[::-1]:\n            return True\n\n        for i in range(len(s)):\n            newS = s[:i] + s[i + 1:]\n            if newS == newS[::-1]:\n                return True\n\n        return False\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n\n        while l < r:\n            if s[l] != s[r]:\n                skipL = s[l + 1 : r + 1]\n                skipR = s[l : r]\n                return skipL == skipL[::-1] or skipR == skipR[::-1]\n            l, r = l + 1, r - 1\n\n        return True\n"
+    },
+    {
+      "name": "Two Pointers (Optimal)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        def is_palindrome(l, r):\n            while l < r:\n                if s[l] != s[r]:\n                    return False\n                l += 1\n                r -= 1\n            return True\n\n        l, r = 0, len(s) - 1\n        while l < r:\n            if s[l] != s[r]:\n                return (is_palindrome(l + 1, r) or\n                        is_palindrome(l, r - 1))\n            l += 1\n            r -= 1\n\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":["aba"],"expected":true,"hidden":false},
     {"args":["abca"],"expected":true,"hidden":false},

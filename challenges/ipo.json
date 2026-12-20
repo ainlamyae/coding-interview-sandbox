@@ -39,6 +39,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findMaximizedCapital(self, k: int, w: int, profits: List[int], capital: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Two Heaps",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def findMaximizedCapital(self, k: int, w: int, profits: List[int], capital: List[int]) -> int:\n        maxProfit = []  # Max heap\n        minCapital = [(c, p) for c, p in zip(capital, profits)]  # Min heap\n        heapq.heapify(minCapital)\n\n        for _ in range(k):\n            while minCapital and minCapital[0][0] <= w:\n                c, p = heapq.heappop(minCapital)\n                heapq.heappush(maxProfit, -p)\n\n            if not maxProfit:\n                break\n\n            w += -heapq.heappop(maxProfit)\n\n        return w\n"
+    },
+    {
+      "name": "Two Heaps (Optimal)",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def findMaximizedCapital(self, k: int, w: int, profits: List[int], capital: List[int]) -> int:\n        class Node:\n            def __init__(self, idx):\n                self.idx = idx\n\n            def __lt__(self, other):\n                if capital[self.idx] != capital[other.idx]:\n                    return capital[self.idx] < capital[other.idx]\n                return self.idx < other.idx\n\n        minCapital = []\n        maxProfit = []\n        for i in range(len(capital)):\n            heapq.heappush(minCapital, Node(i))\n\n        for _ in range(k):\n            while minCapital and capital[minCapital[0].idx] <= w:\n                idx = heapq.heappop(minCapital).idx\n                heapq.heappush(maxProfit, -profits[idx])\n\n            if not maxProfit:\n                break\n            w += -heapq.heappop(maxProfit)\n\n        return w\n"
+    },
+    {
+      "name": "Sorting + Max-Heap",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def findMaximizedCapital(self, k: int, w: int, profits: List[int], capital: List[int]) -> int:\n        n = len(profits)\n        indices = list(range(n))\n        indices.sort(key=lambda i: capital[i])\n\n        maxProfit, idx = [], 0\n        for _ in range(k):\n            while idx < n and capital[indices[idx]] <= w:\n                heapq.heappush(maxProfit, -profits[indices[idx]])\n                idx += 1\n\n            if not maxProfit:\n                break\n            w += -heapq.heappop(maxProfit)\n\n        return w\n"
+    }
+  ],
   "testcases": [
     {"args":[2,0,[1,2,3],[0,1,1]],"expected":4,"hidden":false},
     {"args":[3,0,[1,2,3],[0,1,2]],"expected":6,"hidden":false},

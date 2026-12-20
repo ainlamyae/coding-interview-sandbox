@@ -33,6 +33,26 @@
   "starterCode": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        pass\n",
   "timeLimitMs": 5000,
   "checker": "def check(args, result, expected):\n    a, b, c = args\n    if not isinstance(result, str) or not isinstance(expected, str):\n        return False\n    if len(result) != len(expected):\n        return False\n    if any(ch not in \"abc\" for ch in result):\n        return False\n    if result.count(\"a\") > a or result.count(\"b\") > b or result.count(\"c\") > c:\n        return False\n    return \"aaa\" not in result and \"bbb\" not in result and \"ccc\" not in result\n",
+  "solutions": [
+    {
+      "name": "Greedy",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output string",
+      "code": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        count = [a, b, c]\n        res = []\n\n        def getMax(repeated):\n            idx = -1\n            maxCnt = 0\n            for i in range(3):\n                if i == repeated or count[i] == 0:\n                    continue\n                if maxCnt < count[i]:\n                    maxCnt = count[i]\n                    idx = i\n            return idx\n\n        repeated = -1\n        while True:\n            maxChar = getMax(repeated)\n            if maxChar == -1:\n                break\n            res.append(chr(maxChar + ord('a')))\n            count[maxChar] -= 1\n            if len(res) > 1 and res[-1] == res[-2]:\n                repeated = maxChar\n            else:\n                repeated = -1\n\n        return ''.join(res)\n"
+    },
+    {
+      "name": "Greedy (Max-Heap)",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output string",
+      "code": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        res = \"\"\n        maxHeap = []\n        for count, char in [(-a, \"a\"), (-b, \"b\"), (-c, \"c\")]:\n            if count != 0:\n                heapq.heappush(maxHeap, (count, char))\n\n        while maxHeap:\n            count, char = heapq.heappop(maxHeap)\n            if len(res) > 1 and res[-1] == res[-2] == char:\n                if not maxHeap:\n                    break\n                count2, char2 = heapq.heappop(maxHeap)\n                res += char2\n                count2 += 1\n                if count2:\n                    heapq.heappush(maxHeap, (count2, char2))\n                heapq.heappush(maxHeap, (count, char))\n            else:\n                res += char\n                count += 1\n                if count:\n                    heapq.heappush(maxHeap, (count, char))\n\n        return res\n"
+    },
+    {
+      "name": "Greedy (Recursion)",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack; O(n) space for the output string",
+      "code": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        def rec(max1, max2, max3, char1, char2, char3):\n            if max1 < max2:\n                return rec(max2, max1, max3, char2, char1, char3)\n            if max2 < max3:\n                return rec(max1, max3, max2, char1, char3, char2)\n            if max2 == 0:\n                return [char1] * min(2, max1)\n\n            use1 = min(2, max1)\n            use2 = 1 if max1 - use1 >= max2 else 0\n            res = [char1] * use1 + [char2] * use2\n            return res + rec(max1 - use1, max2 - use2, max3, char1, char2, char3)\n\n        return ''.join(rec(a, b, c, 'a', 'b', 'c'))\n"
+    }
+  ],
   "testcases": [
     {
       "args": [

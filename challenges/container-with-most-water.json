@@ -31,6 +31,21 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxArea(self, height: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def maxArea(self, heights: List[int]) -> int:\n        res = 0\n        for i in range(len(heights)):\n            for j in range(i + 1, len(heights)):\n                res = max(res, min(heights[i], heights[j]) * (j - i))\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def maxArea(self, heights: List[int]) -> int:\n        l, r = 0, len(heights) - 1\n        res = 0\n\n        while l < r:\n            area = min(heights[l], heights[r]) * (r - l)\n            res = max(res, area)\n            if heights[l] <= heights[r]:\n                l += 1\n            else:\n                r -= 1\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,8,6,2,5,4,8,3,7]],"expected":49,"hidden":false},
     {"args":[[1,1]],"expected":1,"hidden":false},

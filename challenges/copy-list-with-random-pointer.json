@@ -41,6 +41,39 @@
   "starterCode": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nfrom typing import Optional\n\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    pairs = args[0]\n    if method is None:\n        raise NameError(\"Define class Solution with method copyRandomList\")\n\n    class Node:\n        def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n            self.val = int(x)\n            self.next = next\n            self.random = random\n\n        def __repr__(self):\n            return \"Node(%r)\" % (self.val,)\n\n    nodes = [Node(v) for v, _ in pairs]\n    for i, (v, r) in enumerate(pairs):\n        if i + 1 < len(nodes):\n            nodes[i].next = nodes[i + 1]\n        nodes[i].random = None if r is None else nodes[r]\n    original = {id(n) for n in nodes}\n\n    old = ns.get(\"Node\")\n    ns[\"Node\"] = Node\n    try:\n        head = method(nodes[0] if nodes else None)\n    finally:\n        if old is None:\n            ns.pop(\"Node\", None)\n        else:\n            ns[\"Node\"] = old\n\n    for i, (v, r) in enumerate(pairs):\n        n = nodes[i]\n        want_next = nodes[i + 1] if i + 1 < len(nodes) else None\n        want_random = None if r is None else nodes[r]\n        if n.val != v or n.next is not want_next or n.random is not want_random:\n            raise ValueError(\"the original list was changed (node %d); restore it before returning\" % i)\n\n    copy, index, cur = [], {}, head\n    while cur is not None:\n        if len(copy) > len(pairs) + 1:\n            raise ValueError(\"the returned list does not end (it has a cycle)\")\n        if id(cur) in original:\n            raise ValueError(\"the returned list uses node %d of the original list; every node must be new\" % len(copy))\n        if id(cur) in index:\n            raise ValueError(\"the returned list does not end (it has a cycle)\")\n        index[id(cur)] = len(copy)\n        copy.append(cur)\n        cur = cur.next\n    out = []\n    for i, n in enumerate(copy):\n        r = getattr(n, \"random\", None)\n        if r is None:\n            out.append([n.val, None])\n        elif id(r) in original:\n            raise ValueError(\"the random pointer of copied node %d points into the original list\" % i)\n        elif id(r) not in index:\n            raise ValueError(\"the random pointer of copied node %d points to a node outside the returned list\" % i)\n        else:\n            out.append([n.val, index[id(r)]])\n    return out\n",
+  "solutions": [
+    {
+      "name": "Recursion + Hash Map",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def __init__(self):\n        self.map = {}\n\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        if head is None:\n            return None\n        if head in self.map:\n            return self.map[head]\n\n        copy = Node(head.val)\n        self.map[head] = copy\n        copy.next = self.copyRandomList(head.next)\n        copy.random = self.map.get(head.random)\n        return copy\n"
+    },
+    {
+      "name": "Hash Map (Two Pass)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        oldToCopy = {None: None}\n\n        cur = head\n        while cur:\n            copy = Node(cur.val)\n            oldToCopy[cur] = copy\n            cur = cur.next\n        cur = head\n        while cur:\n            copy = oldToCopy[cur]\n            copy.next = oldToCopy[cur.next]\n            copy.random = oldToCopy[cur.random]\n            cur = cur.next\n        return oldToCopy[head]\n"
+    },
+    {
+      "name": "Hash Map (One Pass)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        oldToCopy = collections.defaultdict(lambda: Node(0))\n        oldToCopy[None] = None\n\n        cur = head\n        while cur:\n            oldToCopy[cur].val = cur.val\n            oldToCopy[cur].next = oldToCopy[cur.next]\n            oldToCopy[cur].random = oldToCopy[cur.random]\n            cur = cur.next\n        return oldToCopy[head]\n"
+    },
+    {
+      "name": "Space Optimized - I",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) for the output",
+      "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        if head is None:\n            return None\n\n        l1 = head\n        while l1 is not None:\n            l2 = Node(l1.val)\n            l2.next = l1.next\n            l1.next = l2\n            l1 = l2.next\n\n        newHead = head.next\n\n        l1 = head\n        while l1 is not None:\n            if l1.random is not None:\n                l1.next.random = l1.random.next\n            l1 = l1.next.next\n\n        l1 = head\n        while l1 is not None:\n            l2 = l1.next\n            l1.next = l2.next\n            if l2.next is not None:\n                l2.next = l2.next.next\n            l1 = l1.next\n\n        return newHead\n"
+    },
+    {
+      "name": "Space Optimized - II",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) for the output",
+      "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        if head is None:\n            return None\n\n        l1 = head\n        while l1:\n            l2 = Node(l1.val)\n            l2.next = l1.random\n            l1.random = l2\n            l1 = l1.next\n\n        newHead = head.random\n\n        l1 = head\n        while l1:\n            l2 = l1.random\n            l2.random = l2.next.random if l2.next else None\n            l1 = l1.next\n\n        l1 = head\n        while l1 is not None:\n            l2 = l1.random\n            l1.random = l2.next\n            l2.next = l1.next.random if l1.next else None\n            l1 = l1.next\n\n        return newHead\n"
+    }
+  ],
   "testcases": [
     {"args":[[[7,null],[13,0],[11,4],[10,2],[1,0]]],"expected":[[7,null],[13,0],[11,4],[10,2],[1,0]],"hidden":false},
     {"args":[[[1,1],[2,1]]],"expected":[[1,1],[2,1]],"hidden":false},

@@ -30,6 +30,35 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def jump(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n!)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        def dfs(i):\n            if i == len(nums) - 1:\n                return 0\n            if nums[i] == 0:\n                return float('inf')\n\n            end = min(len(nums) - 1, i + nums[i])\n            res = float('inf')\n            for j in range(i + 1, end + 1):\n                res = min(res, 1 + dfs(j))\n            return res\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        memo = {}\n\n        def dfs(i):\n            if i in memo:\n                return memo[i]\n            if i == len(nums) - 1:\n                return 0\n            if nums[i] == 0:\n                return 1000000\n\n            res = 1000000\n            end = min(len(nums), i + nums[i] + 1)\n            for j in range(i + 1, end):\n                res = min(res, 1 + dfs(j))\n            memo[i] = res\n            return res\n\n        return dfs(0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        n = len(nums)\n        dp = [1000000] * n\n        dp[-1] = 0\n\n        for i in range(n - 2, -1, -1):\n            end = min(n, i + nums[i] + 1)\n            for j in range(i + 1, end):\n                dp[i] = min(dp[i], 1 + dp[j])\n        return dp[0]\n"
+    },
+    {
+      "name": "Breadth First Search (Greedy)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        res = 0\n        l = r = 0\n\n        while r < len(nums) - 1:\n            farthest = 0\n            for i in range(l, r + 1):\n                farthest = max(farthest, i + nums[i])\n            l = r + 1\n            r = farthest\n            res += 1\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,3,1,1,4]],"expected":2,"hidden":false},
     {"args":[[2,3,0,1,4]],"expected":2,"hidden":false},

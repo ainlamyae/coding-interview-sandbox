@@ -28,6 +28,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Min Heap",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        intervals.sort(key=lambda x: x[0])\n        min_heap = []\n\n        for interval in intervals:\n            if min_heap and min_heap[0] <= interval[0]:\n                heapq.heappop(min_heap)\n            heapq.heappush(min_heap, interval[1])\n\n        return len(min_heap)\n"
+    },
+    {
+      "name": "Sweep Line Algorithm",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        mp = defaultdict(int)\n        for i in intervals:\n            mp[i[0]] += 1\n            mp[i[1]] -= 1\n        prev = 0\n        res = 0\n        for i in sorted(mp.keys()):\n            prev += mp[i]\n            res = max(res, prev)\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        start = sorted([i[0] for i in intervals])\n        end = sorted([i[1] for i in intervals])\n\n        res = count = 0\n        s = e = 0\n        while s < len(intervals):\n            if start[s] < end[e]:\n                s += 1\n                count += 1\n            else:\n                e += 1\n                count -= 1\n            res = max(res, count)\n        return res\n"
+    },
+    {
+      "name": "Greedy",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        time = []\n        for i in intervals:\n            time.append((i[0], 1))\n            time.append((i[1], -1))\n\n        time.sort(key=lambda x: (x[0], x[1]))\n\n        res = count = 0\n        for t in time:\n            count += t[1]\n            res = max(res, count)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[[0,30],[5,10],[15,20]]],"expected":2,"hidden":false},
     {"args":[[[7,10],[2,4]]],"expected":1,"hidden":false},

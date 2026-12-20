@@ -37,6 +37,40 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1) extra space",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        n = len(arr)\n        res = 1\n\n        for i in range(n - 1):\n            if arr[i] == arr[i + 1]:\n                continue\n\n            sign = 1 if arr[i] > arr[i + 1] else 0\n            j = i + 1\n            while j < n - 1:\n                if arr[j] == arr[j + 1]:\n                    break\n                curSign = 1 if arr[j] > arr[j + 1] else 0\n                if sign == curSign:\n                    break\n                sign = curSign\n                j += 1\n\n            res = max(res, j - i + 1)\n\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        n = len(arr)\n        memo = {}\n\n        def dfs(i, sign):\n            if i == n - 1:\n                return 1\n            if (i, sign) in memo:\n                return memo[(i, sign)]\n\n            res = 1\n            if ((sign and arr[i] > arr[i + 1]) or\n                (not sign and arr[i] < arr[i + 1])\n            ):\n                res = 1 + dfs(i + 1, not sign)\n\n            memo[(i, sign)] = res\n            return res\n\n        max_len = 1\n        for i in range(n):\n            max_len = max(max_len, dfs(i, True), dfs(i, False))\n\n        return max_len\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        n = len(arr)\n        if n == 1:\n            return 1\n\n        dp = [[1] * 2 for _ in range(n)]\n\n        max_len = 1\n        for i in range(1, n):\n            if arr[i] > arr[i - 1]:\n                dp[i][1] = dp[i - 1][0] + 1\n            elif arr[i] < arr[i - 1]:\n                dp[i][0] = dp[i - 1][1] + 1\n\n            max_len = max(max_len, dp[i][0], dp[i][1])\n\n        return max_len\n"
+    },
+    {
+      "name": "Sliding Window",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        l, r, res, prev = 0, 1, 1, \"\"\n\n        while r < len(arr):\n            if arr[r - 1] > arr[r] and prev != \">\":\n                res = max(res, r - l + 1)\n                r += 1\n                prev = \">\"\n            elif arr[r - 1] < arr[r] and prev != \"<\":\n                res = max(res, r - l + 1)\n                r += 1\n                prev = \"<\"\n            else:\n                r = r + 1 if arr[r] == arr[r - 1] else r\n                l = r - 1\n                prev = \"\"\n\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        n = len(arr)\n        res = cnt = 0\n        sign = -1\n\n        for i in range(n - 1):\n            if arr[i] > arr[i + 1]:\n                cnt = cnt + 1 if sign == 0 else 1\n                sign = 1\n            elif arr[i] < arr[i + 1]:\n                cnt = cnt + 1 if sign == 1 else 1\n                sign = 0\n            else:\n                cnt = 0\n                sign = -1\n\n            res = max(res, cnt)\n\n        return res + 1\n"
+    }
+  ],
   "testcases": [
     {"args":[[9,4,2,10,7,8,8,1,9]],"expected":5,"hidden":false},
     {"args":[[4,8,12,16]],"expected":2,"hidden":false},

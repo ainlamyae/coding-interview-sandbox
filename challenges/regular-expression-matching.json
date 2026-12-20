@@ -38,6 +38,39 @@
   ],
   "starterCode": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^(m + n))",
+      "space": "O(m + n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        m, n = len(s), len(p)\n\n        def dfs(i, j):\n            if j == n:\n                return i == m\n\n            match = i < m and (s[i] == p[j] or p[j] == \".\")\n            if (j + 1) < n and p[j + 1] == \"*\":\n                return (dfs(i, j + 2) or          # don't use *\n                       (match and dfs(i + 1, j))) # use *\n            if match:\n                return dfs(i + 1, j + 1)\n            return False\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        m, n = len(s), len(p)\n        cache = {}\n\n        def dfs(i, j):\n            if j == n:\n                return i == m\n            if (i, j) in cache:\n                return cache[(i, j)]\n\n            match = i < m and (s[i] == p[j] or p[j] == \".\")\n            if (j + 1) < n and p[j + 1] == \"*\":\n                cache[(i, j)] = (dfs(i, j + 2) or\n                                (match and dfs(i + 1, j)))\n                return cache[(i, j)]\n\n            if match:\n                cache[(i, j)] = dfs(i + 1, j + 1)\n                return cache[(i, j)]\n\n            cache[(i, j)] = False\n            return False\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        dp = [[False] * (len(p) + 1) for i in range(len(s) + 1)]\n        dp[len(s)][len(p)] = True\n\n        for i in range(len(s), -1, -1):\n            for j in range(len(p) - 1, -1, -1):\n                match = i < len(s) and (s[i] == p[j] or p[j] == \".\")\n\n                if (j + 1) < len(p) and p[j + 1] == \"*\":\n                    dp[i][j] = dp[i][j + 2]\n                    if match:\n                        dp[i][j] = dp[i + 1][j] or dp[i][j]\n                elif match:\n                    dp[i][j] = dp[i + 1][j + 1]\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        dp = [False] * (len(p) + 1)\n        dp[len(p)] = True\n\n        for i in range(len(s), -1, -1):\n            nextDp = [False] * (len(p) + 1)\n            nextDp[len(p)] = (i == len(s))\n\n            for j in range(len(p) - 1, -1, -1):\n                match = i < len(s) and (s[i] == p[j] or p[j] == \".\")\n\n                if (j + 1) < len(p) and p[j + 1] == \"*\":\n                    nextDp[j] = nextDp[j + 2]\n                    if match:\n                        nextDp[j] |= dp[j]\n                elif match:\n                    nextDp[j] = dp[j + 1]\n\n            dp = nextDp\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        dp = [False] * (len(p) + 1)\n        dp[len(p)] = True\n\n        for i in range(len(s), -1, -1):\n            dp1 = dp[len(p)]\n            dp[len(p)] = (i == len(s))\n\n            for j in range(len(p) - 1, -1, -1):\n                match = i < len(s) and (s[i] == p[j] or p[j] == \".\")\n                res = False\n                if (j + 1) < len(p) and p[j + 1] == \"*\":\n                    res = dp[j + 2]\n                    if match:\n                        res |= dp[j]\n                elif match:\n                    res = dp1\n                dp[j], dp1 = res, dp[j]\n\n        return dp[0]\n"
+    }
+  ],
   "testcases": [
     {
       "args": [

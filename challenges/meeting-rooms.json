@@ -26,6 +26,21 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        n = len(intervals)\n        for i in range(n):\n            A = intervals[i]\n            for j in range(i + 1, n):\n                B = intervals[j]\n                if min(A[1], B[1]) > max(A[0], B[0]):\n                    return False\n        return True\n"
+    },
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        intervals.sort(key=lambda i: i[0])\n\n        for i in range(1, len(intervals)):\n            i1 = intervals[i - 1]\n            i2 = intervals[i]\n\n            if i1[1] > i2[0]:\n                return False\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[[[0,30],[5,10],[15,20]]],"expected":false,"hidden":false},
     {"args":[[[7,10],[2,4]]],"expected":true,"hidden":false},

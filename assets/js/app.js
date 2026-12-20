@@ -53,7 +53,9 @@ function showProblem() {
   $("runBtn").disabled = $("submitBtn").disabled = !!P.stub;
   Board.use(challengeName);
   renderDescription();
+  solution = null;   // the editor starts with your own code
   initEditor();
+  renderSolutions();
   showTab("cases");
 }
 // A practice problem with no challenge file: its name and links, an editor, and no tests.
@@ -116,14 +118,14 @@ function initEditor() {
         "Cmd-Enter": () => run("run"),
       },
     });
-    editor.on("change", () => store.set("code:" + challengeName, editor.getValue()));
+    editor.on("change", () => saveCode(editor.getValue()));
     editor.on("changes", updateIndentGuides);
     updateIndentGuides(editor);
     lockClipboard(editor.getWrapperElement());
   } else {
     host.innerHTML = '<textarea id="fallback" spellcheck="false"></textarea>';
     const ta = $("fallback"); ta.value = start;
-    ta.addEventListener("input", () => store.set("code:" + challengeName, ta.value));
+    ta.addEventListener("input", () => saveCode(ta.value));
     lockClipboard(ta);
   }
 }
@@ -182,19 +184,48 @@ function lockClipboard(el) {
 
 const getCode = () => editor ? editor.getValue() : $("fallback").value;
 const setCode = (v) => { if (editor) editor.setValue(v); else $("fallback").value = v; };
+
+/* ---------- solutions: a menu in the editor's bar, in practice only ---------- */
+// The challenge file's "solutions" can be opened in the editor, to read, change and run. Your own
+// code is kept apart: it is not saved over while a solution is open, and "My code" brings it back.
+let solution = null;   // the solution in the editor, or null for your own code
+let myCode = "";       // your own code, while a solution is open
+const saveCode = (v) => { if (!solution) store.set("code:" + challengeName, v); };
+const complexity = (s) => [s.time && "Time: " + s.time, s.space && "Space: " + s.space].filter(Boolean).join("\n");
+function renderSolutions() {
+  const el = $("solutionSelect");
+  const list = practiceProblem && practiceProblem.slug === challengeName && P.solutions || [];
+  el.hidden = !list.length;
+  el.innerHTML = `<option value="">My code</option><optgroup label="Solutions">` + list.map((s, i) =>
+    `<option value="${i}">${i + 1}. ${esc(s.name)}${s.note ? ` (${esc(s.note)})` : ""}</option>`).join("") + `</optgroup>`;
+  list.forEach((s, i) => { el.options[i + 1].title = complexity(s); });
+  el.value = solution ? String(list.indexOf(solution)) : "";
+  el.title = solution ? solution.name + "\n" + complexity(solution) : "Show a solution in the editor; your own code is kept";
+}
+function openSolution(next) {
+  if (next === solution) return;
+  if (!solution) myCode = getCode();
+  solution = next;   // before setCode, so a solution is never saved as your code
+  setCode(next ? next.code : myCode);
+  if (editor) { editor.clearHistory(); editor.scrollTo(0, 0); }
+  disarmReset();
+  renderSolutions();
+}
+$("solutionSelect").onchange = (e) => openSolution(e.target.value === "" ? null : P.solutions[+e.target.value]);
+
 // Reset asks for a second click on the button itself. A browser confirm() box would
 // make the browser leave full-screen mode.
 let resetTimer = null;
+function disarmReset() { clearTimeout(resetTimer); resetTimer = null; $("resetBtn").textContent = "Reset"; }
 $("resetBtn").onclick = () => {
   const btn = $("resetBtn");
   if (resetTimer) {
-    clearTimeout(resetTimer); resetTimer = null;
-    btn.textContent = "Reset";
-    setCode(P.starterCode);
+    disarmReset();
+    setCode(solution ? solution.code : P.starterCode);
     return;
   }
   btn.textContent = "Click again to reset";
-  resetTimer = setTimeout(() => { resetTimer = null; btn.textContent = "Reset"; }, 3000);
+  resetTimer = setTimeout(disarmReset, 3000);
 };
 
 /* ---------- python worker ---------- */
@@ -520,7 +551,8 @@ async function beginAssessment() {
   try { await challengeReady; } catch (e) { showLoadError(e); }
   $("gate").remove();
   pushAddress(href("code-assessment", { challenge: preloaded }));
-  if (P) { renderDescription(); document.title = P.title + " – Code Assessment – " + TITLE; startFocusWatch(startTimer("start:" + challengeName)); }
+  // practice may have left this same problem open with a solution in the editor: back to the own code
+  if (P) { openSolution(null); renderSolutions(); renderDescription(); document.title = P.title + " – Code Assessment – " + TITLE; startFocusWatch(startTimer("start:" + challengeName)); }
   if (editor) { editor.refresh(); editor.focus(); }
 }
 

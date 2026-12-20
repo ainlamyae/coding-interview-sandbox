@@ -33,6 +33,28 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def wallsAndGates(self, rooms: List[List[int]]) -> None:\n        \"\"\"\n        Do not return anything, modify rooms in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force (Backtracking)",
+      "time": "O(m * n * 4^(m * n))",
+      "space": "O(m * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def wallsAndGates(self, grid: List[List[int]]) -> None:\n        ROWS, COLS = len(grid), len(grid[0])\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n        INF = 2147483647\n        visit = [[False for _ in range(COLS)] for _ in range(ROWS)]\n\n        def dfs(r, c):\n            if (r < 0 or c < 0 or r >= ROWS or\n                c >= COLS or grid[r][c] == -1 or\n                visit[r][c]):\n                return INF\n            if grid[r][c] == 0:\n                return 0\n\n            visit[r][c] = True\n            res = INF\n            for dx, dy in directions:\n                res = min(res, 1 + dfs(r + dx, c + dy))\n            visit[r][c] = False\n            return res\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == INF:\n                    grid[r][c] = dfs(r, c)\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "time": "O((m * n)^2)",
+      "space": "O(m * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def wallsAndGates(self, grid: List[List[int]]) -> None:\n        ROWS, COLS = len(grid), len(grid[0])\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n        INF = 2147483647\n\n        def bfs(r, c):\n            q = deque([(r, c)])\n            visit = [[False] * COLS for _ in range(ROWS)]\n            visit[r][c] = True\n            steps = 0\n            while q:\n                for _ in range(len(q)):\n                    row, col = q.popleft()\n                    if grid[row][col] == 0:\n                        return steps\n                    for dr, dc in directions:\n                        nr, nc = row + dr, col + dc\n                        if (0 <= nr < ROWS and 0 <= nc < COLS and\n                            not visit[nr][nc] and grid[nr][nc] != -1\n                        ):\n                            visit[nr][nc] = True\n                            q.append((nr, nc))\n                steps += 1\n            return INF\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == INF:\n                    grid[r][c] = bfs(r, c)\n"
+    },
+    {
+      "name": "Multi Source BFS",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def wallsAndGates(self, grid: List[List[int]]) -> None:\n        ROWS, COLS = len(grid), len(grid[0])\n        visit = set()\n        q = deque()\n\n        def addCell(r, c):\n            if (min(r, c) < 0 or r == ROWS or c == COLS or\n                (r, c) in visit or grid[r][c] == -1\n            ):\n                return\n            visit.add((r, c))\n            q.append([r, c])\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == 0:\n                    q.append([r, c])\n                    visit.add((r, c))\n\n        dist = 0\n        while q:\n            for i in range(len(q)):\n                r, c = q.popleft()\n                grid[r][c] = dist\n                addCell(r + 1, c)\n                addCell(r - 1, c)\n                addCell(r, c + 1)\n                addCell(r, c - 1)\n            dist += 1\n"
+    }
+  ],
   "testcases": [
     {"args":[[[2147483647,-1,0,2147483647],[2147483647,2147483647,2147483647,-1],[2147483647,-1,2147483647,-1],[0,-1,2147483647,2147483647]]],"expected":[[3,-1,0,1],[2,2,1,-1],[1,-1,2,-1],[0,-1,3,4]],"hidden":false},
     {"args":[[[-1]]],"expected":[[-1]],"hidden":false},

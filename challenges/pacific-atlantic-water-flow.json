@@ -38,6 +38,26 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
   "compare": "unordered",
+  "solutions": [
+    {
+      "name": "Brute Force (Backtracking) (Time Limit Exceeded)",
+      "time": "O(m * n * 4^(m * n))",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        ROWS, COLS = len(heights), len(heights[0])\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n\n        pacific = atlantic = False\n\n        def dfs(r, c, prevVal):\n            nonlocal pacific, atlantic\n            if r < 0 or c < 0:\n                pacific = True\n                return\n            if r >= ROWS or c >= COLS:\n                atlantic = True\n                return\n            if heights[r][c] > prevVal:\n                return\n\n            tmp = heights[r][c]\n            heights[r][c] = float('inf')\n            for dx, dy in directions:\n                dfs(r + dx, c + dy, tmp)\n                if pacific and atlantic:\n                    break\n            heights[r][c] = tmp\n\n        res = []\n        for r in range(ROWS):\n            for c in range(COLS):\n                pacific = False\n                atlantic = False\n                dfs(r, c, float('inf'))\n                if pacific and atlantic:\n                    res.append([r, c])\n        return res\n"
+    },
+    {
+      "name": "Depth First Search",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        ROWS, COLS = len(heights), len(heights[0])\n        pac, atl = set(), set()\n\n        def dfs(r, c, visit, prevHeight):\n            if ((r, c) in visit or\n                r < 0 or c < 0 or\n                r == ROWS or c == COLS or\n                heights[r][c] < prevHeight\n            ):\n                return\n            visit.add((r, c))\n            dfs(r + 1, c, visit, heights[r][c])\n            dfs(r - 1, c, visit, heights[r][c])\n            dfs(r, c + 1, visit, heights[r][c])\n            dfs(r, c - 1, visit, heights[r][c])\n\n        for c in range(COLS):\n            dfs(0, c, pac, heights[0][c])\n            dfs(ROWS - 1, c, atl, heights[ROWS - 1][c])\n\n        for r in range(ROWS):\n            dfs(r, 0, pac, heights[r][0])\n            dfs(r, COLS - 1, atl, heights[r][COLS - 1])\n\n        res = []\n        for r in range(ROWS):\n            for c in range(COLS):\n                if (r, c) in pac and (r, c) in atl:\n                    res.append([r, c])\n        return res\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        ROWS, COLS = len(heights), len(heights[0])\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n        pac = [[False] * COLS for _ in range(ROWS)]\n        atl = [[False] * COLS for _ in range(ROWS)]\n\n        def bfs(source, ocean):\n            q = deque(source)\n            while q:\n                r, c = q.popleft()\n                ocean[r][c] = True\n                for dr, dc in directions:\n                    nr, nc = r + dr, c + dc\n                    if (0 <= nr < ROWS and 0 <= nc < COLS and\n                        not ocean[nr][nc] and\n                        heights[nr][nc] >= heights[r][c]\n                    ):\n                        q.append((nr, nc))\n\n        pacific = []\n        atlantic = []\n        for c in range(COLS):\n            pacific.append((0, c))\n            atlantic.append((ROWS - 1, c))\n\n        for r in range(ROWS):\n            pacific.append((r, 0))\n            atlantic.append((r, COLS - 1))\n\n        bfs(pacific, pac)\n        bfs(atlantic, atl)\n\n        res = []\n        for r in range(ROWS):\n            for c in range(COLS):\n                if pac[r][c] and atl[r][c]:\n                    res.append([r, c])\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]],"expected":[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]],"hidden":false},
     {"args":[[[1]]],"expected":[[0,0]],"hidden":false},

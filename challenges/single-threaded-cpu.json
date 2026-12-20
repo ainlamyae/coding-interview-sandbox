@@ -31,6 +31,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Two Min-Heaps",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        available = []\n        pending = []\n        for i, (enqueueTime, processTime) in enumerate(tasks):\n            heapq.heappush(pending, (enqueueTime, processTime, i))\n\n        time = 0\n        res = []\n        while pending or available:\n            while pending and pending[0][0] <= time:\n                enqueueTime, processTime, i = heapq.heappop(pending)\n                heapq.heappush(available, (processTime, i))\n\n            if not available:\n                time = pending[0][0]\n                continue\n\n            processTime, i = heapq.heappop(available)\n            time += processTime\n            res.append(i)\n\n        return res\n"
+    },
+    {
+      "name": "Sorting + Min-Heap",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        for i, t in enumerate(tasks):\n            t.append(i)\n        tasks.sort(key=lambda t: t[0])\n\n        res, minHeap = [], []\n        i, time = 0, tasks[0][0]\n\n        while minHeap or i < len(tasks):\n            while i < len(tasks) and time >= tasks[i][0]:\n                heapq.heappush(minHeap, [tasks[i][1], tasks[i][2]])\n                i += 1\n            if not minHeap:\n                time = tasks[i][0]\n            else:\n                procTime, index = heapq.heappop(minHeap)\n                time += procTime\n                res.append(index)\n        return res\n"
+    },
+    {
+      "name": "Sorting + Min-Heap (Optimal)",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        n = len(tasks)\n        indices = list(range(n))\n        indices.sort(key=lambda i: (tasks[i][0], i))\n\n        class Task:\n            def __init__(self, idx):\n                self.idx = idx\n\n            def __lt__(self, other):\n                if tasks[self.idx][1] != tasks[other.idx][1]:\n                    return tasks[self.idx][1] < tasks[other.idx][1]\n                return self.idx < other.idx\n\n        minHeap = []\n        res = []\n        time = i = 0\n        while minHeap or i < n:\n            while i < n and tasks[indices[i]][0] <= time:\n                heapq.heappush(minHeap, Task(indices[i]))\n                i += 1\n\n            if not minHeap:\n                time = tasks[indices[i]][0]\n            else:\n                next_task = heapq.heappop(minHeap)\n                time += tasks[next_task.idx][1]\n                res.append(next_task.idx)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,2],[2,4],[3,2],[4,1]]],"expected":[0,2,3,1],"hidden":false},
     {"args":[[[7,10],[7,12],[7,5],[7,4],[7,2]]],"expected":[4,3,2,0,1],"hidden":false},

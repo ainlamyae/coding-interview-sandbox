@@ -38,6 +38,39 @@
   ],
   "starterCode": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^(m + n))",
+      "space": "O(m + n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n\n        def dfs(i, j, k):\n            if k == len(s3):\n                return (i == len(s1)) and (j == len(s2))\n\n            if i < len(s1) and s1[i] == s3[k]:\n                if dfs(i + 1, j, k + 1):\n                    return True\n\n            if j < len(s2) and s2[j] == s3[k]:\n                if dfs(i, j + 1, k + 1):\n                    return True\n\n            return False\n\n        return dfs(0, 0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        if len(s1) + len(s2) != len(s3):\n            return False\n\n        dp = {}\n        def dfs(i, j, k):\n            if k == len(s3):\n                return (i == len(s1)) and (j == len(s2))\n            if (i, j) in dp:\n                return dp[(i, j)]\n\n            res = False\n            if i < len(s1) and s1[i] == s3[k]:\n                res = dfs(i + 1, j, k + 1)\n            if not res and j < len(s2) and s2[j] == s3[k]:\n                res = dfs(i, j + 1, k + 1)\n\n            dp[(i, j)] = res\n            return res\n\n        return dfs(0, 0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        if len(s1) + len(s2) != len(s3):\n            return False\n\n        dp = [[False] * (len(s2) + 1) for i in range(len(s1) + 1)]\n        dp[len(s1)][len(s2)] = True\n\n        for i in range(len(s1), -1, -1):\n            for j in range(len(s2), -1, -1):\n                if i < len(s1) and s1[i] == s3[i + j] and dp[i + 1][j]:\n                    dp[i][j] = True\n                if j < len(s2) and s2[j] == s3[i + j] and dp[i][j + 1]:\n                    dp[i][j] = True\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(m * n)",
+      "space": "O(min(m, n))",
+      "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        m, n = len(s1), len(s2)\n        if m + n != len(s3):\n            return False\n        if m < n:\n            s1, s2 = s2, s1\n            m, n = n, m\n\n        dp = [False for _ in range(n + 1)]\n        dp[n] = True\n        for i in range(m, -1, -1):\n            nextDp = [False for _ in range(n + 1)]\n            if i == m:\n                nextDp[n] = True\n            for j in range(n, -1, -1):\n                if i < m and s1[i] == s3[i + j] and dp[j]:\n                    nextDp[j] = True\n                if j < n and s2[j] == s3[i + j] and nextDp[j + 1]:\n                    nextDp[j] = True\n            dp = nextDp\n        return dp[0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "time": "O(m * n)",
+      "space": "O(min(m, n))",
+      "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        m, n = len(s1), len(s2)\n        if m + n != len(s3):\n            return False\n        if m < n:\n            s1, s2 = s2, s1\n            m, n = n, m\n\n        dp = [False for _ in range(n + 1)]\n        dp[n] = True\n        for i in range(m, -1, -1):\n            nextDp = True if i == m else False\n            for j in range(n, -1, -1):\n                res = False if j < n else nextDp\n                if i < m and s1[i] == s3[i + j] and dp[j]:\n                    res = True\n                if j < n and s2[j] == s3[i + j] and nextDp:\n                    res = True\n                dp[j] = res\n                nextDp = dp[j]\n        return dp[0]\n"
+    }
+  ],
   "testcases": [
     {"args":["aabcc","dbbca","aadbbcbcac"],"expected":true,"hidden":false},
     {"args":["aabcc","dbbca","aadbbbaccc"],"expected":false,"hidden":false},

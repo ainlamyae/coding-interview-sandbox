@@ -33,6 +33,26 @@
   ],
   "starterCode": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n * m)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        res = 0\n        for i in range(len(s)):\n            charSet = set()\n            for j in range(i, len(s)):\n                if s[j] in charSet:\n                    break\n                charSet.add(s[j])\n            res = max(res, len(charSet))\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "time": "O(n)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        charSet = set()\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            while s[r] in charSet:\n                charSet.remove(s[l])\n                l += 1\n            charSet.add(s[r])\n            res = max(res, r - l + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window (Optimal)",
+      "time": "O(n)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        mp = {}\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            if s[r] in mp:\n                l = max(mp[s[r]] + 1, l)\n            mp[s[r]] = r\n            res = max(res, r - l + 1)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":["abcabcbb"],"expected":3,"hidden":false},
     {"args":["bbbbb"],"expected":1,"hidden":false},

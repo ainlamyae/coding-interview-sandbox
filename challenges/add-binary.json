@@ -29,6 +29,20 @@
   ],
   "starterCode": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Iteration",
+      "time": "O(max(m, n))",
+      "space": "O(m + n)",
+      "code": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        res = \"\"\n        carry = 0\n\n        a, b = a[::-1], b[::-1]\n        for i in range(max(len(a), len(b))):\n            digitA = ord(a[i]) - ord(\"0\") if i < len(a) else 0\n            digitB = ord(b[i]) - ord(\"0\") if i < len(b) else 0\n\n            total = digitA + digitB + carry\n            char = str(total % 2)\n            res = char + res\n            carry = total // 2\n\n        if carry:\n            res = \"1\" + res\n\n        return res\n"
+    },
+    {
+      "name": "Iteration (Optimal)",
+      "time": "O(max(m, n))",
+      "space": "O(max(m, n))",
+      "code": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        res = []\n        carry = 0\n\n        i, j = len(a) - 1, len(b) - 1\n        while i >= 0 or j >= 0 or carry > 0:\n            digitA = int(a[i]) if i >= 0 else 0\n            digitB = int(b[j]) if j >= 0 else 0\n\n            total = digitA + digitB + carry\n            res.append(total % 2)\n            carry = total // 2\n\n            i -= 1\n            j -= 1\n\n        res.reverse()\n        return ''.join(map(str, res))\n"
+    }
+  ],
   "testcases": [
     {"args":["11","1"],"expected":"100","hidden":false},
     {"args":["1010","1011"],"expected":"10101","hidden":false},

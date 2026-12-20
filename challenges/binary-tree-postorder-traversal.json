@@ -43,6 +43,32 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(n)",
+      "space": "O(n) space for the recursion stack; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n\n        def postorder(node):\n            if not node:\n                return\n\n            postorder(node.left)\n            postorder(node.right)\n            res.append(node.val)\n\n        postorder(root)\n        return res\n"
+    },
+    {
+      "name": "Iterative Depth First Search - I",
+      "time": "O(n)",
+      "space": "O(n) space for the stacks; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        stack = [root]\n        visit = [False]\n        res = []\n\n        while stack:\n            cur, v = stack.pop(), visit.pop()\n            if cur:\n                if v:\n                    res.append(cur.val)\n                else:\n                    stack.append(cur)\n                    visit.append(True)\n                    stack.append(cur.right)\n                    visit.append(False)\n                    stack.append(cur.left)\n                    visit.append(False)\n\n        return res\n"
+    },
+    {
+      "name": "Iterative Depth First Search - II",
+      "time": "O(n)",
+      "space": "O(n) space for the stack; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n        stack = []\n        cur = root\n\n        while cur or stack:\n            if cur:\n                res.append(cur.val)\n                stack.append(cur)\n                cur = cur.right\n            else:\n                cur = stack.pop()\n                cur = cur.left\n\n        res.reverse()\n        return res\n"
+    },
+    {
+      "name": "Morris Traversal",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n        cur = root\n\n        while cur:\n            if not cur.right:\n                res.append(cur.val)\n                cur = cur.left\n            else:\n                prev = cur.right\n                while prev.left and prev.left != cur:\n                    prev = prev.left\n\n                if not prev.left:\n                    res.append(cur.val)\n                    prev.left = cur\n                    cur = cur.right\n                else:\n                    prev.left = None\n                    cur = cur.left\n\n        res.reverse()\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,null,2,3]],"expected":[3,2,1],"hidden":false},
     {"args":[[1,2,3,4,5,null,8,null,null,6,7,9]],"expected":[4,6,7,5,2,9,8,3,1],"hidden":false},

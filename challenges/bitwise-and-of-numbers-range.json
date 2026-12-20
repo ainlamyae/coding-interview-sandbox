@@ -31,6 +31,33 @@
   ],
   "starterCode": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        res = left\n        for i in range(left + 1, right + 1):\n            res &= i\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation - I",
+      "time": "O(1) since we iterate 32 times",
+      "space": "O(1)",
+      "code": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        res = 0\n        for i in range(32):\n            bit = (left >> i) & 1\n            if not bit:\n                continue\n\n            remain = left % (1 << (i + 1))\n            diff = (1 << (i + 1)) - remain\n            if right - left < diff:\n                res |= (1 << i)\n\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation - II",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        i = 0\n        while left != right:\n            left >>= 1\n            right >>= 1\n            i += 1\n        return left << i\n"
+    },
+    {
+      "name": "Bit Manipulation - III",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        while left < right:\n            right &= right - 1\n        return right\n"
+    }
+  ],
   "testcases": [
     {"args":[5,7],"expected":4,"hidden":false},
     {"args":[0,0],"expected":0,"hidden":false},

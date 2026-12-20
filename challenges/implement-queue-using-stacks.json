@@ -34,6 +34,20 @@
   ],
   "starterCode": "class MyQueue:\n\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n\n\n# Your MyQueue object will be instantiated and called as such:\n# obj = MyQueue()\n# obj.push(x)\n# param_2 = obj.pop()\n# param_3 = obj.peek()\n# param_4 = obj.empty()\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Using Two Stacks (Brute Force)",
+      "time": "O(1) time for initialization; O(1) time for each push() and empty() function calls; O(n) time for each pop() and peek() function calls",
+      "space": "O(n)",
+      "code": "class MyQueue:\n\n    def __init__(self):\n        self.stack1 = []\n        self.stack2 = []\n\n    def push(self, x: int) -> None:\n        self.stack1.append(x)\n\n    def pop(self) -> int:\n        while len(self.stack1) > 1:\n            self.stack2.append(self.stack1.pop())\n        res = self.stack1.pop()\n        while self.stack2:\n            self.stack1.append(self.stack2.pop())\n        return res\n\n    def peek(self) -> int:\n        while len(self.stack1) > 1:\n            self.stack2.append(self.stack1.pop())\n        res = self.stack1[-1]\n        while self.stack2:\n            self.stack1.append(self.stack2.pop())\n        return res\n\n    def empty(self) -> bool:\n        return not self.stack1\n"
+    },
+    {
+      "name": "Using Two Stacks (Amortized Complexity)",
+      "time": "O(1) time for initialization; O(1) time for each push() and empty() function calls; O(1) amortized time for each pop() and peek() function calls",
+      "space": "O(n)",
+      "code": "class MyQueue:\n\n    def __init__(self):\n        self.s1 = []\n        self.s2 = []\n\n    def push(self, x: int) -> None:\n        self.s1.append(x)\n\n    def pop(self) -> int:\n        if not self.s2:\n            while self.s1:\n                self.s2.append(self.s1.pop())\n        return self.s2.pop()\n\n    def peek(self) -> int:\n        if not self.s2:\n            while self.s1:\n                self.s2.append(self.s1.pop())\n        return self.s2[-1]\n\n    def empty(self) -> bool:\n        return max(len(self.s1), len(self.s2)) == 0\n"
+    }
+  ],
   "testcases": [
     {"args":[["MyQueue","push","push","peek","pop","empty"],[[],[1],[2],[],[],[]]],"expected":[null,null,null,1,1,false],"hidden":false},
     {"args":[["MyQueue","push","push","pop","push","peek","pop","pop","empty"],[[],[4],[7],[],[3],[],[],[],[]]],"expected":[null,null,null,4,null,7,7,3,true],"hidden":false},

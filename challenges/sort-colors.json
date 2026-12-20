@@ -32,6 +32,38 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        nums.sort()\n"
+    },
+    {
+      "name": "Counting Sort",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        count = [0] * 3\n        for num in nums:\n            count[num] += 1\n\n        index = 0\n        for i in range(3):\n            while count[i]:\n                count[i] -= 1\n                nums[index] = i\n                index += 1\n"
+    },
+    {
+      "name": "Three Pointers - I",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        l, r = 0, len(nums) - 1\n        i = 0\n\n        def swap(i, j):\n            temp = nums[i]\n            nums[i] = nums[j]\n            nums[j] = temp\n\n        while i <= r:\n            if nums[i] == 0:\n                swap(l, i)\n                l += 1\n            elif nums[i] == 2:\n                swap(i, r)\n                r -= 1\n                i -= 1\n            i += 1\n"
+    },
+    {
+      "name": "Three Pointers - II",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        zero = one = two = 0\n        for i in range(len(nums)):\n            if nums[i] == 0:\n                nums[two] = 2\n                nums[one] = 1\n                nums[zero] = 0\n                two += 1\n                one += 1\n                zero += 1\n            elif nums[i] == 1:\n                nums[two] = 2\n                nums[one] = 1\n                two += 1\n                one += 1\n            else:\n                nums[two] = 2\n                two += 1\n"
+    },
+    {
+      "name": "Three Pointers - III",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        zero = one = 0\n        for two in range(len(nums)):\n            tmp = nums[two]\n            nums[two] = 2\n            if tmp < 2:\n                nums[one] = 1\n                one += 1\n            if tmp < 1:\n                nums[zero] = 0\n                zero += 1\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,0,2,1,1,0]],"expected":[0,0,1,1,2,2],"hidden":false},
     {"args":[[2,0,1]],"expected":[0,1,2],"hidden":false},

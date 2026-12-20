@@ -29,6 +29,38 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking (Hash Set)",
+      "time": "O(n! * n)",
+      "space": "O(n! * n) for the hash set",
+      "code": "class Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        res = set()\n\n        def backtrack(perm):\n            if len(perm) == len(nums):\n                res.add(tuple(perm))\n                return\n\n            for i in range(len(nums)):\n                if nums[i] != float(\"-inf\"):\n                    perm.append(nums[i])\n                    nums[i] = float(\"-inf\")\n                    backtrack(perm)\n                    nums[i] = perm[-1]\n                    perm.pop()\n\n        backtrack([])\n        return list(res)\n"
+    },
+    {
+      "name": "Backtracking (Hash Map)",
+      "time": "O(n! * n)",
+      "space": "O(n! * n) for the output list",
+      "code": "class Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        res = []\n        perm = []\n        count = {n: 0 for n in nums}\n        for num in nums:\n            count[num] += 1\n\n        def dfs():\n            if len(perm) == len(nums):\n                res.append(perm.copy())\n                return\n\n            for num in count:\n                if count[num] > 0:\n                    perm.append(num)\n                    count[num] -= 1\n                    dfs()\n                    count[num] += 1\n                    perm.pop()\n\n        dfs()\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Boolean Array)",
+      "time": "O(n! * n)",
+      "space": "O(n! * n) for the output list",
+      "code": "class Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        res, n = [], len(nums)\n        visit = [False] * n\n        perm = []\n\n        def dfs():\n            if len(perm) == n:\n                res.append(perm.copy())\n                return\n\n            for i in range(n):\n                if visit[i]:\n                    continue\n\n                if i and nums[i] == nums[i - 1] and not visit[i - 1]:\n                    continue\n                visit[i] = True\n                perm.append(nums[i])\n                dfs()\n                visit[i] = False\n                perm.pop()\n\n        nums.sort()\n        dfs()\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Optimal)",
+      "time": "O(n! * n)",
+      "space": "O(n! * n) for the output list",
+      "code": "class Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        res = []\n\n        def dfs(i):\n            if i == len(nums):\n                res.append(nums.copy())\n                return\n\n            for j in range(i, len(nums)):\n                if j > i and nums[i] == nums[j]:\n                    continue\n\n                nums[i], nums[j] = nums[j], nums[i]\n                dfs(i + 1)\n\n            for j in range(len(nums) - 1, i, -1):\n                nums[j], nums[i] = nums[i], nums[j]\n\n        nums.sort()\n        dfs(0)\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(n! * n)",
+      "space": "O(n! * n) for the output list",
+      "code": "class Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        n = len(nums)\n        nums.sort()\n        res = [nums.copy()]\n\n        while True:\n            i = n - 2\n            while i >= 0 and nums[i] >= nums[i + 1]:\n                i -= 1\n\n            if i < 0:\n                break\n\n            j = n - 1\n            while nums[j] <= nums[i]:\n                j -= 1\n            nums[i], nums[j] = nums[j], nums[i]\n\n            l, r = i + 1, n - 1\n            while l < r:\n                nums[l], nums[r] = nums[r], nums[l]\n                l, r = l + 1, r - 1\n\n            res.append(nums.copy())\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,1,2]],"expected":[[1,1,2],[1,2,1],[2,1,1]],"hidden":false},
     {"args":[[1,2,3]],"expected":[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]],"hidden":false},

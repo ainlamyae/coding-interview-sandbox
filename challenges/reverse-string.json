@@ -29,6 +29,39 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Array",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        tmp = []\n        for i in range(len(s) - 1, -1, -1):\n            tmp.append(s[i])\n        for i in range(len(s)):\n            s[i] = tmp[i]\n"
+    },
+    {
+      "name": "Recursion",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        def reverse(l, r):\n            if l < r:\n                reverse(l + 1, r - 1)\n                s[l], s[r] = s[r], s[l]\n\n        reverse(0, len(s) - 1)\n"
+    },
+    {
+      "name": "Stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        stack = []\n        for c in s:\n            stack.append(c)\n        i = 0\n        while stack:\n            s[i] = stack.pop()\n            i += 1\n"
+    },
+    {
+      "name": "Built-In Function",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        s.reverse()\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        l, r = 0, len(s) - 1\n        while l < r:\n            s[l], s[r] = s[r], s[l]\n            l += 1\n            r -= 1\n"
+    }
+  ],
   "testcases": [
     {"args":[["h","e","l","l","o"]],"expected":["o","l","l","e","h"],"hidden":false},
     {"args":[["H","a","n","n","a","h"]],"expected":["h","a","n","n","a","H"],"hidden":false},

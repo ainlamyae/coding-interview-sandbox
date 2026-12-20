@@ -54,7 +54,8 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
 - **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
 - **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. Problems with a challenge file run their tests; the others have the editor only, with no tests yet.
-- **Marker board:** 🖍️ in the coding page's top bar, right after the 🎥, 📄 and 🔗 buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
+- **Solutions menu:** in practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity. Your own code is kept: **My code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
+- **Marker board:** 🖍️ in the coding page's top bar, at the right end after the 🎥, 📄 and 🔗 buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
 - **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
 - **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
@@ -174,9 +175,11 @@ Three lists in `data/` say what the site offers; `challenges/` holds only the ch
 - **`categories.json`: the roadmap**, `[{ "name", "slug", "x", "y", "after" }]`: `x` and `y` place the box on the map, `after` lists the slugs of the categories it follows (drawn as curves).
 - **`assessment.json`: the assessment wheel's pool**, a list of challenge slugs.
 
-`python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, every image a statement shows exists, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
+`python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, every image a statement shows exists, every solution is complete and compiles, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
 
-Each challenge file has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions, which are kept out of the repository so candidates cannot read them.
+Each challenge file has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions, which are kept out of the repository.
+
+The solutions shown in practice are in the challenge files too, 874 in all, so anyone can read them, including those of the assessment challenges.
 
 ## Adding a challenge
 
@@ -205,6 +208,9 @@ Each challenge file has a few sample cases and a larger set of hidden edge cases
   "params": ["intervals"],              // parameter names, used to label inputs
   "starterCode": "class Solution:\n    def canAttendMeetings(self, intervals):\n        pass\n",
   "timeLimitMs": 5000,                  // limit per test case
+  "solutions": [                        // optional: the practice page's solutions menu
+    { "name": "Sorting", "time": "O(n log n)", "space": "O(n)", "code": "class Solution:\n    ..." }
+  ],
   "testcases": [
     { "args": [[[7,10],[2,4]]], "expected": true, "hidden": false },
     { "args": [[]],             "expected": true, "hidden": true }
@@ -220,6 +226,7 @@ Each challenge file has a few sample cases and a larger set of hidden edge cases
 | `starterCode` | yes | Initial editor content |
 | `testcases` | yes | `args` is the list of arguments, `expected` the answer, `hidden` marks cases that run only on Submit |
 | `timeLimitMs` | no | Limit per test case. Default 5000 |
+| `solutions` | no | The solutions menu in practice, in order: `name` (unique), `time`, `space`, `code`, and an optional `note` shown after the name, e.g. `may exceed the time limit` |
 | `followUp` | no | Extra note under the constraints |
 
 How an answer is produced and checked (all optional; `assets/python/harness.py` describes each):
@@ -227,7 +234,7 @@ How an answer is produced and checked (all optional; `assets/python/harness.py` 
 | Field | Meaning |
 | --- | --- |
 | `compare` | `"exact"` (default), `"unordered"` (a list in any order), `"unordered-deep"` (a list of lists, both in any order) or `"float"` (within 1e-5) |
-| `types` | `{ "args": [...], "return": ... }` turns JSON into LeetCode's `ListNode`, `TreeNode` or graph `Node` and back: a list is `[1,2,3]`, a tree is LeetCode's level order `[3,9,20,null,null,15,7]`, a graph an adjacency list |
+| `types` | `{ "args": [...], "return": ... }` turns JSON into LeetCode's `ListNode`, `TreeNode` or graph `Node` and back: a list is `[1,2,3]`, a tree is LeetCode's level order `[3,9,20,null,null,15,7]`, a graph an adjacency list. `"float"` keeps a whole number such as `2.0` a float |
 | `inPlace` | the index of the argument the method changes; that argument after the call is the answer |
 | `design` | `true` for a class-design problem: `args` is `[operations, arguments]`, as on LeetCode, and the answer is the list of what each call returned |
 | `checker` | Python source defining `check(args, result, expected)`, for problems with more than one right answer |
@@ -246,6 +253,7 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 ├── robots.txt                  crawler rules
 ├── sitemap.xml                 sitemap: the home page and every practice page but the assessment challenges
 ├── LICENSE                     MIT license
+├── LICENSE-NEETCODE            MIT license of the NeetCode solutions
 ├── README.md
 ├── .editorconfig
 ├── .gitignore
@@ -292,6 +300,7 @@ The site is plain static files, so any static host works. For GitHub Pages:
 
 ## Security and limitations
 
+- **Solutions are not secret.** Assessment mode hides the solutions menu, but a candidate can open the same problem in practice, or read its challenge file.
 - **Tests are not secret.** The tests are static files that the browser downloads, so anyone with dev tools can read them. "Hidden" only means not shown in the page. Keeping tests truly secret needs a backend that runs the code and returns only the verdict.
 - **Honor system.** The rules page, full-screen mode and the copy block on the statement deter casual cheating. They cannot detect other tools, a second device or leaving full screen.
 - **Public site.** Search engines can index the page and the challenge files. Do not put anything confidential in `challenges/`.
@@ -317,6 +326,7 @@ Contributions are welcome, especially new challenges.
 
 - [Pyodide](https://pyodide.org) runs Python in the browser.
 - [CodeMirror 5](https://codemirror.net) powers the editor.
+- The solutions in the challenge files come from [NeetCode's repository](https://github.com/neetcode-gh/leetcode), under the MIT License ([`LICENSE-NEETCODE`](LICENSE-NEETCODE)). A few were adapted to run here.
 - Problem statements are written for practice and are not affiliated with LeetCode. The images in the problem statements belong to [LeetCode](https://leetcode.com) and are not covered by the MIT License. The exceptions are the images in Graph Valid Tree and Number of Connected Components in an Undirected Graph, which come from [NeetCode](https://neetcode.io), and the one in Valid Sudoku, which comes from Wikimedia Commons.
 
 ## License

@@ -28,6 +28,27 @@
   ],
   "starterCode": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        res = x\n        for i in range(n - 1):\n            res = (res + 1) | x\n        return res\n"
+    },
+    {
+      "name": "Binary Representation And Bit Manipulation",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "code": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        res = 0\n        n -= 1\n\n        x_bin = [0] * 64  # Binary representation of x\n        n_bin = [0] * 64  # Binary representation of n-1\n\n        for i in range(32):\n            x_bin[i] = (x >> i) & 1\n            n_bin[i] = (n >> i) & 1\n\n        i_x = 0\n        i_n = 0\n        while i_x < 63:\n            while i_x < 63 and x_bin[i_x] != 0:\n                i_x += 1\n            x_bin[i_x] = n_bin[i_n]\n            i_x += 1\n            i_n += 1\n\n        for i in range(64):\n            if x_bin[i] == 1:\n                res += (1 << i)\n\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        res = x\n        i_x = 1\n        i_n = 1  # for n-1\n\n        while i_n <= n - 1:\n            if i_x & x == 0:\n                if i_n & (n - 1):\n                    res = res | i_x\n                i_n = i_n << 1\n            i_x = i_x << 1\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[3,4],"expected":6,"hidden":false},
     {"args":[2,7],"expected":15,"hidden":false},

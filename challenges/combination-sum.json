@@ -37,6 +37,20 @@
   "compare": "unordered-deep",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(2^(t/m))",
+      "space": "O(t/m)",
+      "code": "class Solution:\n    def combinationSum(self, nums: List[int], target: int) -> List[List[int]]:\n        res = []\n\n        def dfs(i, cur, total):\n            if total == target:\n                res.append(cur.copy())\n                return\n            if i >= len(nums) or total > target:\n                return\n\n            cur.append(nums[i])\n            dfs(i, cur, total + nums[i])\n            cur.pop()\n            dfs(i + 1, cur, total)\n\n        dfs(0, [], 0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Optimal)",
+      "time": "O(2^(t/m))",
+      "space": "O(t/m)",
+      "code": "class Solution:\n    def combinationSum(self, nums: List[int], target: int) -> List[List[int]]:\n        res = []\n        nums.sort()\n\n        def dfs(i, cur, total):\n            if total == target:\n                res.append(cur.copy())\n                return\n\n            for j in range(i, len(nums)):\n                if total + nums[j] > target:\n                    return\n                cur.append(nums[j])\n                dfs(j, cur, total + nums[j])\n                cur.pop()\n\n        dfs(0, [], 0)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,3,6,7],7],"expected":[[2,2,3],[7]],"hidden":false},
     {"args":[[2,3,5],8],"expected":[[2,2,2,2],[2,3,3],[3,5]],"hidden":false},

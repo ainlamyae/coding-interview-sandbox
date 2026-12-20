@@ -43,6 +43,26 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Depth First Search",
+      "time": "O(n)",
+      "space": "O(n) space for the recursion stack; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n\n        def preorder(node):\n            if not node:\n                return\n\n            res.append(node.val)\n            preorder(node.left)\n            preorder(node.right)\n\n        preorder(root)\n        return res\n"
+    },
+    {
+      "name": "Iterative Depth First Search",
+      "time": "O(n)",
+      "space": "O(n) space for the stack; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n        stack = []\n        cur = root\n\n        while cur or stack:\n            if cur:\n                res.append(cur.val)\n                stack.append(cur.right)\n                cur = cur.left\n            else:\n                cur = stack.pop()\n\n        return res\n"
+    },
+    {
+      "name": "Morris Traversal",
+      "time": "O(n)",
+      "space": "O(1) extra space; O(n) space for the output array",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        res = []\n        cur = root\n\n        while cur:\n            if not cur.left:\n                res.append(cur.val)\n                cur = cur.right\n            else:\n                prev = cur.left\n                while prev.right and prev.right != cur:\n                    prev = prev.right\n\n                if not prev.right:\n                    res.append(cur.val)\n                    prev.right = cur\n                    cur = cur.left\n                else:\n                    prev.right = None\n                    cur = cur.right\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,null,2,3]],"expected":[1,2,3],"hidden":false},
     {"args":[[1,2,3,4,5,null,8,null,null,6,7,9]],"expected":[1,2,4,5,6,7,3,8,9],"hidden":false},

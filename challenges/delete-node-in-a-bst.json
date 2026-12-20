@@ -47,6 +47,26 @@
   "checker": "def check(args, result, expected):\n    values, key = args\n    if not isinstance(result, list):\n        return False\n    want = sorted(v for v in values if v is not None and v != key)\n    if any(v is not None and type(v) is not int for v in result):\n        return False\n    root = build_tree(result)\n    got, stack, node = [], [], root\n    while stack or node is not None:\n        while node is not None:\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        got.append(node.val)\n        if len(got) > len(want):\n            return False\n        node = node.right\n    return got == want\n",
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion - I",
+      "time": "O(h)",
+      "space": "O(h) for the recursion stack",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        if not root:\n            return root\n\n        if key > root.val:\n            root.right = self.deleteNode(root.right, key)\n        elif key < root.val:\n            root.left = self.deleteNode(root.left, key)\n        else:\n            if not root.left:\n                return root.right\n            elif not root.right:\n                return root.left\n\n            cur = root.right\n            while cur.left:\n                cur = cur.left\n            root.val = cur.val\n            root.right = self.deleteNode(root.right, root.val)\n\n        return root\n"
+    },
+    {
+      "name": "Recursion - II",
+      "time": "O(h)",
+      "space": "O(h) for the recursion stack",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        if not root:\n            return root\n\n        if key > root.val:\n            root.right = self.deleteNode(root.right, key)\n        elif key < root.val:\n            root.left = self.deleteNode(root.left, key)\n        else:\n            if not root.left:\n                return root.right\n            elif not root.right:\n                return root.left\n\n            cur = root.right\n            while cur.left:\n                cur = cur.left\n            cur.left = root.left\n            res = root.right\n            del root\n            return res\n\n        return root\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(h)",
+      "space": "O(1) extra space",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        if not root:\n            return root\n\n        parent = None\n        cur = root\n\n        # Find the node to delete\n        while cur and cur.val != key:\n            parent = cur\n            if key > cur.val:\n                cur = cur.right\n            else:\n                cur = cur.left\n\n        if not cur:\n            return root\n\n        # Node with only one child or no child\n        if not cur.left or not cur.right:\n            child = cur.left if cur.left else cur.right\n            if not parent:\n                return child\n            if parent.left == cur:\n                parent.left = child\n            else:\n                parent.right = child\n        else:\n            # Node with two children\n            par = None  # parent of right subTree min node\n            delNode = cur\n            cur = cur.right\n            while cur.left:\n                par = cur\n                cur = cur.left\n\n            if par:  # if there was a left traversal\n                par.left = cur.right\n                cur.right = delNode.right\n\n            cur.left = delNode.left\n\n            if not parent:  # if we're deleting root\n                return cur\n\n            if parent.left == delNode:\n                parent.left = cur\n            else:\n                parent.right = cur\n\n        return root\n"
+    }
+  ],
   "testcases": [
     {"args":[[5,3,6,2,4,null,7],3],"hidden":false,"expected":[5,4,6,2,null,null,7]},
     {"args":[[5,3,6,2,4,null,7],0],"hidden":false,"expected":[5,3,6,2,4,null,7]},

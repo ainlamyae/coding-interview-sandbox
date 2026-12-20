@@ -27,6 +27,40 @@
   ],
   "starterCode": "class Solution:\n    def numSquares(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n^sqrt(n))",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def numSquares(self, n: int) -> int:\n        def dfs(target):\n            if target == 0:\n                return 0\n\n            res = target\n            for i in range(1, target):\n                if i * i > target:\n                    break\n                res = min(res, 1 + dfs(target - i * i))\n            return res\n\n        return dfs(n)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n * sqrt(n))",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def numSquares(self, n: int) -> int:\n        memo = {}\n\n        def dfs(target):\n            if target == 0:\n                return 0\n            if target in memo:\n                return memo[target]\n\n            res = target\n            for i in range(1, target + 1):\n                if i * i > target:\n                    break\n                res = min(res, 1 + dfs(target - i * i))\n\n            memo[target] = res\n            return res\n\n        return dfs(n)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n * sqrt(n))",
+      "space": "O(n)",
+      "code": "class Solution:\n    def numSquares(self, n: int) -> int:\n        dp = [n] * (n + 1)\n        dp[0] = 0\n\n        for target in range(1, n + 1):\n            for s in range(1, target + 1):\n                square = s * s\n                if target - square < 0:\n                    break\n                dp[target] = min(dp[target], 1 + dp[target - square])\n\n        return dp[n]\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "time": "O(n * sqrt(n))",
+      "space": "O(n)",
+      "code": "class Solution:\n    def numSquares(self, n: int) -> int:\n        q = deque()\n        seen = set()\n\n        res = 0\n        q.append(0)\n        while q:\n            res += 1\n            for _ in range(len(q)):\n                cur = q.popleft()\n                s = 1\n                while s * s + cur <= n:\n                    nxt = cur + s * s\n                    if nxt == n:\n                        return res\n                    if nxt not in seen:\n                        seen.add(nxt)\n                        q.append(nxt)\n                    s += 1\n\n        return res\n"
+    },
+    {
+      "name": "Math",
+      "time": "O(sqrt(n))",
+      "space": "O(1)",
+      "code": "class Solution:\n    def numSquares(self, n: int) -> int:\n        while n % 4 == 0:\n            n //= 4\n\n        if n % 8 == 7:\n            return 4\n\n        def isSquareNum(num):\n            s = int(math.sqrt(num))\n            return s * s == num\n\n        if isSquareNum(n):\n            return 1\n\n        i = 1\n        while i * i <= n:\n            if isSquareNum(n - i * i):\n                return 2\n            i += 1\n\n        return 3\n"
+    }
+  ],
   "testcases": [
     {"args":[12],"expected":3,"hidden":false},
     {"args":[13],"expected":2,"hidden":false},

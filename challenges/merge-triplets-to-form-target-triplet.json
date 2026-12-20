@@ -37,6 +37,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Greedy",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        good = set()\n\n        for t in triplets:\n            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue\n            for i, v in enumerate(t):\n                if v == target[i]:\n                    good.add(i)\n        return len(good) == 3\n"
+    },
+    {
+      "name": "Greedy (Optimal)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        x = y = z = False\n        for t in triplets:\n            x |= (t[0] == target[0] and t[1] <= target[1] and t[2] <= target[2])\n            y |= (t[0] <= target[0] and t[1] == target[1] and t[2] <= target[2])\n            z |= (t[0] <= target[0] and t[1] <= target[1] and t[2] == target[2])\n            if x and y and z:\n                return True\n        return False\n"
+    }
+  ],
   "testcases": [
     {"args":[[[2,5,3],[1,8,4],[1,7,5]],[2,7,5]],"expected":true,"hidden":false},
     {"args":[[[3,4,5],[4,5,6]],[3,2,5]],"expected":false,"hidden":false},

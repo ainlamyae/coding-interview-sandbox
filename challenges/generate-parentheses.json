@@ -26,6 +26,26 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(2^2n * n)",
+      "space": "O(2^2n * n)",
+      "code": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        res = []\n\n        def valid(s: str):\n            open = 0\n            for c in s:\n                open += 1 if c == '(' else -1\n                if open < 0:\n                    return False\n            return not open\n\n        def dfs(s: str):\n            if n * 2 == len(s):\n                if valid(s):\n                    res.append(s)\n                return\n\n            dfs(s + '(')\n            dfs(s + ')')\n\n        dfs(\"\")\n        return res\n"
+    },
+    {
+      "name": "Backtracking",
+      "time": "O(4^n / sqrt(n))",
+      "space": "O(n)",
+      "code": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        stack = []\n        res = []\n\n        def backtrack(openN, closedN):\n            if openN == closedN == n:\n                res.append(\"\".join(stack))\n                return\n\n            if openN < n:\n                stack.append(\"(\")\n                backtrack(openN + 1, closedN)\n                stack.pop()\n            if closedN < openN:\n                stack.append(\")\")\n                backtrack(openN, closedN + 1)\n                stack.pop()\n\n        backtrack(0, 0)\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming",
+      "time": "O(4^n / sqrt(n))",
+      "space": "O(n)",
+      "code": "class Solution:\n    def generateParenthesis(self, n):\n        res = [[] for _ in range(n+1)]\n        res[0] = [\"\"]\n\n        for k in range(n + 1):\n            for i in range(k):\n                for left in res[i]:\n                    for right in res[k-i-1]:\n                        res[k].append(\"(\" + left + \")\" + right)\n\n        return res[-1]\n"
+    }
+  ],
   "testcases": [
     {"args":[3],"expected":["((()))","(()())","(())()","()(())","()()()"],"hidden":false},
     {"args":[1],"expected":["()"],"hidden":false},

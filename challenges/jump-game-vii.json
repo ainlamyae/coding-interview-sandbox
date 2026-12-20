@@ -34,6 +34,33 @@
   ],
   "starterCode": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force (Memoization)",
+      "time": "O(n * m)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        n = len(s)\n        dp = [None] * n\n        dp[n - 1] = True\n\n        def dfs(i):\n            if dp[i] is not None:\n                return dp[i]\n\n            dp[i] = False\n            for j in range(i + minJump, min(n, i + maxJump + 1)):\n                if s[j] == '0' and dfs(j):\n                    dp[i] = True\n                    break\n\n            return dp[i]\n\n        if s[-1] == '1':\n            return False\n        return dfs(0)\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        q = deque([0])\n        farthest = 0\n\n        while q:\n            i = q.popleft()\n            start = max(i + minJump, farthest + 1)\n            for j in range(start, min(i + maxJump + 1, len(s))):\n                if s[j] == \"0\":\n                    q.append(j)\n                    if j == len(s) - 1:\n                        return True\n            farthest = i + maxJump\n\n        return False\n"
+    },
+    {
+      "name": "Dynamic Programming (Sliding Window)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        n = len(s)\n        if s[n - 1] == '1':\n            return False\n\n        dp = [False] * n\n        dp[0] = True\n        cnt = 0\n        for i in range(1, n):\n            if i >= minJump and dp[i - minJump]:\n                cnt += 1\n            if i > maxJump and dp[i - maxJump - 1]:\n                cnt -= 1\n            if cnt > 0 and s[i] == '0':\n                dp[i] = True\n\n        return dp[n - 1]\n"
+    },
+    {
+      "name": "Dynamic Programming (Two Pointers)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        n = len(s)\n        if s[n - 1] == '1':\n            return False\n\n        dp = [False] * n\n        dp[0] = True\n        j = 0\n        for i in range(n):\n            if dp[i] == False:\n                continue\n\n            j = max(j, i + minJump)\n            while j < min(i + maxJump + 1, n):\n                if s[j] == '0':\n                    dp[j] = True\n                j += 1\n\n        return dp[n - 1]\n"
+    }
+  ],
   "testcases": [
     {"args":["011010",2,3],"expected":true,"hidden":false},
     {"args":["01101110",2,3],"expected":false,"hidden":false},

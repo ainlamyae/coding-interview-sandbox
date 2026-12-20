@@ -35,6 +35,26 @@
   ],
   "starterCode": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Two Pointers - I",
+      "time": "O(n + m)",
+      "space": "O(n + m) for the output string",
+      "code": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        i, j = 0, 0\n        res = []\n        while i < len(word1) and j < len(word2):\n            res.append(word1[i])\n            res.append(word2[j])\n            i += 1\n            j += 1\n        res.append(word1[i:])\n        res.append(word2[j:])\n        return \"\".join(res)\n"
+    },
+    {
+      "name": "Two Pointers - II",
+      "time": "O(n + m)",
+      "space": "O(n + m) for the output string",
+      "code": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        n, m = len(word1), len(word2)\n        res = []\n        i = j = 0\n        while i < n or j < m:\n            if i < n:\n                res.append(word1[i])\n            if j < m:\n                res.append(word2[j])\n            i += 1\n            j += 1\n        return \"\".join(res)\n"
+    },
+    {
+      "name": "One Pointer",
+      "time": "O(n + m)",
+      "space": "O(n + m) for the output string",
+      "code": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        n, m = len(word1), len(word2)\n        res = []\n        for i in range(max(m, n)):\n            if i < n:\n                res.append(word1[i])\n            if i < m:\n                res.append(word2[i])\n        return \"\".join(res)\n"
+    }
+  ],
   "testcases": [
     {"args":["abc","pqr"],"expected":"apbqcr","hidden":false},
     {"args":["ab","pqrs"],"expected":"apbqrs","hidden":false},

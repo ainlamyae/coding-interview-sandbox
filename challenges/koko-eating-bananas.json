@@ -36,6 +36,21 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        speed = 1\n        while True:\n            totalTime = 0\n            for pile in piles:\n                totalTime += math.ceil(pile / speed)\n\n            if totalTime <= h:\n                return speed\n            speed += 1\n        return speed\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(n * log m)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        l, r = 1, max(piles)\n        res = r\n\n        while l <= r:\n            k = (l + r) // 2\n\n            totalTime = 0\n            for p in piles:\n                totalTime += math.ceil(float(p) / k)\n            if totalTime <= h:\n                res = k\n                r = k - 1\n            else:\n                l = k + 1\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,6,7,11],8],"expected":4,"hidden":false},
     {"args":[[30,11,23,4,20],5],"expected":30,"hidden":false},

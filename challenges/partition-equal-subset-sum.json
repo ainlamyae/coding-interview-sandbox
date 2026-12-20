@@ -28,6 +28,51 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        if sum(nums) % 2:\n            return False\n\n        def dfs(i, target):\n            if i >= len(nums):\n                return target == 0\n            if target < 0:\n                return False\n\n            return dfs(i + 1, target) or dfs(i + 1, target - nums[i])\n\n        return dfs(0, sum(nums) // 2)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n * target)",
+      "space": "O(n * target)",
+      "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        total = sum(nums)\n        if total % 2 != 0:\n            return False\n\n        target = total // 2\n        n = len(nums)\n        memo = [[-1] * (target + 1) for _ in range(n + 1)]\n\n        def dfs(i, target):\n            if target == 0:\n                return True\n            if i >= n or target < 0:\n                return False\n            if memo[i][target] != -1:\n                return memo[i][target]\n\n            memo[i][target] = (dfs(i + 1, target) or\n                               dfs(i + 1, target - nums[i]))\n            return memo[i][target]\n\n        return dfs(0, target)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n * target)",
+      "space": "O(n * target)",
+      "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        total = sum(nums)\n        if total % 2 != 0:\n            return False\n\n        target = total // 2\n        n = len(nums)\n        dp = [[False] * (target + 1) for _ in range(n + 1)]\n\n        for i in range(n + 1):\n            dp[i][0] = True\n\n        for i in range(1, n + 1):\n            for j in range(1, target + 1):\n                if nums[i - 1] <= j:\n                    dp[i][j] = (dp[i - 1][j] or\n                                dp[i - 1][j - nums[i - 1]])\n                else:\n                    dp[i][j] = dp[i - 1][j]\n\n        return dp[n][target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n * target)",
+      "space": "O(target)",
+      "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        if sum(nums) % 2:\n            return False\n\n        target = sum(nums) // 2\n        dp = [False] * (target + 1)\n        nextDp = [False] * (target + 1)\n\n        dp[0] = True\n        for i in range(len(nums)):\n            for j in range(1, target + 1):\n                if j >= nums[i]:\n                    nextDp[j] = dp[j] or dp[j - nums[i]]\n                else:\n                    nextDp[j] = dp[j]\n            dp, nextDp = nextDp, dp\n\n        return dp[target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Hash Set)",
+      "time": "O(n * target)",
+      "space": "O(target)",
+      "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        if sum(nums) % 2:\n            return False\n\n        dp = set()\n        dp.add(0)\n        target = sum(nums) // 2\n\n        for i in range(len(nums) - 1, -1, -1):\n            nextDP = set()\n            for t in dp:\n                if (t + nums[i]) == target:\n                    return True\n                nextDP.add(t + nums[i])\n                nextDP.add(t)\n            dp = nextDP\n        return False\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "time": "O(n * target)",
+      "space": "O(target)",
+      "code": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        if sum(nums) % 2:\n            return False\n\n        target = sum(nums) // 2\n        dp = [False] * (target + 1)\n\n        dp[0] = True\n        for num in nums:\n            for j in range(target, num - 1, -1):\n                dp[j] = dp[j] or dp[j - num]\n\n        return dp[target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Bitset)",
+      "time": "O(n * target)",
+      "space": "O(target)",
+      "code": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        total = sum(nums)\n        if total % 2 != 0:\n            return False\n\n        target = total // 2\n        dp = 1 << 0\n\n        for num in nums:\n            dp |= dp << num\n\n        return (dp & (1 << target)) != 0\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,5,11,5]],"expected":true,"hidden":false},
     {"args":[[1,2,3,5]],"expected":false,"hidden":false},

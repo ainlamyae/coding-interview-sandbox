@@ -30,6 +30,45 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(min(n, m)) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = (stoneSum + 1) // 2\n\n        def dfs(i, total):\n            if total >= target or i == len(stones):\n                return abs(total - (stoneSum - total))\n            return min(dfs(i + 1, total), dfs(i + 1, total + stones[i]))\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n * m)",
+      "space": "O(n * m)",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = (stoneSum + 1) // 2\n        dp = {}\n\n        def dfs(i, total):\n            if total >= target or i == len(stones):\n                return abs(total - (stoneSum - total))\n            if (i, total) in dp:\n                return dp[(i, total)]\n\n            dp[(i, total)] = min(dfs(i + 1, total), dfs(i + 1, total + stones[i]))\n            return dp[(i, total)]\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n * m)",
+      "space": "O(n * m)",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = stoneSum // 2\n        n = len(stones)\n\n        dp = [[0] * (target + 1) for _ in range(n + 1)]\n\n        for i in range(1, n + 1):\n            for t in range(target + 1):\n                if t >= stones[i - 1]:\n                    dp[i][t] = max(dp[i - 1][t], dp[i - 1][t - stones[i - 1]] + stones[i - 1])\n                else:\n                    dp[i][t] = dp[i - 1][t]\n\n        return stoneSum - 2 * dp[n][target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n * m)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = stoneSum // 2\n        dp = [0] * (target + 1)\n\n        for stone in stones:\n            for t in range(target, stone - 1, -1):\n                dp[t] = max(dp[t], dp[t - stone] + stone)\n\n        return stoneSum - 2 * dp[target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Hash Set)",
+      "time": "O(n * m)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = stoneSum // 2\n        dp = {0}\n\n        for stone in stones:\n            new_dp = set(dp)\n            for val in dp:\n                if val + stone == target:\n                    return stoneSum - 2 * target\n                if val + stone < target:\n                    new_dp.add(val + stone)\n            dp = new_dp\n\n        return stoneSum - 2 * max(dp)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bitset)",
+      "time": "O(n * m)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        stoneSum = sum(stones)\n        target = stoneSum // 2\n        dp = 1\n\n        for stone in stones:\n            dp |= dp << stone\n\n        for t in range(target, -1, -1):\n            if dp & (1 << t):\n                return stoneSum - 2 * t\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,7,4,1,8,1]],"expected":1,"hidden":false},
     {"args":[[31,26,33,21,40]],"expected":5,"hidden":false},

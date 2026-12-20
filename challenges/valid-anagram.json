@@ -30,6 +30,26 @@
   ],
   "starterCode": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n log n + m log m)",
+      "space": "O(1) or O(n + m) depending on the sorting algorithm",
+      "code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        return sorted(s) == sorted(t)\n"
+    },
+    {
+      "name": "Hash Map",
+      "time": "O(n + m)",
+      "space": "O(1) since we have at most 26 different characters",
+      "code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        countS, countT = {}, {}\n\n        for i in range(len(s)):\n            countS[s[i]] = 1 + countS.get(s[i], 0)\n            countT[t[i]] = 1 + countT.get(t[i], 0)\n        return countS == countT\n"
+    },
+    {
+      "name": "Hash Table (Using Array)",
+      "time": "O(n + m)",
+      "space": "O(1) since we have at most 26 different characters",
+      "code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        count = [0] * 26\n        for i in range(len(s)):\n            count[ord(s[i]) - ord('a')] += 1\n            count[ord(t[i]) - ord('a')] -= 1\n\n        for val in count:\n            if val != 0:\n                return False\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":["anagram","nagaram"],"expected":true,"hidden":false},
     {"args":["rat","car"],"expected":false,"hidden":false},

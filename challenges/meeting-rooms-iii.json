@@ -35,6 +35,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def mostBooked(self, n: int, meetings: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting + Brute Force",
+      "time": "O(m log m + n * m)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def mostBooked(self, n: int, meetings: List[List[int]]) -> int:\n        meetings.sort()\n        rooms = [0] * n # end time of meetings in rooms\n        meeting_count = [0] * n\n\n        for s, e in meetings:\n            min_room = 0\n            found = False\n            for i in range(n):\n                if rooms[i] <= s:\n                    found = True\n                    meeting_count[i] += 1\n                    rooms[i] = e\n                    break\n\n                if rooms[min_room] > rooms[i]:\n                    min_room = i\n            if found:\n                continue\n            meeting_count[min_room] += 1\n            rooms[min_room] += e - s\n\n        return meeting_count.index(max(meeting_count))\n"
+    },
+    {
+      "name": "Two Min-Heaps",
+      "time": "O(n log n + m log m + m log n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def mostBooked(self, n: int, meetings: List[List[int]]) -> int:\n        meetings.sort()\n        available = [i for i in range(n)]  # Min heap for available rooms\n        used = []  # Min heap for used rooms [(end_time, room_number)]\n        count = [0] * n  # Count of meetings for each room\n\n        for start, end in meetings:\n            while used and used[0][0] <= start:\n                _, room = heapq.heappop(used)\n                heapq.heappush(available, room)\n\n            if not available:\n                end_time, room = heapq.heappop(used)\n                end = end_time + (end - start)\n                heapq.heappush(available, room)\n\n            room = heapq.heappop(available)\n            heapq.heappush(used, (end, room))\n            count[room] += 1\n\n        return count.index(max(count))\n"
+    },
+    {
+      "name": "One Min-Heap",
+      "time": "O(m log m + m log n) time in average case; O(m log m + m * n log n) time in worst case",
+      "space": "O(n)",
+      "code": "class Solution:\n    def mostBooked(self, n: int, meetings: List[List[int]]) -> int:\n        meetings.sort()\n        available = []\n        count = [0] * n\n\n        for i in range(n):\n            heapq.heappush(available, (0, i))\n\n        for start, end in meetings:\n            while available and available[0][0] < start:\n                end_time, room = heapq.heappop(available)\n                heapq.heappush(available, (start, room))\n\n            end_time, room = heapq.heappop(available)\n            heapq.heappush(available, (end_time + (end - start), room))\n            count[room] += 1\n\n        return count.index(max(count))\n"
+    }
+  ],
   "testcases": [
     {"args":[2,[[0,10],[1,5],[2,7],[3,4]]],"expected":0,"hidden":false},
     {"args":[3,[[1,20],[2,10],[3,5],[4,9],[6,8]]],"expected":1,"hidden":false},

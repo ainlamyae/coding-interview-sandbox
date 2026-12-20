@@ -3,8 +3,8 @@
 | Item | Value |
 | --- | --- |
 | Document ID | CIS-VM-001 |
-| Version | 1.1 |
-| Date | 2026-12-18 |
+| Version | 1.4 |
+| Date | 2026-12-26 |
 | Status | Draft for review |
 | Product | Coding Interview Sandbox |
 | Scope | Requirements, system design, module design, implementation, verification and validation |
@@ -175,7 +175,8 @@ Priority: M = must, S = should.
 | FR-23 | Every page except the mode selector shall show **← Back** at the top left, opening the page one step up (coding to list, list to roadmap, roadmap and rules to the mode selector, the assessment's coding page to the wheel, or to the rules for a challenge named in the link, reloading the page). When that page is the one before in the browser's history, ← Back shall act as the browser's Back, so both lead to the same place. All pages shall share the coding page's header bar: ← Back and the title at the top left, the page's main button at the top right. | SN-11 | S |
 | FR-24 | All practice data (difficulty order, link buttons, categories with their map positions, and problems with their category, difficulty, video length and video) shall be read from `data/manifest.json` and `data/categories.json`, so that a category, problem or link type is added by editing those files alone. | SN-07, SN-10 | M |
 | FR-25 | The System shall accept solutions in LeetCode's Python 3 form for every kind of NeetCode 250 problem: linked lists, binary trees and graphs given as LeetCode's arrays; methods that change an argument in place; class-design problems given as lists of operations; and interactive APIs. | SN-01, SN-10 | M |
-| FR-26 | The coding page shall have one bar with ← Back, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
+| FR-26 | The coding page shall have one bar with ← Back, the Description tab and, at its right end, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
+| FR-27 | The practice coding page shall offer a menu of the problem's solutions, by name with time and space complexity. Choosing one shall show its code in the editor, where it can be changed and run; the user's own code shall be kept and shall return on choosing My code. An assessment shall not show the menu. | SN-10 | S |
 
 ### 3.4 Non-functional requirements
 
@@ -191,8 +192,8 @@ Priority: M = must, S = should.
 | NFR-08 | Discoverability | The page shall provide description, robots, canonical, Open Graph, Twitter and JSON-LD metadata, a sitemap, a `robots.txt` that allows indexing, and a favicon set. |
 | NFR-09 | Usability | Controls shall be labelled in plain English; the result panel shall always state the verdict first. |
 | NFR-10 | Portability | The System shall not depend on the operating system of the host or the client. |
-| NFR-11 | Licensing | The source shall be released under the MIT License. Problem statements shall be written in the project's own words, not copied from LeetCode or NeetCode. The images in the statements belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; the README shall say so, and they are excluded from the MIT License. |
-| NFR-12 | Data integrity | Every challenge file shall pass `tools/validate.py` with a reference solution and a wrong solution, and the practice data shall pass `tools/validate.py --data`, before release. Reference solutions shall not be published with the site. |
+| NFR-11 | Licensing | The source shall be released under the MIT License. The solutions of FR-27 come from NeetCode's repository under its MIT License, whose notice is in `LICENSE-NEETCODE`. Problem statements shall be written in the project's own words, not copied from LeetCode or NeetCode. The images in the statements belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; the README shall say so, and they are excluded from the MIT License. |
+| NFR-12 | Data integrity | Every challenge file shall pass `tools/validate.py` with a reference solution and a wrong solution, and the practice data shall pass `tools/validate.py --data`, before release. The reference solutions used for validation are not published; the solutions of FR-27 are. |
 
 ### 3.5 Constraints and assumptions
 
@@ -290,7 +291,8 @@ Architectural style: client-side single-page application with an address-driven 
 | DD-14 | Every page link is a real `<a href>` handled by one click listener | Ctrl-click, middle-click and "open in new tab" work, as on any site | Buttons with click handlers |
 | DD-15 | All practice data in two files read at start-up: the manifest (problems) and categories (the roadmap) | Categories, problems and links change without code changes (FR-24) | Data inside `roadmap.js` |
 | DD-16 | Gate pages share one grid cell; a hidden page keeps its size (`visibility: hidden`) | Every gate page has the size of the largest, so pages do not jump when navigating | A fixed size per page |
-| DD-17 | Reference solutions are kept outside the repository; the validator takes them as arguments | Candidates cannot read the answers on the public site | Solutions committed next to the challenge files |
+| DD-17 | Reference solutions are kept outside the repository; the validator takes them as arguments | They serve only validation; the solutions shown in practice are separate (DD-19) | Solutions committed next to the challenge files |
+| DD-19 | The solutions menu's code is in the challenge files, also for the assessment challenges | Works offline and with no extra request; the same solutions are already public on NeetCode. Accepted cost: a candidate can find them in practice or in the file | Leave out the assessment challenges; a separate file per problem |
 | DD-18 | Back or Forward during an assessment reloads the page at the new address | Full screen and the timer end cleanly; the rules then show again with the same pick | Rebuilding the page state in place |
 
 ### 4.4 Runtime behaviour
@@ -543,7 +545,7 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 | Malicious or runaway candidate code | Runs in WebAssembly inside a Web Worker in the candidate's own browser; terminated at the time limit |
 | Copying of the problem text | Selection, copy, cut, drag and context menu are blocked on the statement panel |
 | Reading hidden tests | Not prevented: tests are static files (see section 13) |
-| Reading the answers | Reference solutions are not in the repository or on the site (DD-17) |
+| Reading the answers | Not prevented: an assessment hides the solutions menu, but the solutions are in the challenge files and in practice (DD-19) |
 | Re-rolling the random question | The pick is kept in the address and for the tab; Back cannot reach the wheel again (DD-08) |
 | Skipping the rules by address | An assessment address always opens the rules page (section 4.4.1) |
 | Injection through the manifest or a crafted address | Manifest text is escaped; only categories and problems the manifest lists are opened; a problem slug is used only as a lookup key |
@@ -612,6 +614,7 @@ flowchart LR
 | `loadProblem(name)` | Validate the name, fetch the JSON (marking a missing file as not found), render the description and editor | FR-01, FR-07, FR-14, NFR-05 |
 | `loadStub(p)` | Show a practice problem without a challenge file: title, difficulty, links, an editor, no tests | FR-22 |
 | `listChallenges()`, `prettyName(slug)` | Read `data/assessment.json`; a challenge's title from the manifest, or made from its slug | FR-08, FR-14 |
+| `renderSolutions()`, `openSolution(next)` | Fill the solutions menu (practice only); show a solution or the user's own code in the editor. A solution is never saved as the user's code | FR-27 |
 | `renderDescription()` | Build the statement HTML from escaped fields; in practice, add the problem's link buttons | FR-01, FR-22, NFR-05 |
 | `initEditor()` | Create the CodeMirror editor, or reuse it for the next practice problem; restore saved code, bind shortcuts; fall back to a text area when CodeMirror is missing | FR-02, FR-03 |
 | `lockClipboard(el)` | Block copy, cut, paste, drop and their shortcuts in the editor, during an assessment only | FR-13 |
@@ -808,6 +811,7 @@ Status values: **Verified (static)** = evidenced by file analysis (section 11); 
 | UT-27 | `tools/validate.py --data` | Fields match the files | Change a problem's title in the manifest; run | A `FAIL` line naming the problem and both titles; exit code 1; nothing rewritten | FR-24 | Verified (manual) |
 | UT-28 | `href(page, params)` | Canonical addresses | `href("code-category", {category:"trees", problem:"x"})` and others | Only the parameters the page uses, in a fixed order: `?page=code-category&category=trees` | FR-18 | Planned |
 | UT-29 | `drawRoadmap` | Map from data | The manifest's 18 categories | 18 links with name and count; one curve per `after` entry; all boxes inside the view box | FR-20, FR-24 | Planned |
+| UT-30 | Challenge `solutions` | Correct answers | Run every solution on its problem's cases in Pyodide | No wrong answer; one that exceeds a limit carries a `note` | FR-27 | Verified (automated) |
 
 Exit criterion: all unit tests pass, with no open defect of severity high.
 
@@ -857,6 +861,7 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-36 | Wheel and session storage | New tab spins | After IT-28, open the site in a new tab and start an assessment | The wheel spins again | FR-08 | Planned |
 | IT-37 | Editor clipboard | Paste by mode | Paste into the editor in practice, then during an assessment | Pasted in practice; blocked in the assessment | FR-13 | Planned |
 | IT-38 | Marker board | Draw on a problem | Open the board; draw on the text and on the editor; scroll; erase; Undo; Clear; Ctrl+Z; Done; type in the editor; open another problem and come back | Marks on the text scroll with it; each step undone once; the page works again after Done; each problem shows its own marks | FR-26 | Verified (automated) |
+| IT-39 | Solutions menu | Own code kept | In practice, type code; open a solution; Run; change it; Reset; choose My code; reload; open the same problem as an assessment | Solution shown and Accepted; Reset restores it; own code returns, also after the reload; no menu in the assessment | FR-27 | Verified (automated) |
 
 Exit criterion: all integration tests pass; every message type in section 4.7.1 has been exercised.
 
@@ -1019,6 +1024,7 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-24 | DD-15, 4.6.3 | M-07 manifest, M-10, M-03 `drawPractice`, `problemLinks`, M-11 | UT-26, UT-27, UT-29 | IT-22, IT-33, IT-34 | n/a | AT-07 |
 | FR-25 | DD-04, 5.5 | M-06 | UT-21, UT-22, UT-23 | IT-30 | ST-37 | AT-10 |
 | FR-26 | n/a | M-12, M-03 `showProblem`, M-01, M-02 | UT-19 | IT-38 | n/a | n/a |
+| FR-27 | DD-19 | M-03 `renderSolutions`, `openSolution`, M-07 | UT-30 | IT-39 | n/a | n/a |
 | NFR-01 | DD-01, 4.9 | all | n/a | n/a | ST-30 | AT-08 |
 | NFR-02 | 4.10 | M-02, M-03 | n/a | n/a | ST-23 | AT-02 |
 | NFR-03 | 4.10 | M-05 | n/a | IT-01 | ST-20, ST-22 | AT-02 |
@@ -1129,6 +1135,7 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-24 | Initial V-model documentation |
+| 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ← Back, link and marker buttons at the right of the bar |
 | 1.3 | 2026-12-25 | Marker board on the coding page (FR-26, M-12); Title and difficulty of a problem on one row, its link buttons in the bar above; Images in 75 problem statements, saved in `assets/img` and written `![alt](assets/img/<file>)` in `description` and `explanation`; `tools/validate.py --data` checks that they exist; NFR-11 and R-12 changed to allow them, stating that they belong to LeetCode |
 | 1.2 | 2026-12-18 | Every page of a mode named after it (`code-rules`, `code-selection`, `code-assessment`, `code-practice`, `code-category`, `code-problem`), with no redirects from earlier names; problems and challenges named by LeetCode number in addresses; practice data split into `data/manifest.json`, `data/categories.json` and `data/assessment.json`; `tools/validate.py --data` replaces `tools/build_manifest.py`; release number (`?v=`) on every file the page loads; sitemap of every practice page, assessment challenges `noindex`; pages laid out like the coding view, with no countdown |
 | 1.1 | 2026-12-18 | Two modes of four pages each (section 4.4.1): mode dial, practice roadmap, problem lists and practice coding page; addresses and browser history for every page; ← Back on every page; practice timer; all practice data in `data/manifest.json`; harness for every LeetCode problem kind; `tools/validate.py` and `tools/build_manifest.py`; NeetCode 250 challenge bank in progress. New SN-10, SN-11, FR-21 to FR-25, NFR-12, DD-11 to DD-18, M-11, UT-21 to UT-29, IT-23 to IT-37, ST-33 to ST-37, AT-10, AT-11, R-12 to R-16 |

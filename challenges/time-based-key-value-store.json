@@ -33,6 +33,26 @@
   ],
   "starterCode": "class TimeMap:\n\n    def __init__(self):\n        pass\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        pass\n\n    def get(self, key: str, timestamp: int) -> str:\n        pass\n\n\n# Your TimeMap object will be instantiated and called as such:\n# obj = TimeMap()\n# obj.set(key,value,timestamp)\n# param_2 = obj.get(key,timestamp)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1) for set() and O(n) for get()",
+      "space": "O(m * n)",
+      "code": "class TimeMap:\n\n    def __init__(self):\n        self.keyStore = {}\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        if key not in self.keyStore:\n            self.keyStore[key] = {}\n        if timestamp not in self.keyStore[key]:\n            self.keyStore[key][timestamp] = []\n        self.keyStore[key][timestamp].append(value)\n\n    def get(self, key: str, timestamp: int) -> str:\n        if key not in self.keyStore:\n            return \"\"\n        seen = -1\n\n        for time in self.keyStore[key]:\n            if time <= timestamp:\n                seen = max(seen, time)\n        return \"\" if seen == -1 else self.keyStore[key][seen][-1]\n"
+    },
+    {
+      "name": "Binary Search (Sorted Map)",
+      "time": "O(n) for set() and O(log n) for get()",
+      "space": "O(m * n)",
+      "code": "import bisect\n\nclass TimeMap:\n    def __init__(self):\n        self.m = defaultdict(dict)      # key -> {timestamp: value}\n        self.times = defaultdict(list)  # key -> its timestamps, kept sorted\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        if timestamp not in self.m[key]:\n            bisect.insort(self.times[key], timestamp)\n        self.m[key][timestamp] = value\n\n    def get(self, key: str, timestamp: int) -> str:\n        if key not in self.m:\n            return \"\"\n\n        timestamps = self.times[key]\n        idx = bisect.bisect_right(timestamps, timestamp) - 1\n\n        if idx >= 0:\n            closest_time = timestamps[idx]\n            return self.m[key][closest_time]\n        return \"\"\n"
+    },
+    {
+      "name": "Binary Search (Array)",
+      "time": "O(1) for set() and O(log n) for get()",
+      "space": "O(m * n)",
+      "code": "class TimeMap:\n\n    def __init__(self):\n        self.keyStore = {}  # key : list of [val, timestamp]\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        if key not in self.keyStore:\n            self.keyStore[key] = []\n        self.keyStore[key].append([value, timestamp])\n\n    def get(self, key: str, timestamp: int) -> str:\n        res, values = \"\", self.keyStore.get(key, [])\n        l, r = 0, len(values) - 1\n        while l <= r:\n            m = (l + r) // 2\n            if values[m][1] <= timestamp:\n                res = values[m][0]\n                l = m + 1\n            else:\n                r = m - 1\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[["TimeMap","set","get","get","set","get","get"],[[],["foo","bar",1],["foo",1],["foo",3],["foo","bar2",4],["foo",4],["foo",5]]],"expected":[null,null,"bar","bar",null,"bar2","bar2"],"hidden":false},
     {"args":[["TimeMap","set","set","get","get","get","get","get"],[[],["love","high",10],["love","low",20],["love",5],["love",10],["love",15],["love",20],["love",25]]],"expected":[null,null,null,"","high","high","low","low"],"hidden":false},

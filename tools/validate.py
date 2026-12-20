@@ -8,13 +8,15 @@ It checks the file's shape, then runs its cases through the same harness the pag
   - the reference solution: every case must pass, each well inside the time limit;
   - the starter code: it must fail at least one case, so the tests can tell;
   - each wrong solution given: it must fail at least one case.
-Reference and wrong solutions are kept out of the repository: candidates could read them.
+The reference and wrong solutions given here stay out of the repository. The solutions the practice
+page shows are a separate thing: they are in the challenge file, under "solutions".
 
 --data checks that data/manifest.json, data/categories.json and data/assessment.json fit
 together and agree with the challenge files: every category a problem or a curve names
 exists, slugs and ids are unique, every difficulty is listed, every link is complete, each
 problem's id, title and difficulty match its challenge file, every challenge in the
-assessment pool has a file, every image a statement shows exists, and sitemap.xml lists exactly the home page, the roadmap, every
+assessment pool has a file, every image a statement shows exists, every solution has a name,
+time, space and code that compiles, and sitemap.xml lists exactly the home page, the roadmap, every
 category and every problem except the assessment pool's, which must not be indexed, and every
 script and style sheet of the site in index.html carries the same release (?v=). It only
 reads; nothing is rewritten.
@@ -62,6 +64,7 @@ def check_shape(ch, slug):
         compile(ch.get("starterCode", ""), "starter", "exec")
     except SyntaxError as e:
         fail("starterCode does not compile: %s" % e)
+    check_solutions(ch, fail)
     cases = ch.get("testcases", [])
     shown = [c for c in cases if not c.get("hidden")]
     hidden = [c for c in cases if c.get("hidden")]
@@ -85,6 +88,26 @@ def check_shape(ch, slug):
         fail("two cases have the same args")
     if not re.match(r"^[a-z0-9-]+$", slug):
         fail("the file name must be the LeetCode slug")
+
+
+def check_solutions(ch, report):
+    """The practice page's solutions menu: optional, each with a name of its own and code that compiles."""
+    solutions = ch.get("solutions", [])
+    if not isinstance(solutions, list):
+        return report("solutions must be a list")
+    names = [s.get("name") for s in solutions if isinstance(s, dict)]
+    if len(names) != len(solutions) or len({str(n) for n in names}) != len(names):
+        report("each solution must be an object with a name of its own")
+    for s in solutions:
+        if not isinstance(s, dict):
+            continue
+        for k in ("name", "time", "space", "code") + (("note",) if "note" in s else ()):
+            if not isinstance(s.get(k), str) or not s[k].strip():
+                report("solution %r: %s must be text" % (s.get("name"), k))
+        try:
+            compile(s.get("code") or "", "solution", "exec")
+        except (SyntaxError, TypeError) as e:
+            report("solution %r does not compile: %s" % (s.get("name"), e))
 
 
 def run_all(code, ch):
@@ -144,6 +167,7 @@ def check_data():
         for src in re.findall(r"!\[[^\]]*\]\((assets/[^)]*)\)", text):
             if not re.match(r"^assets/img/[\w.-]+$", src) or not os.path.isfile(os.path.join(root, src)):
                 fail("challenges/%s.json: image %s does not exist in assets/img" % (name, src))
+        check_solutions(json.loads(text), lambda msg, name=name: fail("challenges/%s.json: %s" % (name, msg)))
     for name in pool:
         if name not in files:
             fail("assessment.json: %r has no challenge file" % name)

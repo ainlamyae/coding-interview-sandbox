@@ -39,6 +39,20 @@
   "starterCode": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.left = None\n#         self.right = None\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    values, p, q = args\n    if method is None:\n        raise NameError(\"Define class Solution with method lowestCommonAncestor\")\n    root = build_tree(values)\n    nodes = {}\n    stack = [root]\n    while stack:\n        n = stack.pop()\n        if n is not None:\n            nodes[n.val] = n\n            stack.append(n.left)\n            stack.append(n.right)\n    res = method(root, nodes[p], nodes[q])\n    if res is None:\n        return None\n    if not isinstance(res, TreeNode) or nodes.get(res.val) is not res:\n        raise ValueError(\"return a node of the tree\")\n    return res.val\n",
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(h)",
+      "space": "O(h)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:\n        if not root or not p or not q:\n            return None\n        if (max(p.val, q.val) < root.val):\n            return self.lowestCommonAncestor(root.left, p, q)\n        elif (min(p.val, q.val) > root.val):\n            return self.lowestCommonAncestor(root.right, p, q)\n        else:\n            return root\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(h)",
+      "space": "O(1)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:\n        cur = root\n\n        while cur:\n            if p.val > cur.val and q.val > cur.val:\n                cur = cur.right\n            elif p.val < cur.val and q.val < cur.val:\n                cur = cur.left\n            else:\n                return cur\n"
+    }
+  ],
   "testcases": [
     {"args":[[6,2,8,0,4,7,9,null,null,3,5],2,8],"expected":6,"hidden":false},
     {"args":[[6,2,8,0,4,7,9,null,null,3,5],2,4],"expected":2,"hidden":false},

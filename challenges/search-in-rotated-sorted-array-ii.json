@@ -32,6 +32,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> bool:\n        return target in nums\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(log n) in average case, O(n) in worst case",
+      "space": "O(1)",
+      "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> bool:\n        l, r = 0, len(nums) - 1\n        while l <= r:\n            m = l + (r - l) // 2\n            if nums[m] == target:\n                return True\n\n            if nums[l] < nums[m]:  # Left portion\n                if nums[l] <= target < nums[m]:\n                    r = m - 1\n                else:\n                    l = m + 1\n            elif nums[l] > nums[m]:  # Right portion\n                if nums[m] < target <= nums[r]:\n                    l = m + 1\n                else:\n                    r = m - 1\n            else:\n                l += 1\n\n        return False\n"
+    }
+  ],
   "testcases": [
     {"args":[[2,5,6,0,0,1,2],0],"expected":true,"hidden":false},
     {"args":[[2,5,6,0,0,1,2],3],"expected":false,"hidden":false},

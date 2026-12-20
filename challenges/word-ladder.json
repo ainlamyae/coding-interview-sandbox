@@ -36,6 +36,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Breadth First Search - I",
+      "time": "O(n^2 * m)",
+      "space": "O(n^2)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if (endWord not in wordList) or (beginWord == endWord):\n            return 0\n\n        n, m = len(wordList), len(wordList[0])\n        adj = [[] for _ in range(n)]\n        mp = {}\n        for i in range(n):\n            mp[wordList[i]] = i\n\n        for i in range(n):\n            for j in range(i + 1, n):\n                cnt = 0\n                for k in range(m):\n                    if wordList[i][k] != wordList[j][k]:\n                        cnt += 1\n                if cnt == 1:\n                    adj[i].append(j)\n                    adj[j].append(i)\n\n        q, res = deque(), 1\n        visit = set()\n        for i in range(m):\n            for c in range(97, 123):\n                if chr(c) == beginWord[i]:\n                    continue\n                word = beginWord[:i] + chr(c) + beginWord[i + 1:]\n                if word in mp and mp[word] not in visit:\n                    q.append(mp[word])\n                    visit.add(mp[word])\n\n        while q:\n            res += 1\n            for i in range(len(q)):\n                node = q.popleft()\n                if wordList[node] == endWord:\n                    return res\n                for nei in adj[node]:\n                    if nei not in visit:\n                        visit.add(nei)\n                        q.append(nei)\n\n        return 0\n"
+    },
+    {
+      "name": "Breadth First Search - II",
+      "time": "O(m^2 * n)",
+      "space": "O(m^2 * n)",
+      "code": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if (endWord not in wordList) or (beginWord == endWord):\n            return 0\n        words, res = set(wordList), 0\n        q = deque([beginWord])\n        while q:\n            res += 1\n            for _ in range(len(q)):\n                node = q.popleft()\n                if node == endWord:\n                    return res\n                for i in range(len(node)):\n                    for c in range(97, 123):\n                        if chr(c) == node[i]:\n                            continue\n                        nei = node[:i] + chr(c) + node[i + 1:]\n                        if nei in words:\n                            q.append(nei)\n                            words.remove(nei)\n        return 0\n"
+    },
+    {
+      "name": "Breadth First Search - III",
+      "time": "O(m^2 * n)",
+      "space": "O(m^2 * n)",
+      "code": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if endWord not in wordList:\n            return 0\n\n        nei = collections.defaultdict(list)\n        wordList.append(beginWord)\n        for word in wordList:\n            for j in range(len(word)):\n                pattern = word[:j] + \"*\" + word[j + 1 :]\n                nei[pattern].append(word)\n\n        visit = set([beginWord])\n        q = deque([beginWord])\n        res = 1\n        while q:\n            for i in range(len(q)):\n                word = q.popleft()\n                if word == endWord:\n                    return res\n                for j in range(len(word)):\n                    pattern = word[:j] + \"*\" + word[j + 1 :]\n                    for neiWord in nei[pattern]:\n                        if neiWord not in visit:\n                            visit.add(neiWord)\n                            q.append(neiWord)\n            res += 1\n        return 0\n"
+    },
+    {
+      "name": "Meet In The Middle (BFS)",
+      "time": "O(m^2 * n)",
+      "space": "O(m^2 * n)",
+      "code": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if endWord not in wordList or beginWord == endWord:\n            return 0\n        m = len(wordList[0])\n        wordSet = set(wordList)\n        qb, qe = deque([beginWord]), deque([endWord])\n        fromBegin, fromEnd = {beginWord: 1}, {endWord: 1}\n\n        while qb and qe:\n            if len(qb) > len(qe):\n                qb, qe = qe, qb\n                fromBegin, fromEnd = fromEnd, fromBegin\n            for _ in range(len(qb)):\n                word = qb.popleft()\n                steps = fromBegin[word]\n                for i in range(m):\n                    for c in range(97, 123):\n                        if chr(c) == word[i]:\n                            continue\n                        nei = word[:i] + chr(c) + word[i + 1:]\n                        if nei not in wordSet:\n                            continue\n                        if nei in fromEnd:\n                            return steps + fromEnd[nei]\n                        if nei not in fromBegin:\n                            fromBegin[nei] = steps + 1\n                            qb.append(nei)\n        return 0\n"
+    }
+  ],
   "testcases": [
     {"args":["hit","cog",["hot","dot","dog","lot","log","cog"]],"expected":5,"hidden":false},
     {"args":["hit","cog",["hot","dot","dog","lot","log"]],"expected":0,"hidden":false},

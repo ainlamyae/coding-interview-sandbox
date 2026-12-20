@@ -33,6 +33,20 @@
   ],
   "starterCode": "class WordDictionary:\n\n    def __init__(self):\n        pass\n\n    def addWord(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n\n# Your WordDictionary object will be instantiated and called as such:\n# obj = WordDictionary()\n# obj.addWord(word)\n# param_2 = obj.search(word)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1) amortized for addWord(); O(m * n) for search()",
+      "space": "O(m * n)",
+      "code": "class WordDictionary:\n\n    def __init__(self):\n        self.store = []\n\n    def addWord(self, word: str) -> None:\n        self.store.append(word)\n\n    def search(self, word: str) -> bool:\n        for w in self.store:\n            if len(w) != len(word):\n                continue\n            i = 0\n            while i < len(w):\n                if w[i] == word[i] or word[i] == '.':\n                    i += 1\n                else:\n                    break\n            if i == len(w):\n                return True\n        return False\n"
+    },
+    {
+      "name": "Depth First Search (Trie)",
+      "time": "O(n) for addWord(), O(n) for search()",
+      "space": "O(t + n)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.word = False\n\n\nclass WordDictionary:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                cur.children[c] = TrieNode()\n            cur = cur.children[c]\n        cur.word = True\n\n    def search(self, word: str) -> bool:\n        def dfs(j, root):\n            cur = root\n\n            for i in range(j, len(word)):\n                c = word[i]\n                if c == \".\":\n                    for child in cur.children.values():\n                        if dfs(i + 1, child):\n                            return True\n                    return False\n                else:\n                    if c not in cur.children:\n                        return False\n                    cur = cur.children[c]\n            return cur.word\n\n        return dfs(0, self.root)\n"
+    }
+  ],
   "testcases": [
     {"args":[["WordDictionary","addWord","addWord","addWord","search","search","search","search"],[[],["bad"],["dad"],["mad"],["pad"],["bad"],[".ad"],["b.."]]],"expected":[null,null,null,null,false,true,true,true],"hidden":false},
     {"args":[["WordDictionary","search","search","addWord","search","search","search","search"],[[],["a"],["."],["a"],["a"],["."],[".."],["b"]]],"expected":[null,false,false,null,true,true,false,false],"hidden":false},

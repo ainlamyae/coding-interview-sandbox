@@ -38,6 +38,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def calPoints(self, operations: List[str]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Stack - I",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def calPoints(self, operations: List[str]) -> int:\n        stack = []\n        for op in operations:\n            if op == \"+\":\n                stack.append(stack[-1] + stack[-2])\n            elif op == \"D\":\n                stack.append(2 * stack[-1])\n            elif op == \"C\":\n                stack.pop()\n            else:\n                stack.append(int(op))\n        return sum(stack)\n"
+    },
+    {
+      "name": "Stack - II",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def calPoints(self, operations: List[str]) -> int:\n        stack, res = [], 0\n        for op in operations:\n            if op == \"+\":\n                res += stack[-1] + stack[-2]\n                stack.append(stack[-1] + stack[-2])\n            elif op == \"D\":\n                res += (2 * stack[-1])\n                stack.append(2 * stack[-1])\n            elif op == \"C\":\n                res -= stack.pop()\n            else:\n                res += int(op)\n                stack.append(int(op))\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[["5","2","C","D","+"]],"expected":30,"hidden":false},
     {"args":[["5","-2","4","C","D","9","+","+"]],"expected":27,"hidden":false},

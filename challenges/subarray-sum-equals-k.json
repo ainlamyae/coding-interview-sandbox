@@ -30,6 +30,21 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        res = 0\n        for i in range(len(nums)):\n            sum = 0\n            for j in range(i, len(nums)):\n                sum += nums[j]\n                if sum == k:\n                    res += 1\n        return res\n"
+    },
+    {
+      "name": "Hash Map",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        res = curSum = 0\n        prefixSums = { 0 : 1 }\n\n        for num in nums:\n            curSum += num\n            diff = curSum - k\n\n            res += prefixSums.get(diff, 0)\n            prefixSums[curSum] = 1 + prefixSums.get(curSum, 0)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,1,1],2],"expected":2,"hidden":false},
     {"args":[[1,2,3],3],"expected":2,"hidden":false},

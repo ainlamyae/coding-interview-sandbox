@@ -30,6 +30,32 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        pass\n",
   "timeLimitMs": 5000,
   "compare": "unordered",
+  "solutions": [
+    {
+      "name": "Backtracking - I",
+      "time": "O(n * 2^n)",
+      "space": "O(n) extra space; O(n * 2^n) space for the output list",
+      "code": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        res, part = [], []\n\n        def dfs(j, i):\n            if i >= len(s):\n                if i == j:\n                    res.append(part.copy())\n                return\n\n            if self.isPali(s, j, i):\n                part.append(s[j : i + 1])\n                dfs(i + 1, i + 1)\n                part.pop()\n\n            dfs(j, i + 1)\n\n        dfs(0, 0)\n        return res\n\n    def isPali(self, s, l, r):\n        while l < r:\n            if s[l] != s[r]:\n                return False\n            l, r = l + 1, r - 1\n        return True\n"
+    },
+    {
+      "name": "Backtracking - II",
+      "time": "O(n * 2^n)",
+      "space": "O(n) extra space; O(n * 2^n) space for the output list",
+      "code": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        res, part = [], []\n\n        def dfs(i):\n            if i >= len(s):\n                res.append(part.copy())\n                return\n            for j in range(i, len(s)):\n                if self.isPali(s, i, j):\n                    part.append(s[i : j + 1])\n                    dfs(j + 1)\n                    part.pop()\n\n        dfs(0)\n        return res\n\n    def isPali(self, s, l, r):\n        while l < r:\n            if s[l] != s[r]:\n                return False\n            l, r = l + 1, r - 1\n        return True\n"
+    },
+    {
+      "name": "Backtracking (DP)",
+      "time": "O(n * 2^n)",
+      "space": "O(n^2) extra space; O(n * 2^n) space for the output list",
+      "code": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        n = len(s)\n        dp = [[False] * n for _ in range(n)]\n        for l in range(1, n + 1):\n            for i in range(n - l + 1):\n                dp[i][i + l - 1] = (s[i] == s[i + l - 1] and\n                                    (i + 1 > (i + l - 2) or\n                                    dp[i + 1][i + l - 2]))\n\n        res, part = [], []\n        def dfs(i):\n            if i >= len(s):\n                res.append(part.copy())\n                return\n            for j in range(i, len(s)):\n                if dp[i][j]:\n                    part.append(s[i : j + 1])\n                    dfs(j + 1)\n                    part.pop()\n\n        dfs(0)\n        return res\n"
+    },
+    {
+      "name": "Recursion",
+      "time": "O(n * 2^n)",
+      "space": "O(n^2) extra space; O(n * 2^n) space for the output list",
+      "code": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        n = len(s)\n        dp = [[False] * n for _ in range(n)]\n        for l in range(1, n + 1):\n            for i in range(n - l + 1):\n                dp[i][i + l - 1] = (s[i] == s[i + l - 1] and\n                                    (i + 1 > (i + l - 2) or\n                                    dp[i + 1][i + l - 2]))\n\n        def dfs(i):\n            if i >= n:\n                return [[]]\n\n            ret = []\n            for j in range(i, n):\n                if dp[i][j]:\n                    nxt = dfs(j + 1)\n                    for part in nxt:\n                        cur = [s[i : j + 1]] + part\n                        ret.append(cur)\n            return ret\n\n        return dfs(0)\n"
+    }
+  ],
   "testcases": [
     {"args":["aab"],"expected":[["a","a","b"],["aa","b"]],"hidden":false},
     {"args":["a"],"expected":[["a"]],"hidden":false},

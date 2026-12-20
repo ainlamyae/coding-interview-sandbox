@@ -36,6 +36,27 @@
   "starterCode": "# \"\"\"\n# This is MountainArray's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n#class MountainArray:\n#    def get(self, index: int) -> int:\n#    def length(self) -> int:\n\nclass Solution:\n    def findInMountainArray(self, target: int, mountainArr: 'MountainArray') -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "MAX_GETS = 100\n\n\ndef run(ns, method, args):\n    values, target = args\n    if method is None:\n        raise NameError(\"Define class Solution with method findInMountainArray\")\n    data = tuple(values)\n    calls = [0]\n\n    class MountainArray:\n        def get(self, index: int) -> int:\n            calls[0] += 1\n            if calls[0] > MAX_GETS:\n                raise RuntimeError(\"MountainArray.get was called more than %d times\" % MAX_GETS)\n            if not isinstance(index, int) or index < 0 or index >= len(data):\n                raise IndexError(\"MountainArray.get: index %r is out of range\" % (index,))\n            return data[index]\n\n        def length(self) -> int:\n            return len(data)\n\n    old = ns.get(\"MountainArray\")\n    ns[\"MountainArray\"] = MountainArray\n    try:\n        return method(target, MountainArray())\n    finally:\n        if old is None:\n            ns.pop(\"MountainArray\", None)\n        else:\n            ns[\"MountainArray\"] = old\n",
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n)",
+      "space": "O(1)",
+      "note": "exceeds the limit on API calls",
+      "code": "# \"\"\"\n# This is MountainArray's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n#class MountainArray:\n#    def get(self, index: int) -> int:\n#    def length(self) -> int:\n\nclass Solution:\n    def findInMountainArray(self, target: int, mountainArr: 'MountainArray') -> int:\n        n = mountainArr.length()\n\n        for i in range(n):\n            if mountainArr.get(i) == target:\n                return i\n\n        return -1\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "# \"\"\"\n# This is MountainArray's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n#class MountainArray:\n#    def get(self, index: int) -> int:\n#    def length(self) -> int:\n\nclass Solution:\n    def findInMountainArray(self, target: int, mountainArr: 'MountainArray') -> int:\n        length = mountainArr.length()\n\n        # Find Peak\n        l, r = 1, length - 2\n        while l <= r:\n            m = (l + r) // 2\n            left, mid, right = mountainArr.get(m - 1), mountainArr.get(m), mountainArr.get(m + 1)\n            if left < mid < right:\n                l = m + 1\n            elif left > mid > right:\n                r = m - 1\n            else:\n                break\n        peak = m\n\n        # Search left portion\n        l, r = 0, peak - 1\n        while l <= r:\n            m = (l + r) // 2\n            val = mountainArr.get(m)\n            if val < target:\n                l = m + 1\n            elif val > target:\n                r = m - 1\n            else:\n                return m\n\n        # Search right portion\n        l, r = peak, length - 1\n        while l <= r:\n            m = (l + r) // 2\n            val = mountainArr.get(m)\n            if val > target:\n                l = m + 1\n            elif val < target:\n                r = m - 1\n            else:\n                return m\n\n        return -1\n"
+    },
+    {
+      "name": "Binary Search + Caching",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "code": "# \"\"\"\n# This is MountainArray's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n#class MountainArray:\n#    def get(self, index: int) -> int:\n#    def length(self) -> int:\n\nclass Solution:\n    def findInMountainArray(self, target: int, mountainArr: 'MountainArray') -> int:\n        length = mountainArr.length()\n        cache = {}\n\n        def get(i):\n            if i not in cache:\n                cache[i] = mountainArr.get(i)\n            return cache[i]\n\n        # Find Peak\n        l, r = 1, length - 2\n        while l <= r:\n            m = (l + r) >> 1\n            left, mid, right = get(m - 1), get(m), get(m + 1)\n            if left < mid < right:\n                l = m + 1\n            elif left > mid > right:\n                r = m - 1\n            else:\n                break\n        peak = m\n\n        def binary_search(l, r, ascending):\n            while l <= r:\n                m = (l + r) >> 1\n                val = get(m)\n                if val == target:\n                    return m\n                if ascending == (val < target):\n                    l = m + 1\n                else:\n                    r = m - 1\n            return -1\n\n        # Search left portion\n        res = binary_search(0, peak, True)\n        if res != -1:\n            return res\n\n        # Search right portion\n        return binary_search(peak, length - 1, False)\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5,3,1],3],"expected":2,"hidden":false},
     {"args":[[0,1,2,4,2,1],3],"expected":-1,"hidden":false},

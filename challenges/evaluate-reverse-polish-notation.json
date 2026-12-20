@@ -35,6 +35,33 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        while len(tokens) > 1:\n            for i in range(len(tokens)):\n                if tokens[i] in \"+-*/\":\n                    a = int(tokens[i-2])\n                    b = int(tokens[i-1])\n                    if tokens[i] == '+':\n                        result = a + b\n                    elif tokens[i] == '-':\n                        result = a - b\n                    elif tokens[i] == '*':\n                        result = a * b\n                    elif tokens[i] == '/':\n                        result = int(a / b)\n                    tokens = tokens[:i-2] + [str(result)] + tokens[i+1:]\n                    break\n        return int(tokens[0])\n"
+    },
+    {
+      "name": "Doubly Linked List",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class DoublyLinkedList:\n    def __init__(self, val, next=None, prev=None):\n        self.val = val\n        self.next = next\n        self.prev = prev\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        head = DoublyLinkedList(tokens[0])\n        curr = head\n\n        for i in range(1, len(tokens)):\n            curr.next = DoublyLinkedList(tokens[i], prev=curr)\n            curr = curr.next\n\n        while head is not None:\n            if head.val in \"+-*/\":\n                l = int(head.prev.prev.val)\n                r = int(head.prev.val)\n                if head.val == '+':\n                    res = l + r\n                elif head.val == '-':\n                    res = l - r\n                elif head.val == '*':\n                    res = l * r\n                else:\n                    res = int(l / r)\n\n                head.val = str(res)\n                head.prev = head.prev.prev.prev\n                if head.prev is not None:\n                    head.prev.next = head\n\n            ans = int(head.val)\n            head = head.next\n\n        return ans\n"
+    },
+    {
+      "name": "Recursion",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        def dfs():\n            token = tokens.pop()\n            if token not in \"+-*/\":\n                return int(token)\n\n            right = dfs()\n            left = dfs()\n\n            if token == '+':\n                return left + right\n            elif token == '-':\n                return left - right\n            elif token == '*':\n                return left * right\n            elif token == '/':\n                return int(left / right)\n\n        return dfs()\n"
+    },
+    {
+      "name": "Stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        stack = []\n        for c in tokens:\n            if c == \"+\":\n                stack.append(stack.pop() + stack.pop())\n            elif c == \"-\":\n                a, b = stack.pop(), stack.pop()\n                stack.append(b - a)\n            elif c == \"*\":\n                stack.append(stack.pop() * stack.pop())\n            elif c == \"/\":\n                a, b = stack.pop(), stack.pop()\n                stack.append(int(float(b) / a))\n            else:\n                stack.append(int(c))\n        return stack[0]\n"
+    }
+  ],
   "testcases": [
     {"args":[["2","1","+","3","*"]],"expected":9,"hidden":false},
     {"args":[["4","13","5","/","+"]],"expected":6,"hidden":false},

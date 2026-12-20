@@ -33,6 +33,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(m * n log n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        res = defaultdict(list)\n        for s in strs:\n            sortedS = ''.join(sorted(s))\n            res[sortedS].append(s)\n        return list(res.values())\n"
+    },
+    {
+      "name": "Hash Table",
+      "time": "O(m * n)",
+      "space": "O(m) auxiliary space, excluding the returned output; O(m * n) total space if the output groups are counted",
+      "code": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        res = defaultdict(list)\n        for s in strs:\n            count = [0] * 26\n            for c in s:\n                count[ord(c) - ord('a')] += 1\n            res[tuple(count)].append(s)\n        return list(res.values())\n"
+    }
+  ],
   "testcases": [
     {"args":[["eat","tea","tan","ate","nat","bat"]],"expected":[["eat","tea","ate"],["tan","nat"],["bat"]],"hidden":false},
     {"args":[[""]],"expected":[[""]],"hidden":false},

@@ -29,6 +29,32 @@
   "compare": "unordered-deep",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n * 2^n)",
+      "space": "O(2^n)",
+      "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        res = set()\n\n        def backtrack(i, subset):\n            if i == len(nums):\n                res.add(tuple(subset))\n                return\n\n            subset.append(nums[i])\n            backtrack(i + 1, subset)\n            subset.pop()\n            backtrack(i + 1, subset)\n\n        nums.sort()\n        backtrack(0, [])\n        return [list(s) for s in res]\n"
+    },
+    {
+      "name": "Backtracking - I",
+      "time": "O(n * 2^n)",
+      "space": "O(n) extra space; O(2^n) space for the output list",
+      "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        res = []\n        nums.sort()\n\n        def backtrack(i, subset):\n            if i == len(nums):\n                res.append(subset[::])\n                return\n\n            subset.append(nums[i])\n            backtrack(i + 1, subset)\n            subset.pop()\n\n            while i + 1 < len(nums) and nums[i] == nums[i + 1]:\n                i += 1\n            backtrack(i + 1, subset)\n\n        backtrack(0, [])\n        return res\n"
+    },
+    {
+      "name": "Backtracking - II",
+      "time": "O(n * 2^n)",
+      "space": "O(n) extra space; O(2^n) space for the output list",
+      "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        def backtrack(i, subset):\n            res.append(subset[::])\n\n            for j in range(i, len(nums)):\n                if j > i and nums[j] == nums[j - 1]:\n                    continue\n                subset.append(nums[j])\n                backtrack(j + 1, subset)\n                subset.pop()\n\n        backtrack(0, [])\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(n * 2^n)",
+      "space": "O(1) extra space; O(2^n) space for the output list",
+      "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = [[]]\n        prev_Idx = idx = 0\n\n        for i in range(len(nums)):\n            idx = prev_idx if i >= 1 and nums[i] == nums[i - 1] else 0\n            prev_idx = len(res)\n            for j in range(idx, prev_idx):\n                tmp = res[j].copy()\n                tmp.append(nums[i])\n                res.append(tmp)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,2]],"expected":[[],[1],[1,2],[1,2,2],[2],[2,2]],"hidden":false},
     {"args":[[0]],"expected":[[],[0]],"hidden":false},

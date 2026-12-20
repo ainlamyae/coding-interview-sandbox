@@ -36,6 +36,32 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        nums.sort()\n        for i in range(n):\n            if nums[i] != i:\n                return i\n        return n\n"
+    },
+    {
+      "name": "Hash Set",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        num_set = set(nums)\n        n = len(nums)\n        for i in range(n + 1):\n            if i not in num_set:\n                return i\n"
+    },
+    {
+      "name": "Bitwise XOR",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        xorr = n\n        for i in range(n):\n            xorr ^= i ^ nums[i]\n        return xorr\n"
+    },
+    {
+      "name": "Math",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        res = len(nums)\n\n        for i in range(len(nums)):\n            res += i - nums[i]\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,0,1]],"expected":2,"hidden":false},
     {"args":[[0,1]],"expected":2,"hidden":false},

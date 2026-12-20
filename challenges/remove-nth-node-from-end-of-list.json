@@ -43,6 +43,32 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(N)",
+      "space": "O(N)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        nodes = []\n        cur = head\n        while cur:\n            nodes.append(cur)\n            cur = cur.next\n\n        removeIndex = len(nodes) - n\n        if removeIndex == 0:\n            return head.next\n\n        nodes[removeIndex - 1].next = nodes[removeIndex].next\n        return head\n"
+    },
+    {
+      "name": "Iteration (Two Pass)",
+      "time": "O(N)",
+      "space": "O(1)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        N = 0\n        cur = head\n        while cur:\n            N += 1\n            cur = cur.next\n\n        removeIndex = N - n\n        if removeIndex == 0:\n            return head.next\n\n        cur = head\n        for i in range(N - 1):\n            if (i + 1) == removeIndex:\n                cur.next = cur.next.next\n                break\n            cur = cur.next\n        return head\n"
+    },
+    {
+      "name": "Recursion",
+      "time": "O(N)",
+      "space": "O(N) for recursion stack",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def rec(self, head, n):\n        if not head:\n            return None\n\n        head.next = self.rec(head.next, n)\n        n[0] -= 1\n        if n[0] == 0:\n            return head.next\n        return head\n\n    def removeNthFromEnd(self, head, n):\n        return self.rec(head, [n])\n"
+    },
+    {
+      "name": "Two Pointers",
+      "time": "O(N)",
+      "space": "O(1)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        left = dummy\n        right = head\n\n        while n > 0:\n            right = right.next\n            n -= 1\n\n        while right:\n            left = left.next\n            right = right.next\n\n        left.next = left.next.next\n        return dummy.next\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5],2],"expected":[1,2,3,5],"hidden":false},
     {"args":[[1],1],"expected":[],"hidden":false},

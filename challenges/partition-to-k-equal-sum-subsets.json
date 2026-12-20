@@ -30,6 +30,38 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(k * 2^n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        if sum(nums) % k != 0:\n            return False\n\n        nums.sort(reverse=True)\n        target = sum(nums) // k\n        used = [False] * len(nums)\n\n        def backtrack(i, k, subsetSum):\n            if k == 0:\n                return True\n            if subsetSum == target:\n                return backtrack(0, k - 1, 0)\n            for j in range(i, len(nums)):\n                if used[j] or subsetSum + nums[j] > target:\n                    continue\n                used[j] = True\n                if backtrack(j + 1, k, subsetSum + nums[j]):\n                    return True\n                used[j] = False\n            return False\n\n        return backtrack(0, k, 0)\n"
+    },
+    {
+      "name": "Backtracking (Pruning)",
+      "time": "O(k * 2^n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        total = sum(nums)\n        if total % k != 0:\n            return False\n\n        nums.sort(reverse=True)\n        target = total // k\n        used = [False] * len(nums)\n\n        def backtrack(i, k, subsetSum):\n            if k == 0:\n                return True\n            if subsetSum == target:\n                return backtrack(0, k - 1, 0)\n            for j in range(i, len(nums)):\n                if used[j] or subsetSum + nums[j] > target:\n                    continue\n                used[j] = True\n                if backtrack(j + 1, k, subsetSum + nums[j]):\n                    return True\n                used[j] = False\n\n                if subsetSum == 0: # Pruning\n                    return False\n\n            return False\n\n        return backtrack(0, k, 0)\n"
+    },
+    {
+      "name": "Backtracking (Bit Mask + Pruning)",
+      "time": "O(k * 2^n)",
+      "space": "O(1) or O(n) space depending on the sorting algorithm; O(n) for the recursion stack",
+      "code": "class Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        total = sum(nums)\n        if total % k != 0:\n            return False\n\n        nums.sort(reverse=True)\n        target = total // k\n        n = len(nums)\n\n        def backtrack(i, k, subsetSum, mask):\n            if k == 0:\n                return True\n            if subsetSum == target:\n                return backtrack(0, k - 1, 0, mask)\n            for j in range(i, n):\n                if (mask & (1 << j)) == 0 or subsetSum + nums[j] > target:\n                    continue\n                if backtrack(j + 1, k, subsetSum + nums[j], mask ^ (1 << j)):\n                    return True\n                if subsetSum == 0:\n                    return False\n            return False\n\n        return backtrack(0, k, 0, (1 << n) - 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down) + Bit Mask",
+      "time": "O(n * 2^n)",
+      "space": "O(2^n)",
+      "code": "class Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        total = sum(nums)\n        if total % k != 0:\n            return False\n\n        nums.sort(reverse=True)\n        target = total // k\n        n = len(nums)\n        dp = [None] * (1 << n)\n\n        def backtrack(i, k, subsetSum, mask):\n            if dp[mask] != None:\n                return dp[mask]\n            if k == 0:\n                dp[mask] = True\n                return True\n            if subsetSum == target:\n                dp[mask] = backtrack(0, k - 1, 0, mask)\n                return dp[mask]\n\n            for j in range(i, n):\n                if (mask & (1 << j)) == 0 or subsetSum + nums[j] > target:\n                    continue\n                if backtrack(j + 1, k, subsetSum + nums[j], mask ^ (1 << j)):\n                    dp[mask] = True\n                    return True\n                if subsetSum == 0:\n                    dp[mask] = False\n                    return dp[mask]\n            dp[mask] = False\n            return False\n\n        return backtrack(0, k, 0, (1 << n) - 1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up) + Bit Mask",
+      "time": "O(n * 2^n)",
+      "space": "O(2^n)",
+      "code": "class Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        total = sum(nums)\n        if total % k != 0:\n            return False\n\n        target = total // k\n        n = len(nums)\n        N = 1 << n\n        dp = [0] + [-1] * (N - 1)\n\n        for mask in range(N):\n            if dp[mask] == -1:\n                continue\n            for i in range(n):\n                if (mask & (1 << i)) == 0 and dp[mask] + nums[i] <= target:\n                    dp[mask | (1 << i)] = (dp[mask] + nums[i]) % target\n\n        return dp[N - 1] == 0\n"
+    }
+  ],
   "testcases": [
     {"args":[[4,3,2,3,5,2,1],4],"expected":true,"hidden":false},
     {"args":[[1,2,3,4],3],"expected":false,"hidden":false},

@@ -33,6 +33,34 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n^t)",
+      "space": "O(t)",
+      "note": "may exceed the time and recursion limits",
+      "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        nums.sort()\n\n        def dfs(total):\n            if total == 0:\n                return 1\n\n            res = 0\n            for i in range(len(nums)):\n                if total < nums[i]:\n                    break\n                res += dfs(total - nums[i])\n            return res\n\n        return dfs(target)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n * t)",
+      "space": "O(t)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        nums.sort()\n        memo = { 0 : 1 }\n\n        def dfs(total):\n            if total in memo:\n                return memo[total]\n\n            res = 0\n            for num in nums:\n                if total < num:\n                    break\n                res += dfs(total - num)\n            memo[total] = res\n            return res\n\n        return dfs(target)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up) - I",
+      "time": "O(n * t)",
+      "space": "O(t)",
+      "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        dp = { 0 : 1 }\n\n        for total in range(1, target + 1):\n            dp[total] = 0\n            for num in nums:\n                dp[total] += dp.get(total - num, 0)\n\n        return dp[target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up) - II",
+      "time": "O(n * t)",
+      "space": "O(t)",
+      "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        nums.sort()\n        dp = defaultdict(int)\n        dp[target] = 1\n        for total in range(target, 0, -1):\n            for num in nums:\n                if total < num:\n                    break\n                dp[total - num] += dp[total]\n        return dp[0]\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3],4],"expected":7,"hidden":false},
     {"args":[[9],3],"expected":0,"hidden":false},

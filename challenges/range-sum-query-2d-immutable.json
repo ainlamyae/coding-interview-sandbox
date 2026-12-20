@@ -36,6 +36,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass NumMatrix:\n\n    def __init__(self, matrix: List[List[int]]):\n        pass\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        pass\n\n\n# Your NumMatrix object will be instantiated and called as such:\n# obj = NumMatrix(matrix)\n# param_1 = obj.sumRegion(row1,col1,row2,col2)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(m * n) for each query",
+      "space": "O(1)",
+      "code": "class NumMatrix:\n\n    def __init__(self, matrix: list[list[int]]):\n        self.matrix = matrix\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        res = 0\n        for r in range(row1, row2 + 1):\n            for c in range(col1, col2 + 1):\n                res += self.matrix[r][c]\n        return res\n"
+    },
+    {
+      "name": "One Dimensional Prefix Sum",
+      "time": "O(m)",
+      "space": "O(m * n)",
+      "code": "class NumMatrix:\n\n    def __init__(self, matrix: list[list[int]]):\n        self.prefixSum = [[0] * len(matrix[0]) for _ in range(len(matrix))]\n\n        for row in range(len(matrix)):\n            self.prefixSum[row][0] = matrix[row][0]\n            for col in range(1, len(matrix[0])):\n                self.prefixSum[row][col] = self.prefixSum[row][col - 1] + matrix[row][col]\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        res = 0\n        for row in range(row1, row2 + 1):\n            if col1 > 0:\n                res += self.prefixSum[row][col2] - self.prefixSum[row][col1 - 1]\n            else:\n                res += self.prefixSum[row][col2]\n        return res\n"
+    },
+    {
+      "name": "Two Dimensional Prefix Sum",
+      "time": "O(1) for each query",
+      "space": "O(m * n)",
+      "code": "class NumMatrix:\n\n    def __init__(self, matrix: list[list[int]]):\n        ROWS, COLS = len(matrix), len(matrix[0])\n        self.sumMat = [[0] * (COLS + 1) for _ in range(ROWS + 1)]\n\n        for r in range(ROWS):\n            prefix = 0\n            for c in range(COLS):\n                prefix += matrix[r][c]\n                above = self.sumMat[r][c + 1]\n                self.sumMat[r + 1][c + 1] = prefix + above\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        row1, col1, row2, col2 = row1 + 1, col1 + 1, row2 + 1, col2 + 1\n        bottomRight = self.sumMat[row2][col2]\n        above = self.sumMat[row1 - 1][col2]\n        left = self.sumMat[row2][col1 - 1]\n        topLeft = self.sumMat[row1 - 1][col1 - 1]\n        return bottomRight - above - left + topLeft\n"
+    }
+  ],
   "testcases": [
     {"args":[["NumMatrix","sumRegion","sumRegion","sumRegion"],[[[[3,0,1,4,2],[5,6,3,2,1],[1,2,0,1,5],[4,1,0,1,7],[1,0,3,0,5]]],[2,1,4,3],[1,1,2,2],[1,2,2,4]]],"expected":[null,8,11,12],"hidden":false},
     {"args":[["NumMatrix","sumRegion","sumRegion","sumRegion"],[[[[-1,2,-3],[4,-5,6]]],[0,0,1,2],[1,1,1,1],[0,1,1,2]]],"expected":[null,3,-5,0],"hidden":false},

@@ -31,6 +31,20 @@
   ],
   "starterCode": "class Trie:\n\n    def __init__(self):\n        pass\n\n    def insert(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n    def startsWith(self, prefix: str) -> bool:\n        pass\n\n\n# Your Trie object will be instantiated and called as such:\n# obj = Trie()\n# obj.insert(word)\n# param_2 = obj.search(word)\n# param_3 = obj.startsWith(prefix)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Prefix Tree (Array)",
+      "time": "O(n) for each function call",
+      "space": "O(t)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = [None] * 26\n        self.endOfWord = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                cur.children[i] = TrieNode()\n            cur = cur.children[i]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for c in word:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                return False\n            cur = cur.children[i]\n        return cur.endOfWord\n\n    def startsWith(self, prefix: str) -> bool:\n        cur = self.root\n        for c in prefix:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                return False\n            cur = cur.children[i]\n        return True\n"
+    },
+    {
+      "name": "Prefix Tree (Hash Map)",
+      "time": "O(n) for each function call",
+      "space": "O(t)",
+      "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.endOfWord = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                cur.children[c] = TrieNode()\n            cur = cur.children[c]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                return False\n            cur = cur.children[c]\n        return cur.endOfWord\n\n    def startsWith(self, prefix: str) -> bool:\n        cur = self.root\n        for c in prefix:\n            if c not in cur.children:\n                return False\n            cur = cur.children[c]\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[["Trie","insert","search","search","startsWith","insert","search"],[[],["apple"],["apple"],["app"],["app"],["app"],["app"]]],"expected":[null,null,true,false,true,null,true],"hidden":false},
     {"args":[["Trie","insert","insert","search","startsWith","search","startsWith","search","startsWith"],[[],["car"],["card"],["ca"],["ca"],["card"],["cart"],["cards"],["card"]]],"expected":[null,null,null,false,true,true,false,false,true],"hidden":false},

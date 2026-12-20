@@ -35,6 +35,27 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def rob(self, root: Optional[TreeNode]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def rob(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        res = root.val\n        if root.left:\n            res += self.rob(root.left.left) + self.rob(root.left.right)\n        if root.right:\n            res += self.rob(root.right.left) + self.rob(root.right.right)\n\n        res = max(res, self.rob(root.left) + self.rob(root.right))\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming (Memoization)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def rob(self, root: Optional[TreeNode]) -> int:\n        cache = { None : 0 }\n\n        def dfs(root):\n            if root in cache:\n                return cache[root]\n\n            cache[root] = root.val\n            if root.left:\n                cache[root] += dfs(root.left.left) + dfs(root.left.right)\n            if root.right:\n                cache[root] += dfs(root.right.left) + dfs(root.right.right)\n\n            cache[root] = max(cache[root], dfs(root.left) + dfs(root.right))\n            return cache[root]\n\n        return dfs(root)\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def rob(self, root: TreeNode) -> int:\n        def dfs(root):\n            if not root:\n                return [0, 0]\n\n            leftPair = dfs(root.left)\n            rightPair = dfs(root.right)\n\n            withRoot = root.val + leftPair[1] + rightPair[1]\n            withoutRoot = max(leftPair) + max(rightPair)\n\n            return [withRoot, withoutRoot]\n\n        return max(dfs(root))\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,2,3,null,3,null,1]],"expected":7,"hidden":false},
     {"args":[[3,4,5,1,3,null,1]],"expected":9,"hidden":false},

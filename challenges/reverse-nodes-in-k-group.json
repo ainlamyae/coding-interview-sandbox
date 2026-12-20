@@ -39,6 +39,21 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n)",
+      "space": "O(n/k)",
+      "note": "may exceed the recursion limit",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        cur = head\n        group = 0\n        while cur and group < k:\n            cur = cur.next\n            group += 1\n\n        if group == k:\n            cur = self.reverseKGroup(cur, k)\n            while group > 0:\n                tmp = head.next\n                head.next = cur\n                cur = head\n                head = tmp\n                group -= 1\n            head = cur\n        return head\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        groupPrev = dummy\n\n        while True:\n            kth = self.getKth(groupPrev, k)\n            if not kth:\n                break\n            groupNext = kth.next\n\n            prev, curr = kth.next, groupPrev.next\n            while curr != groupNext:\n                tmp = curr.next\n                curr.next = prev\n                prev = curr\n                curr = tmp\n\n            tmp = groupPrev.next\n            groupPrev.next = kth\n            groupPrev = tmp\n        return dummy.next\n\n    def getKth(self, curr, k):\n        while curr and k > 0:\n            curr = curr.next\n            k -= 1\n        return curr\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5],2],"expected":[2,1,4,3,5],"hidden":false},
     {"args":[[1,2,3,4,5],3],"expected":[3,2,1,4,5],"hidden":false},

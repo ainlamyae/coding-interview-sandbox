@@ -36,6 +36,34 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minimumEffortPath(self, heights: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Dijkstra's Algorithm",
+      "time": "O(m * n * log (m * n))",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def minimumEffortPath(self, heights: List[List[int]]) -> int:\n        ROWS, COLS = len(heights), len(heights[0])\n        minHeap = [[0, 0, 0]]  # [diff, row, col]\n        visit = set()\n        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]\n\n        while minHeap:\n            diff, r, c = heapq.heappop(minHeap)\n\n            if (r, c) in visit:\n                continue\n\n            visit.add((r, c))\n\n            if (r, c) == (ROWS - 1, COLS - 1):\n                return diff\n\n            for dr, dc in directions:\n                newR, newC = r + dr, c + dc\n                if (\n                    newR < 0 or newC < 0 or\n                    newR >= ROWS or newC >= COLS or\n                    (newR, newC) in visit\n                ):\n                    continue\n\n                newDiff = max(diff, abs(heights[r][c] - heights[newR][newC]))\n                heapq.heappush(minHeap, [newDiff, newR, newC])\n\n        return 0\n"
+    },
+    {
+      "name": "Binary Search + DFS",
+      "time": "O(m * n * log (m * n))",
+      "space": "O(m * n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def minimumEffortPath(self, heights: List[List[int]]) -> int:\n        ROWS, COLS = len(heights), len(heights[0])\n        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]\n\n        def dfs(r, c, limit, visited):\n            if r == ROWS - 1 and c == COLS - 1:\n                return True\n\n            visited.add((r, c))\n            for dr, dc in directions:\n                newR, newC = r + dr, c + dc\n                if (newR < 0 or newC < 0 or\n                    newR >= ROWS or newC >= COLS or\n                    (newR, newC) in visited or\n                    abs(heights[newR][newC] - heights[r][c]) > limit):\n                    continue\n\n                if dfs(newR, newC, limit, visited):\n                    return True\n            return False\n\n        l, r = 0, 1000000\n        res = r\n\n        while l <= r:\n            mid = (l + r) // 2\n            if dfs(0, 0, mid, set()):\n                res = mid\n                r = mid - 1\n            else:\n                l = mid + 1\n\n        return res\n"
+    },
+    {
+      "name": "Kruskal's Algorithm",
+      "time": "O(m * n * log (m * n))",
+      "space": "O(m * n)",
+      "code": "class DSU:\n    def __init__(self, n):\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        if self.Size[pu] < self.Size[pv]:\n            pu, pv = pv, pu\n        self.Size[pu] += self.Size[pv]\n        self.Parent[pv] = pu\n        return True\n\n\nclass Solution:\n    def minimumEffortPath(self, heights: List[List[int]]) -> int:\n        ROWS, COLS = len(heights), len(heights[0])\n        edges = []\n        for r in range(ROWS):\n            for c in range(COLS):\n                if r + 1 < ROWS:\n                    edges.append((abs(heights[r][c] - heights[r + 1][c]), r * COLS + c, (r + 1) * COLS + c))\n                if c + 1 < COLS:\n                    edges.append((abs(heights[r][c] - heights[r][c + 1]), r * COLS + c, r * COLS + c + 1))\n\n        edges.sort()\n        dsu = DSU(ROWS * COLS)\n        for weight, u, v in edges:\n            dsu.union(u, v)\n            if dsu.find(0) == dsu.find(ROWS * COLS - 1):\n                return weight\n        return 0\n"
+    },
+    {
+      "name": "Shortest Path Faster Algorithm",
+      "time": "O(m * n) time in average case; O(m^2 * n^2) time in worst case",
+      "space": "O(m * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def minimumEffortPath(self, heights: List[List[int]]) -> int:\n        ROWS, COLS = len(heights), len(heights[0])\n        dist = [float('inf')] * (ROWS * COLS)\n        dist[0] = 0\n        in_queue = [False] * (ROWS * COLS)\n\n        def index(r, c):\n            return r * COLS + c\n\n        queue = deque([0])\n        in_queue[0] = True\n        directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]\n\n        while queue:\n            u = queue.popleft()\n            in_queue[u] = False\n            r, c = divmod(u, COLS)\n\n            for dr, dc in directions:\n                newR, newC = r + dr, c + dc\n                if 0 <= newR < ROWS and 0 <= newC < COLS:\n                    v = index(newR, newC)\n                    weight = abs(heights[r][c] - heights[newR][newC])\n                    new_dist = max(dist[u], weight)\n                    if new_dist < dist[v]:\n                        dist[v] = new_dist\n                        if not in_queue[v]:\n                            queue.append(v)\n                            in_queue[v] = True\n\n        return dist[ROWS * COLS - 1]\n"
+    }
+  ],
   "testcases": [
     {"args":[[[1,2,2],[3,8,2],[5,3,5]]],"expected":2,"hidden":false},
     {"args":[[[1,2,3],[3,8,4],[5,3,5]]],"expected":1,"hidden":false},

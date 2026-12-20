@@ -26,6 +26,32 @@
   ],
   "starterCode": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Backtracking",
+      "time": "O(n!)",
+      "space": "O(n^2)",
+      "code": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        res = 0\n        board = [[\".\"] * n for i in range(n)]\n\n        def backtrack(r):\n            nonlocal res\n            if r == n:\n                res += 1\n                return\n            for c in range(n):\n                if self.isSafe(r, c, board):\n                    board[r][c] = \"Q\"\n                    backtrack(r + 1)\n                    board[r][c] = \".\"\n\n        backtrack(0)\n        return res\n\n    def isSafe(self, r: int, c: int, board):\n        row = r - 1\n        while row >= 0:\n            if board[row][c] == \"Q\":\n                return False\n            row -= 1\n\n        row, col = r - 1, c - 1\n        while row >= 0 and col >= 0:\n            if board[row][col] == \"Q\":\n                return False\n            row -= 1\n            col -= 1\n\n        row, col = r - 1, c + 1\n        while row >= 0 and col < len(board):\n            if board[row][col] == \"Q\":\n                return False\n            row -= 1\n            col += 1\n        return True\n"
+    },
+    {
+      "name": "Backtracking (Hash Set)",
+      "time": "O(n!)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        col = set()\n        posDiag = set()\n        negDiag = set()\n\n        res = 0\n        def backtrack(r):\n            nonlocal res\n            if r == n:\n                res += 1\n                return\n\n            for c in range(n):\n                if c in col or (r + c) in posDiag or (r - c) in negDiag:\n                    continue\n\n                col.add(c)\n                posDiag.add(r + c)\n                negDiag.add(r - c)\n\n                backtrack(r + 1)\n\n                col.remove(c)\n                posDiag.remove(r + c)\n                negDiag.remove(r - c)\n\n        backtrack(0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Boolean Array)",
+      "time": "O(n!)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        col = [False] * n\n        posDiag = [False] * (n * 2)\n        negDiag = [False] * (n * 2)\n        res = 0\n\n        def backtrack(r):\n            nonlocal res\n            if r == n:\n                res += 1\n                return\n            for c in range(n):\n                if col[c] or posDiag[r + c] or negDiag[r - c + n]:\n                    continue\n                col[c] = True\n                posDiag[r + c] = True\n                negDiag[r - c + n] = True\n\n                backtrack(r + 1)\n\n                col[c] = False\n                posDiag[r + c] = False\n                negDiag[r - c + n] = False\n\n        backtrack(0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Bit Mask)",
+      "time": "O(n!)",
+      "space": "O(n) for recursion stack",
+      "code": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        col = 0\n        posDiag = 0\n        negDiag = 0\n        res = 0\n\n        def backtrack(r):\n            nonlocal col, posDiag, negDiag, res\n            if r == n:\n                res += 1\n                return\n            for c in range(n):\n                if ((col & (1 << c)) or (posDiag & (1 << (r + c)))\n                    or (negDiag & (1 << (r - c + n)))):\n                    continue\n                col ^= (1 << c)\n                posDiag ^= (1 << (r + c))\n                negDiag ^= (1 << (r - c + n))\n\n                backtrack(r + 1)\n\n                col ^= (1 << c)\n                posDiag ^= (1 << (r + c))\n                negDiag ^= (1 << (r - c + n))\n\n        backtrack(0)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args": [4], "expected": 2, "hidden": false},
     {"args": [1], "expected": 1, "hidden": false},

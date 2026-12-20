@@ -36,6 +36,14 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def insertGreatestCommonDivisors(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Simulation",
+      "time": "O(n * log (min(a, b)))",
+      "space": "O(n) space for the gcd ListNodes; O(1) extra space",
+      "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def insertGreatestCommonDivisors(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        def gcd(a, b):\n            while b > 0:\n                a, b = b, a % b\n            return a\n\n        cur = head\n        while cur.next:\n            n1, n2 = cur.val, cur.next.val\n            cur.next = ListNode(gcd(n1, n2), cur.next)\n            cur = cur.next.next\n\n        return head\n"
+    }
+  ],
   "testcases": [
     {"args":[[18,6,10,3]],"expected":[18,6,6,2,10,1,3],"hidden":false},
     {"args":[[7]],"expected":[7],"hidden":false},

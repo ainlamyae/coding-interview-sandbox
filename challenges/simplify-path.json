@@ -24,6 +24,20 @@
   "params": ["path"],
   "starterCode": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Stack - I",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        stack = []\n        cur = []\n\n        for c in path + \"/\":\n            if c == \"/\":\n                name = \"\".join(cur)\n                if name == \"..\":\n                    if stack:\n                        stack.pop()\n                elif name != \"\" and name != \".\":\n                    stack.append(name)\n                cur.clear()\n            else:\n                cur.append(c)\n\n        return \"/\" + \"/\".join(stack)\n"
+    },
+    {
+      "name": "Stack - II",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        stack = []\n        paths = path.split(\"/\")\n\n        for cur in paths:\n            if cur == \"..\":\n                if stack:\n                    stack.pop()\n            elif cur != \"\" and cur != \".\":\n                stack.append(cur)\n\n        return \"/\" + \"/\".join(stack)\n"
+    }
+  ],
   "testcases": [
     {"args": ["/home/"], "expected": "/home", "hidden": false},
     {"args": ["/home//foo/"], "expected": "/home/foo", "hidden": false},

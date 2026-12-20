@@ -31,6 +31,45 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        n = len(nums)\n        for num in nums:\n            count = sum(1 for i in nums if i == num)\n            if count > n // 2:\n                return num\n"
+    },
+    {
+      "name": "Hash Map",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        count = defaultdict(int)\n        res = maxCount = 0\n\n        for num in nums:\n            count[num] += 1\n            if maxCount < count[num]:\n                res = num\n                maxCount = count[num]\n        return res\n"
+    },
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        nums.sort()\n        return nums[len(nums) // 2]\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(n * 32)",
+      "space": "O(32)",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        n = len(nums)\n        bit = [0] * 32\n        for num in nums:\n            for i in range(32):\n                bit[i] += ((num >> i) & 1)\n\n        res = 0\n        for i in range(32):\n            if bit[i] > (n // 2):\n                if i == 31:\n                    res -= (1 << i)\n                else:\n                    res |= (1 << i)\n        return res\n"
+    },
+    {
+      "name": "Boyer-Moore Voting Algorithm",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def majorityElement(self, nums):\n        res = count = 0\n\n        for num in nums:\n            if count == 0:\n                res = num\n            count += (1 if num == res else -1)\n        return res\n"
+    },
+    {
+      "name": "Randomization",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "import random\n\n\nclass Solution:\n    def majorityElement(self, nums):\n        n = len(nums)\n        while True:\n            candidate = random.choice(nums)\n            if nums.count(candidate) > n // 2:\n                return candidate\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,2,3]],"expected":3,"hidden":false},
     {"args":[[2,2,1,1,1,2,2]],"expected":2,"hidden":false},

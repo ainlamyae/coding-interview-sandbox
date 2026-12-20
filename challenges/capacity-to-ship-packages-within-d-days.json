@@ -35,6 +35,21 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Linear Search",
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        res = max(weights)\n        while True:\n            ships = 1\n            cap = res\n            for w in weights:\n                if cap - w < 0:\n                    ships += 1\n                    cap = res\n                cap -= w\n\n            if ships <= days:\n                return res\n\n            res += 1\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        l, r = max(weights), sum(weights)\n        res = r\n\n        def canShip(cap):\n            ships, currCap = 1, cap\n            for w in weights:\n                if currCap - w < 0:\n                    ships += 1\n                    if ships > days:\n                        return False\n                    currCap = cap\n\n                currCap -= w\n            return True\n\n        while l <= r:\n            cap = (l + r) // 2\n            if canShip(cap):\n                res = min(res, cap)\n                r = cap - 1\n            else:\n                l = cap + 1\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,4,5,6,7,8,9,10],5],"expected":15,"hidden":false},
     {"args":[[3,2,2,4,1,4],3],"expected":6,"hidden":false},

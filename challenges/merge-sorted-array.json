@@ -42,6 +42,32 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums1 in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O((m + n) log (m + n))",
+      "space": "O(1) or O(m + n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums1 in-place instead.\n        \"\"\"\n        nums1[m:] = nums2[:n]\n        nums1.sort()\n"
+    },
+    {
+      "name": "Three Pointers With Extra Space",
+      "time": "O(m + n)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums1 in-place instead.\n        \"\"\"\n        nums1_copy = nums1[:m]\n        idx = 0\n        i = j = 0\n        while idx < m + n:\n            if j >= n or (i < m and nums1_copy[i] <= nums2[j]):\n                nums1[idx] = nums1_copy[i]\n                i += 1\n            else:\n                nums1[idx] = nums2[j]\n                j += 1\n            idx += 1\n"
+    },
+    {
+      "name": "Three Pointers Without Extra Space - I",
+      "time": "O(m + n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums1 in-place instead.\n        \"\"\"\n        last = m + n - 1\n\n        # Merge in reverse order\n        while m > 0 and n > 0:\n            if nums1[m - 1] > nums2[n - 1]:\n                nums1[last] = nums1[m - 1]\n                m -= 1\n            else:\n                nums1[last] = nums2[n - 1]\n                n -= 1\n            last -= 1\n\n        # Fill nums1 with leftover nums2 elements\n        while n > 0:\n            nums1[last] = nums2[n - 1]\n            n -= 1\n            last -= 1\n"
+    },
+    {
+      "name": "Three Pointers Without Extra Space - II",
+      "time": "O(m + n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums1 in-place instead.\n        \"\"\"\n        last = m + n - 1\n        i, j = m - 1, n - 1\n\n        while j >= 0:\n            if i >= 0 and nums1[i] > nums2[j]:\n                nums1[last] = nums1[i]\n                i -= 1\n            else:\n                nums1[last] = nums2[j]\n                j -= 1\n\n            last -= 1\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,0,0,0],3,[2,5,6],3],"expected":[1,2,2,3,5,6],"hidden":false},
     {"args":[[1],1,[],0],"expected":[1],"hidden":false},

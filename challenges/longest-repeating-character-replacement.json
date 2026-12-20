@@ -31,6 +31,27 @@
   ],
   "starterCode": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(m)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        res = 0\n        for i in range(len(s)):\n            count, maxf = {}, 0\n            for j in range(i, len(s)):\n                count[s[j]] = 1 + count.get(s[j], 0)\n                maxf = max(maxf, count[s[j]])\n                if (j - i + 1) - maxf <= k:\n                    res = max(res, j - i + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "time": "O(m * n)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        res = 0\n        charSet = set(s)\n\n        for c in charSet:\n            count = l = 0\n            for r in range(len(s)):\n                if s[r] == c:\n                    count += 1\n\n                while (r - l + 1) - count > k:\n                    if s[l] == c:\n                        count -= 1\n                    l += 1\n\n                res = max(res, r - l + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window (Optimal)",
+      "time": "O(n)",
+      "space": "O(m)",
+      "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        count = {}\n        res = 0\n\n        l = 0\n        maxf = 0\n        for r in range(len(s)):\n            count[s[r]] = 1 + count.get(s[r], 0)\n            maxf = max(maxf, count[s[r]])\n\n            while (r - l + 1) - maxf > k:\n                count[s[l]] -= 1\n                l += 1\n            res = max(res, r - l + 1)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":["ABAB",2],"expected":4,"hidden":false},
     {"args":["AABABBA",1],"expected":4,"hidden":false},

@@ -31,6 +31,48 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n * 2^n)",
+      "space": "O(n) for recursion stack",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n\n        def dfs(i, m):\n            if i == n:\n                return 0 if m == 0 else float(\"inf\")\n            if m == 0:\n                return float(\"inf\")\n\n            res = float(\"inf\")\n            curSum = 0\n            for j in range(i, n - m + 1):\n                curSum += nums[j]\n                res = min(res, max(curSum, dfs(j + 1, m - 1)))\n\n            return res\n\n        return dfs(0, k)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(k * n^2)",
+      "space": "O(k * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        dp = [[-1] * (k + 1) for _ in range(n)]\n\n        def dfs(i, m):\n            if i == n:\n                return 0 if m == 0 else float(\"inf\")\n            if m == 0:\n                return float(\"inf\")\n            if dp[i][m] != -1:\n                return dp[i][m]\n\n            res = float(\"inf\")\n            curSum = 0\n            for j in range(i, n - m + 1):\n                curSum += nums[j]\n                res = min(res, max(curSum, dfs(j + 1, m - 1)))\n\n            dp[i][m] = res\n            return res\n\n        return dfs(0, k)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(k * n^2)",
+      "space": "O(k * n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        dp = [[float(\"inf\")] * (k + 1) for _ in range(n + 1)]\n        dp[n][0] = 0\n\n        for m in range(1, k + 1):\n            for i in range(n - 1, -1, -1):\n                curSum = 0\n                for j in range(i, n - m + 1):\n                    curSum += nums[j]\n                    dp[i][m] = min(dp[i][m], max(curSum, dp[j + 1][m - 1]))\n\n        return dp[0][k]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(k * n^2)",
+      "space": "O(n)",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        dp = [float(\"inf\")] * (n + 1)\n        dp[n] = 0\n\n        for m in range(1, k + 1):\n            nextDp = [float(\"inf\")] * (n + 1)\n            for i in range(n - 1, -1, -1):\n                curSum = 0\n                for j in range(i, n - m + 1):\n                    curSum += nums[j]\n                    nextDp[i] = min(nextDp[i], max(curSum, dp[j + 1]))\n            dp = nextDp\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Binary Search",
+      "time": "O(n log s)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        def canSplit(largest):\n            subarray = 1\n            curSum = 0\n            for num in nums:\n                curSum += num\n                if curSum > largest:\n                    subarray += 1\n                    if subarray > k:\n                        return False\n                    curSum = num\n            return True\n\n        l, r = max(nums), sum(nums)\n        res = r\n        while l <= r:\n            mid = l + (r - l) // 2\n            if canSplit(mid):\n                res = mid\n                r = mid - 1\n            else:\n                l = mid + 1\n        return res\n"
+    },
+    {
+      "name": "Binary Search + Prefix Sum",
+      "time": "O(n + (k * log n * log s))",
+      "space": "O(n)",
+      "code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        prefix = [0] * (n + 1)\n        for i in range(n):\n            prefix[i + 1] = prefix[i] + nums[i]\n\n        def canSplit(largest):\n            subarrays = 0\n            i = 0\n            while i < n:\n                l, r = i + 1, n\n                while l <= r:\n                    mid = l + (r - l) // 2\n                    if prefix[mid] - prefix[i] <= largest:\n                        l = mid + 1\n                    else:\n                        r = mid - 1\n                subarrays += 1\n                i = r\n                if subarrays > k:\n                    return False\n            return True\n\n        l, r = max(nums), sum(nums)\n        res = r\n        while l <= r:\n            mid = l + (r - l) // 2\n            if canSplit(mid):\n                res = mid\n                r = mid - 1\n            else:\n                l = mid + 1\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[7,2,5,10,8],2],"expected":18,"hidden":false},
     {"args":[[1,2,3,4,5],2],"expected":9,"hidden":false},

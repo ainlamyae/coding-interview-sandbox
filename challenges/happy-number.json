@@ -29,6 +29,26 @@
   ],
   "starterCode": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Hash Set",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        visit = set()\n\n        while n not in visit:\n            visit.add(n)\n            n = self.sumOfSquares(n)\n            if n == 1:\n                return True\n        return False\n\n    def sumOfSquares(self, n: int) -> int:\n        output = 0\n\n        while n:\n            digit = n % 10\n            digit = digit ** 2\n            output += digit\n            n = n // 10\n        return output\n"
+    },
+    {
+      "name": "Fast And Slow Pointers - I",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        slow, fast = n, self.sumOfSquares(n)\n\n        while slow != fast:\n            fast = self.sumOfSquares(fast)\n            fast = self.sumOfSquares(fast)\n            slow = self.sumOfSquares(slow)\n        return True if fast == 1 else False\n\n    def sumOfSquares(self, n: int) -> int:\n        output = 0\n\n        while n:\n            digit = n % 10\n            digit = digit ** 2\n            output += digit\n            n = n // 10\n        return output\n"
+    },
+    {
+      "name": "Fast And Slow Pointers - II",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        slow, fast = n, self.sumOfSquares(n)\n        power = lam = 1\n\n        while slow != fast:\n            if power == lam:\n                slow = fast\n                power *= 2\n                lam = 0\n            fast = self.sumOfSquares(fast)\n            lam += 1\n        return True if fast == 1 else False\n\n    def sumOfSquares(self, n: int) -> int:\n        output = 0\n\n        while n:\n            digit = n % 10\n            digit = digit ** 2\n            output += digit\n            n = n // 10\n        return output\n"
+    }
+  ],
   "testcases": [
     {"args":[19],"expected":true,"hidden":false},
     {"args":[2],"expected":false,"hidden":false},

@@ -30,6 +30,20 @@
   ],
   "starterCode": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Multiplication & Addition",
+      "time": "O(min(m, n) * (m + n))",
+      "space": "O(m + n)",
+      "code": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        if num1 == \"0\" or num2 == \"0\":\n            return \"0\"\n\n        if len(num1) < len(num2):\n            return self.multiply(num2, num1)\n\n        res, zero = \"\", 0\n        for i in range(len(num2) - 1, -1, -1):\n            cur = self.mul(num1, num2[i], zero)\n            res = self.add(res, cur)\n            zero += 1\n\n        return res\n\n    def mul(self, s: str, d: str, zero: int) -> str:\n        i, carry = len(s) - 1, 0\n        d = int(d)\n        cur = []\n\n        while i >= 0 or carry:\n            n = int(s[i]) if i >= 0 else 0\n            prod = n * d + carry\n            cur.append(str(prod % 10))\n            carry = prod // 10\n            i -= 1\n\n        return ''.join(cur[::-1]) + '0' * zero\n\n    def add(self, num1: str, num2: str) -> str:\n        i, j, carry = len(num1) - 1, len(num2) - 1, 0\n        res = []\n\n        while i >= 0 or j >= 0 or carry:\n            n1 = int(num1[i]) if i >= 0 else 0\n            n2 = int(num2[j]) if j >= 0 else 0\n            total = n1 + n2 + carry\n            res.append(str(total % 10))\n            carry = total // 10\n            i -= 1\n            j -= 1\n\n        return ''.join(res[::-1])\n"
+    },
+    {
+      "name": "Multiplication",
+      "time": "O(m * n)",
+      "space": "O(m + n)",
+      "code": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        if \"0\" in [num1, num2]:\n            return \"0\"\n\n        res = [0] * (len(num1) + len(num2))\n        num1, num2 = num1[::-1], num2[::-1]\n        for i1 in range(len(num1)):\n            for i2 in range(len(num2)):\n                digit = int(num1[i1]) * int(num2[i2])\n                res[i1 + i2] += digit\n                res[i1 + i2 + 1] += res[i1 + i2] // 10\n                res[i1 + i2] = res[i1 + i2] % 10\n\n        res, beg = res[::-1], 0\n        while beg < len(res) and res[beg] == 0:\n            beg += 1\n        res = map(str, res[beg:])\n        return \"\".join(res)\n"
+    }
+  ],
   "testcases": [
     {"args":["2","3"],"expected":"6","hidden":false},
     {"args":["123","456"],"expected":"56088","hidden":false},

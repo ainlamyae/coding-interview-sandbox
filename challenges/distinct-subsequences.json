@@ -30,6 +30,40 @@
   ],
   "starterCode": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^m)",
+      "space": "O(m)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        if len(t) > len(s):\n            return 0\n\n        def dfs(i, j):\n            if j == len(t):\n                return 1\n            if i == len(s):\n                return 0\n\n            res = dfs(i + 1, j)\n            if s[i] == t[j]:\n                res += dfs(i + 1, j + 1)\n            return res\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        if len(t) > len(s):\n            return 0\n\n        dp = {}\n        def dfs(i, j):\n            if j == len(t):\n                return 1\n            if i == len(s):\n                return 0\n            if (i, j) in dp:\n                return dp[(i, j)]\n\n            res = dfs(i + 1, j)\n            if s[i] == t[j]:\n                res += dfs(i + 1, j + 1)\n            dp[(i, j)] = res\n            return res\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        m, n = len(s), len(t)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n        for i in range(m + 1):\n            dp[i][n] = 1\n\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                dp[i][j] = dp[i + 1][j]\n                if s[i] == t[j]:\n                    dp[i][j] += dp[i + 1][j + 1]\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        m, n = len(s), len(t)\n        dp = [0] * (n + 1)\n        nextDp = [0] * (n + 1)\n\n        dp[n] = nextDp[n] = 1\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                nextDp[j] = dp[j]\n                if s[i] == t[j]:\n                    nextDp[j] += dp[j + 1]\n            dp = nextDp[:]\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        m, n = len(s), len(t)\n        dp = [0] * (n + 1)\n\n        dp[n] = 1\n        for i in range(m - 1, -1, -1):\n            prev = 1\n            for j in range(n - 1, -1, -1):\n                res = dp[j]\n                if s[i] == t[j]:\n                    res += prev\n\n                prev = dp[j]\n                dp[j] = res\n\n        return dp[0]\n"
+    }
+  ],
   "testcases": [
     {"args":["rabbbit", "rabbit"],"expected":3,"hidden":false},
     {"args":["babgbag", "bag"],"expected":5,"hidden":false},

@@ -35,6 +35,27 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1) extra space",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        n = len(nums)\n        res = nums[0]\n\n        for i in range(n):\n            cur_sum = 0\n            for j in range(i, i + n):\n                cur_sum += nums[j % n]\n                res = max(res, cur_sum)\n\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix Sums",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        n = len(nums)\n        right_max = [0] * n\n        right_max[-1] = nums[-1]\n        suffix_sum = nums[-1]\n\n        for i in range(n - 2, -1, -1):\n            suffix_sum += nums[i]\n            right_max[i] = max(right_max[i + 1], suffix_sum)\n\n        max_sum = nums[0]\n        cur_max = 0\n        prefix_sum = 0\n\n        for i in range(n):\n            cur_max = max(cur_max, 0) + nums[i]\n            max_sum = max(max_sum, cur_max)\n            prefix_sum += nums[i]\n            if i + 1 < n:\n                max_sum = max(max_sum, prefix_sum + right_max[i + 1])\n\n        return max_sum\n"
+    },
+    {
+      "name": "Kadane's Algorithm",
+      "time": "O(n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        globMax, globMin = nums[0], nums[0]\n        curMax, curMin = 0, 0\n        total = 0\n\n        for num in nums:\n            curMax = max(curMax + num, num)\n            curMin = min(curMin + num, num)\n            total += num\n            globMax = max(globMax, curMax)\n            globMin = min(globMin, curMin)\n\n        return max(globMax, total - globMin) if globMax > 0 else globMax\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,-2,3,-2]],"expected":3,"hidden":false},
     {"args":[[5,-3,5]],"expected":10,"hidden":false},

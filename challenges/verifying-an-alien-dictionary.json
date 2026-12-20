@@ -37,6 +37,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def isAlienSorted(self, words: List[str], order: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Sorting",
+      "time": "O(n * m log n)",
+      "space": "O(n * m)",
+      "code": "class Solution:\n    def isAlienSorted(self, words: List[str], order: str) -> bool:\n        order_index = {c: i for i, c in enumerate(order)}\n\n        def compare(word):\n            return [order_index[c] for c in word]\n\n        return words == sorted(words, key=compare)\n"
+    },
+    {
+      "name": "Comparing adjacent words",
+      "time": "O(n * m)",
+      "space": "O(1) since we have 26 different characters",
+      "code": "class Solution:\n    def isAlienSorted(self, words: List[str], order: str) -> bool:\n        order_index = {c: i for i, c in enumerate(order)}\n\n        for i in range(len(words) - 1):\n            w1, w2 = words[i], words[i + 1]\n\n            for j in range(len(w1)):\n                if j == len(w2):\n                    return False\n\n                if w1[j] != w2[j]:\n                    if order_index[w1[j]] > order_index[w2[j]]:\n                        return False\n                    break\n        return True\n"
+    }
+  ],
   "testcases": [
     {"args":[["hello","leetcode"],"hlabcdefgijkmnopqrstuvwxyz"],"expected":true,"hidden":false},
     {"args":[["word","world","row"],"worldabcefghijkmnpqstuvxyz"],"expected":false,"hidden":false},

@@ -32,6 +32,20 @@
   ],
   "starterCode": "class Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(log n)",
+      "space": "O(log n) for recursion stack",
+      "code": "class Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        if columnNumber == 0:\n            return \"\"\n\n        n = columnNumber - 1\n        return self.convertToTitle(n // 26) + chr(n % 26 + ord('A'))\n"
+    },
+    {
+      "name": "Iteration",
+      "time": "O(log n)",
+      "space": "O(1) extra space",
+      "code": "class Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        res = []\n        while columnNumber > 0:\n            columnNumber -= 1\n            offset = columnNumber % 26\n            res += chr(ord('A') + offset)\n            columnNumber //= 26\n\n        return ''.join(reversed(res))\n"
+    }
+  ],
   "testcases": [
     {
       "args": [

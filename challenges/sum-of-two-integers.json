@@ -26,6 +26,26 @@
   ],
   "starterCode": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        return a + b\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        carry = 0\n        res = 0\n        mask = 0xFFFFFFFF\n\n        for i in range(32):\n            a_bit = (a >> i) & 1\n            b_bit = (b >> i) & 1\n            cur_bit = a_bit ^ b_bit ^ carry\n            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit))\n            if cur_bit:\n                res |= (1 << i)\n\n        if res > 0x7FFFFFFF:\n            res = ~(res ^ mask)\n\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation (Optimal)",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        mask = 0xFFFFFFFF\n        max_int = 0x7FFFFFFF\n\n        while b != 0:\n            carry = (a & b) << 1\n            a = (a ^ b) & mask\n            b = carry & mask\n\n        return a if a <= max_int else ~(a ^ mask)\n"
+    }
+  ],
   "testcases": [
     {"args": [1, 2], "expected": 3, "hidden": false},
     {"args": [2, 3], "expected": 5, "hidden": false},

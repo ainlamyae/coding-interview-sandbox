@@ -31,6 +31,38 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursive Binary Search",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "code": "class Solution:\n    def binary_search(self, l: int, r: int, nums: List[int], target: int) -> int:\n        if l > r:\n            return -1\n        m = l + (r - l) // 2\n\n        if nums[m] == target:\n            return m\n        if nums[m] < target:\n            return self.binary_search(m + 1, r, nums, target)\n        return self.binary_search(l, m - 1, nums, target)\n\n    def search(self, nums: List[int], target: int) -> int:\n        return self.binary_search(0, len(nums) - 1, nums, target)\n"
+    },
+    {
+      "name": "Iterative Binary Search",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums) - 1\n\n        while l <= r:\n            # (l + r) // 2 can lead to overflow\n            m = l + ((r - l) // 2)\n\n            if nums[m] > target:\n                r = m - 1\n            elif nums[m] < target:\n                l = m + 1\n            else:\n                return m\n        return -1\n"
+    },
+    {
+      "name": "Upper Bound",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums)\n\n        while l < r:\n            m = l + ((r - l) // 2)\n            if nums[m] > target:\n                r = m\n            elif nums[m] <= target:\n                l = m + 1\n        return l - 1 if (l and nums[l - 1] == target) else -1\n"
+    },
+    {
+      "name": "Lower Bound",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums)\n\n        while l < r:\n            m = l + ((r - l) // 2)\n            if nums[m] >= target:\n                r = m\n            elif nums[m] < target:\n                l = m + 1\n        return l if (l < len(nums) and nums[l] == target) else -1\n"
+    },
+    {
+      "name": "Built-In Function",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "code": "import bisect\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        index = bisect.bisect_left(nums, target)\n        return index if index < len(nums) and nums[index] == target else -1\n"
+    }
+  ],
   "testcases": [
     {"args":[[-1,0,3,5,9,12],9],"expected":4,"hidden":false},
     {"args":[[-1,0,3,5,9,12],2],"expected":-1,"hidden":false},

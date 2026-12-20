@@ -28,6 +28,26 @@
   ],
   "starterCode": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        binary = \"\"\n        for i in range(32):\n            if n & (1 << i):\n                binary += \"1\"\n            else:\n                binary += \"0\"\n\n        res = 0\n        for i, bit in enumerate(binary[::-1]):\n            if bit == \"1\":\n                res |= (1 << i)\n\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        res = 0\n        for i in range(32):\n            bit = (n >> i) & 1\n            res += (bit << (31 - i))\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation (Optimal)",
+      "time": "O(1)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        res = n\n        res = (res >> 16) | (res << 16) & 0xFFFFFFFF\n        res = ((res & 0xff00ff00) >> 8) | ((res & 0x00ff00ff) << 8)\n        res = ((res & 0xf0f0f0f0) >> 4) | ((res & 0x0f0f0f0f) << 4)\n        res = ((res & 0xcccccccc) >> 2) | ((res & 0x33333333) << 2)\n        res = ((res & 0xaaaaaaaa) >> 1) | ((res & 0x55555555) << 1)\n        return res & 0xFFFFFFFF\n"
+    }
+  ],
   "testcases": [
     {"args":[43261596],"expected":964176192,"hidden":false},
     {"args":[2147483644],"expected":1073741822,"hidden":false},

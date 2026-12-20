@@ -33,6 +33,20 @@
   ],
   "starterCode": "from typing import List\n\n\nclass DetectSquares:\n\n    def __init__(self):\n        pass\n\n    def add(self, point: List[int]) -> None:\n        pass\n\n    def count(self, point: List[int]) -> int:\n        pass\n\n\n# Your DetectSquares object will be instantiated and called as such:\n# obj = DetectSquares()\n# obj.add(point)\n# param_2 = obj.count(point)\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Hash Map - I",
+      "time": "O(1) for add(), O(n) for count()",
+      "space": "O(n)",
+      "code": "class DetectSquares:\n    def __init__(self):\n        self.ptsCount = defaultdict(int)\n        self.pts = []\n\n    def add(self, point: List[int]) -> None:\n        self.ptsCount[tuple(point)] += 1\n        self.pts.append(point)\n\n    def count(self, point: List[int]) -> int:\n        res = 0\n        px, py = point\n        for x, y in self.pts:\n            if (abs(py - y) != abs(px - x)) or x == px or y == py:\n                continue\n            res += self.ptsCount.get((x, py), 0) * self.ptsCount.get((px, y), 0)\n        return res\n"
+    },
+    {
+      "name": "Hash Map - II",
+      "time": "O(1) for add(), O(n) for count()",
+      "space": "O(n)",
+      "code": "class DetectSquares:\n\n    def __init__(self):\n        self.ptsCount = defaultdict(lambda: defaultdict(int))\n\n    def add(self, point: List[int]) -> None:\n        self.ptsCount[point[0]][point[1]] += 1\n\n    def count(self, point: List[int]) -> int:\n        res = 0\n        x1, y1 = point\n        column = self.ptsCount.get(x1, {})\n        for y2, cnt in column.items():\n            side = y2 - y1\n            if side == 0:\n                continue\n\n            x3, x4 = x1 + side, x1 - side\n            for x in (x3, x4):\n                counts = self.ptsCount.get(x, {})\n                res += cnt * counts.get(y1, 0) * counts.get(y2, 0)\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[["DetectSquares","add","add","add","count","count","add","count"],[[],[[3,10]],[[11,2]],[[3,2]],[[11,10]],[[14,8]],[[11,2]],[[11,10]]]],"expected":[null,null,null,null,1,0,null,2],"hidden":false},
     {"args":[["DetectSquares","count"],[[],[[0,0]]]],"expected":[null,0],"hidden":true},

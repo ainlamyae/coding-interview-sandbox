@@ -36,6 +36,39 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n^2)",
+      "space": "O(1) since output array size will be at most 2",
+      "note": "may exceed the time limit",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        res = set()\n        for num in nums:\n            count = sum(1 for i in nums if i == num)\n            if count > len(nums) // 3:\n                res.add(num)\n        return list(res)\n"
+    },
+    {
+      "name": "Sorting",
+      "time": "O(n log n)",
+      "space": "O(1) or O(n) depending on the sorting algorithm",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        nums.sort()\n        res, n = [], len(nums)\n\n        i = 0\n        while i < n:\n            j = i + 1\n            while j < n and nums[i] == nums[j]:\n                j += 1\n            if (j - i) > n // 3:\n                res.append(nums[i])\n            i = j\n\n        return res\n"
+    },
+    {
+      "name": "Frequency Count",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        count = Counter(nums)\n        res = []\n\n        for key in count:\n            if count[key] > len(nums) // 3:\n                res.append(key)\n\n        return res\n"
+    },
+    {
+      "name": "Boyer-Moore Voting Algorithm",
+      "time": "O(n)",
+      "space": "O(1) since output array size will be at most 2",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        num1 = num2 = -1\n        cnt1 = cnt2 = 0\n\n        for num in nums:\n            if num == num1:\n                cnt1 += 1\n            elif num == num2:\n                cnt2 += 1\n            elif cnt1 == 0:\n                cnt1 = 1\n                num1 = num\n            elif cnt2 == 0:\n                cnt2 = 1\n                num2 = num\n            else:\n                cnt1 -= 1\n                cnt2 -= 1\n\n        cnt1 = cnt2 = 0\n        for num in nums:\n            if num == num1:\n                cnt1 += 1\n            elif num == num2:\n                cnt2 += 1\n\n        res = []\n        if cnt1 > n // 3:\n            res.append(num1)\n        if cnt2 > n // 3:\n            res.append(num2)\n\n        return res\n"
+    },
+    {
+      "name": "Boyer-Moore Voting Algorithm (Hash Map)",
+      "time": "O(n)",
+      "space": "O(1) since output array size will be at most 2",
+      "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        count = defaultdict(int)\n\n        for num in nums:\n            count[num] += 1\n\n            if len(count) <= 2:\n                continue\n\n            new_count = defaultdict(int)\n            for num, c in count.items():\n                if c > 1:\n                    new_count[num] = c - 1\n            count = new_count\n\n        res = []\n        for num in count:\n            if nums.count(num) > len(nums) // 3:\n                res.append(num)\n\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":[[3,2,3]],"expected":[3],"hidden":false},
     {"args":[[1]],"expected":[1],"hidden":false},

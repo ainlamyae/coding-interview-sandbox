@@ -29,6 +29,14 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Two Pointers (Greedy)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        lastIndex = {}\n        for i, c in enumerate(s):\n            lastIndex[c] = i\n\n        res = []\n        size = end = 0\n        for i, c in enumerate(s):\n            size += 1\n            end = max(end, lastIndex[c])\n\n            if i == end:\n                res.append(size)\n                size = 0\n        return res\n"
+    }
+  ],
   "testcases": [
     {"args":["ababcbacadefegdehijhklij"],"expected":[9,7,8],"hidden":false},
     {"args":["eccbbbbdec"],"expected":[10],"hidden":false},

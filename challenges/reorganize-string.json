@@ -29,6 +29,26 @@
   "starterCode": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
   "checker": "def check(args, result, expected):\n    s = args[0]\n    if not isinstance(result, str):\n        return False\n    if expected == \"\":\n        return result == \"\"\n    if sorted(result) != sorted(s):\n        return False\n    return all(result[i] != result[i + 1] for i in range(len(result) - 1))\n",
+  "solutions": [
+    {
+      "name": "Frequency Count",
+      "time": "O(n)",
+      "space": "O(1) extra space, since we have at most 26 different characters; O(n) space for the output string",
+      "code": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        freq = [0] * 26\n        for char in s:\n            freq[ord(char) - ord('a')] += 1\n\n        max_freq = max(freq)\n        if max_freq > (len(s) + 1) // 2:\n            return \"\"\n\n        res = []\n        while len(res) < len(s):\n            maxIdx = freq.index(max(freq))\n            char = chr(maxIdx + ord('a'))\n            res.append(char)\n            freq[maxIdx] -= 1\n            if freq[maxIdx] == 0:\n                continue\n\n            tmp = freq[maxIdx]\n            freq[maxIdx] = float(\"-inf\")\n            nextMaxIdx = freq.index(max(freq))\n            char = chr(nextMaxIdx + ord('a'))\n            res.append(char)\n            freq[maxIdx] = tmp\n            freq[nextMaxIdx] -= 1\n\n        return ''.join(res)\n"
+    },
+    {
+      "name": "Frequency Count (Max-Heap)",
+      "time": "O(n)",
+      "space": "O(1) extra space, since we have at most 26 different characters; O(n) space for the output string",
+      "code": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        count = Counter(s)\n        maxHeap = [[-cnt, char] for char, cnt in count.items()]\n        heapq.heapify(maxHeap)\n\n        prev = None\n        res = \"\"\n        while maxHeap or prev:\n            if prev and not maxHeap:\n                return \"\"\n\n            cnt, char = heapq.heappop(maxHeap)\n            res += char\n            cnt += 1\n\n            if prev:\n                heapq.heappush(maxHeap, prev)\n                prev = None\n\n            if cnt != 0:\n                prev = [cnt, char]\n\n        return res\n"
+    },
+    {
+      "name": "Frequency Count (Greedy)",
+      "time": "O(n)",
+      "space": "O(1) extra space, since we have at most 26 different characters; O(n) space for the output string",
+      "code": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        freq = [0] * 26\n        for char in s:\n            freq[ord(char) - ord('a')] += 1\n\n        max_idx = freq.index(max(freq))\n        max_freq = freq[max_idx]\n        if max_freq > (len(s) + 1) // 2:\n            return \"\"\n\n        res = [''] * len(s)\n        idx = 0\n        max_char = chr(max_idx + ord('a'))\n\n        while freq[max_idx] > 0:\n            res[idx] = max_char\n            idx += 2\n            freq[max_idx] -= 1\n\n        for i in range(26):\n            while freq[i] > 0:\n                if idx >= len(s):\n                    idx = 1\n                res[idx] = chr(i + ord('a'))\n                idx += 2\n                freq[i] -= 1\n\n        return ''.join(res)\n"
+    }
+  ],
   "testcases": [
     {"args":["aab"],"expected":"aba","hidden":false},
     {"args":["aaab"],"expected":"","hidden":false},

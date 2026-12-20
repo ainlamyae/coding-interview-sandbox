@@ -34,6 +34,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Brute Force",
+      "time": "O(n * min(n, k))",
+      "space": "O(1)",
+      "code": "class Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        for L in range(len(nums)):\n            for R in range(L + 1, min(len(nums), L + k + 1)):\n                if nums[L] == nums[R]:\n                    return True\n        return False\n"
+    },
+    {
+      "name": "Hash Map",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        mp = {}\n\n        for i in range(len(nums)):\n            if nums[i] in mp and i - mp[nums[i]] <= k:\n                return True\n            mp[nums[i]] = i\n\n        return False\n"
+    },
+    {
+      "name": "Hash Set",
+      "time": "O(n)",
+      "space": "O(min(n, k))",
+      "code": "class Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        window = set()\n        L = 0\n\n        for R in range(len(nums)):\n            if R - L > k:\n                window.remove(nums[L])\n                L += 1\n            if nums[R] in window:\n                return True\n            window.add(nums[R])\n\n        return False\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3,1],3],"expected":true,"hidden":false},
     {"args":[[1,0,1,1],1],"expected":true,"hidden":false},

@@ -34,6 +34,26 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        if not digits:\n            return [1]\n\n        if digits[-1] < 9:\n            digits[-1] += 1\n            return digits\n        else:\n            return self.plusOne(digits[:-1]) + [0]\n"
+    },
+    {
+      "name": "Iteration - I",
+      "time": "O(n)",
+      "space": "O(1) or O(n) depending on the language",
+      "code": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        one = 1\n        i = 0\n        digits.reverse()\n\n        while one:\n            if i < len(digits):\n                if digits[i] == 9:\n                    digits[i] = 0\n                else:\n                    digits[i] += 1\n                    one = 0\n            else:\n                digits.append(one)\n                one = 0\n            i += 1\n\n        digits.reverse()\n        return digits\n"
+    },
+    {
+      "name": "Iteration - II",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        n = len(digits)\n        for i in range(n - 1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n\n        return [1] + digits\n"
+    }
+  ],
   "testcases": [
     {"args":[[1,2,3]],"expected":[1,2,4],"hidden":false},
     {"args":[[4,3,2,1]],"expected":[4,3,2,2],"hidden":false},

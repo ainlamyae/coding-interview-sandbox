@@ -29,6 +29,34 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Recursion",
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "note": "may exceed the time and recursion limits",
+      "code": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n\n        def dfs(i):\n            if i >= len(cost):\n                return 0\n            return cost[i] + min(dfs(i + 1), dfs(i + 2))\n\n        return min(dfs(0), dfs(1))\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "note": "may exceed the recursion limit",
+      "code": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        memo = [-1] * len(cost)\n\n        def dfs(i):\n            if i >= len(cost):\n                return 0\n            if memo[i] != -1:\n                return memo[i]\n            memo[i] = cost[i] + min(dfs(i + 1), dfs(i + 2))\n            return memo[i]\n\n        return min(dfs(0), dfs(1))\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        n = len(cost)\n        dp = [0] * (n + 1)\n\n        for i in range(2, n + 1):\n            dp[i] = min(dp[i - 1] + cost[i - 1],\n                        dp[i - 2] + cost[i - 2])\n\n        return dp[n]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        for i in range(len(cost) - 3, -1, -1):\n            cost[i] += min(cost[i + 1], cost[i + 2])\n\n        return min(cost[0], cost[1])\n"
+    }
+  ],
   "testcases": [
     {"args":[[10,15,20]],"expected":15,"hidden":false},
     {"args":[[1,100,1,1,1,100,1,1,100,1]],"expected":6,"hidden":false},
