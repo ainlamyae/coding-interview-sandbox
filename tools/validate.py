@@ -1,6 +1,6 @@
 """Checks the challenges and the practice data before they are published.
 
-    python -I tools/validate.py challenges/<slug>.json path/to/reference.py [path/to/wrong.py ...]
+    python -I tools/validate.py data/challenges/<slug>.json path/to/reference.py [path/to/wrong.py ...]
     python -I tools/validate.py --data
 
 It checks the file's shape, then runs its cases through the same harness the page uses
@@ -126,7 +126,7 @@ def check_data():
     root = os.path.join(HERE, "..")
     load = lambda *parts: json.load(open(os.path.join(root, *parts), encoding="utf-8"))
     manifest, categories, pool = load("data", "manifest.json"), load("data", "categories.json"), load("data", "assessment.json")
-    files = {f[:-5] for f in os.listdir(os.path.join(root, "challenges")) if f.endswith(".json")}
+    files = {f[:-5] for f in os.listdir(os.path.join(root, "data", "challenges")) if f.endswith(".json")}
     items = manifest["problems"]
 
     def dupes(what, values):
@@ -158,21 +158,21 @@ def check_data():
         if p.get("difficulty") not in manifest["difficulties"]:
             fail("problem %r: difficulty %r is not in difficulties" % (p.get("slug"), p.get("difficulty")))
         if p.get("slug") in files:
-            ch = load("challenges", p["slug"] + ".json")
+            ch = load("data", "challenges", p["slug"] + ".json")
             for k in ("id", "title", "difficulty"):
                 if ch.get(k) != p.get(k):
                     fail("problem %r: %s is %r, its challenge file says %r" % (p["slug"], k, p.get(k), ch.get(k)))
     for name in sorted(files):
-        text = open(os.path.join(root, "challenges", name + ".json"), encoding="utf-8").read()
-        for src in re.findall(r"!\[[^\]]*\]\((assets/[^)]*)\)", text):
-            if not re.match(r"^assets/img/[\w.-]+$", src) or not os.path.isfile(os.path.join(root, src)):
-                fail("challenges/%s.json: image %s does not exist in assets/img" % (name, src))
-        check_solutions(json.loads(text), lambda msg, name=name: fail("challenges/%s.json: %s" % (name, msg)))
+        text = open(os.path.join(root, "data", "challenges", name + ".json"), encoding="utf-8").read()
+        for src in re.findall(r"!\[[^\]]*\]\(([^)]*)\)", text):
+            if not re.match(r"^data/challenges/images/[\w.-]+$", src) or not os.path.isfile(os.path.join(root, src)):
+                fail("data/challenges/%s.json: image %s does not exist in data/challenges/images" % (name, src))
+        check_solutions(json.loads(text), lambda msg, name=name: fail("data/challenges/%s.json: %s" % (name, msg)))
     for name in pool:
         if name not in files:
             fail("assessment.json: %r has no challenge file" % name)
     for name in sorted(files - {p.get("slug") for p in items}):
-        fail("challenges/%s.json is not in the manifest" % name)
+        fail("data/challenges/%s.json is not in the manifest" % name)
 
     # sitemap.xml: the home page and every practice page, by the addresses the page uses, but
     # never an assessment challenge: its page is noindex, so search engines do not show it

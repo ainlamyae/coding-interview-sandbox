@@ -6,11 +6,11 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt
 const VERSION = new URL(document.currentScript.src).searchParams.get("v");
 const versioned = (path) => (VERSION ? path + "?v=" + encodeURIComponent(VERSION) : path);
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-// Images in a statement are written ![alt](assets/img/<file>); only that folder is accepted.
-const FIGURE = /!\[([^\]"]*)\]\((assets\/img\/[\w.-]+)\)\s*/g;
+// Images in a statement are written ![alt](data/challenges/images/<file>); only that folder is accepted.
+const FIGURE = /!\[([^\]"]*)\]\((data\/challenges\/images\/[\w.-]+)\)\s*/g;
 const figure = (m, alt, src) => `<img class="figure" src="${versioned(src)}" alt="${esc(alt)}">`;
 
-let P = null;            // the loaded challenge (challenges/<name>.json)
+let P = null;            // the loaded challenge (data/challenges/<name>.json)
 let challengeName = "";
 let editor = null;       // CodeMirror instance (or null → textarea fallback)
 let results = null;      // last run: { mode, cases, outcomes, verdict, ... }
@@ -38,9 +38,9 @@ const prettyName = (slug) => (problemBySlug(slug) || {}).title ||
 async function loadProblem(name) {
   if (!/^[A-Za-z0-9_-]+$/.test(name || "")) throw new Error("invalid challenge name");
   challengeName = name;
-  const res = await fetch(versioned("challenges/" + name + ".json"));
+  const res = await fetch(versioned("data/challenges/" + name + ".json"));
   if (!res.ok) {
-    const e = new Error("challenges/" + name + ".json: HTTP " + res.status);
+    const e = new Error("data/challenges/" + name + ".json: HTTP " + res.status);
     e.notFound = res.status === 404;
     throw e;
   }
@@ -797,8 +797,7 @@ async function showPracticeProblem(p) {
   if (practiceProblem === p) return;   // Back then Forward to the same problem keeps its results
   practiceProblem = p;
   preloaded = null;
-  // challenges/<slug>.json when the manifest says the file exists; otherwise its name and links only
-  // challenges/<slug>.json; a problem without one yet shows its name and links only
+  // data/challenges/<slug>.json; a problem without one yet shows its name and links only
   try { await loadProblem(p.slug); }
   catch (e) { if (practiceProblem !== p) return; if (e.notFound) loadStub(p); else showLoadError(e); }
   if (practiceProblem !== p) return;   // another problem was opened meanwhile

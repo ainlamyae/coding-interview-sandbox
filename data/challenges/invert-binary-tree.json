@@ -1,0 +1,87 @@
+{
+  "id": 226,
+  "title": "Invert Binary Tree",
+  "difficulty": "Easy",
+  "description": [
+    "You are given the `root` of a binary tree. Invert the tree, meaning every node's left and right children trade places, so the result is the mirror image of the original. Return the root of the inverted tree."
+  ],
+  "examples": [
+    {
+      "input": "root = [4,2,7,1,3,6,9]",
+      "output": "[4,7,2,9,6,3,1]",
+      "explanation": "![Invert Binary Tree, example 1](data/challenges/images/invert-binary-tree-1.jpg)\nThe root `4` now has `7` on its left and `2` on its right. Below them, `7`'s children become `9`, `6` and `2`'s children become `3`, `1`."
+    },
+    {
+      "input": "root = [2,1,3]",
+      "output": "[2,3,1]",
+      "explanation": "![Invert Binary Tree, example 2](data/challenges/images/invert-binary-tree-2.jpg)\nThe two children of `2` swap sides."
+    },
+    {
+      "input": "root = []",
+      "output": "[]",
+      "explanation": "An empty tree stays empty."
+    }
+  ],
+  "constraints": [
+    "The tree has between `0` and `100` nodes, inclusive.",
+    "`-100 <= Node.val <= 100`"
+  ],
+  "function": "invertTree",
+  "params": [
+    "root"
+  ],
+  "types": {
+    "args": [
+      "TreeNode"
+    ],
+    "return": "TreeNode"
+  },
+  "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass\n",
+  "timeLimitMs": 5000,
+  "solutions": [
+    {
+      "name": "Breadth First Search",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root:\n            return None\n        queue = deque([root])\n        while queue:\n            node = queue.popleft()\n            node.left, node.right = node.right, node.left\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        return root\n"
+    },
+    {
+      "name": "Depth First Search",
+      "time": "O(n)",
+      "space": "O(n) for recursion stack",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root: return None\n\n        root.left, root.right = root.right, root.left\n\n        self.invertTree(root.left)\n        self.invertTree(root.right)\n\n        return root\n"
+    },
+    {
+      "name": "Iterative DFS",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root:\n            return None\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            node.left, node.right = node.right, node.left\n            if node.left:\n                stack.append(node.left)\n            if node.right:\n                stack.append(node.right)\n        return root\n"
+    }
+  ],
+  "testcases": [
+    {"args":[[4,2,7,1,3,6,9]],"expected":[4,7,2,9,6,3,1],"hidden":false},
+    {"args":[[2,1,3]],"expected":[2,3,1],"hidden":false},
+    {"args":[[]],"expected":[],"hidden":false},
+    {"args":[[1]],"expected":[1],"hidden":true},
+    {"args":[[-100]],"expected":[-100],"hidden":true},
+    {"args":[[100]],"expected":[100],"hidden":true},
+    {"args":[[1,2]],"expected":[1,null,2],"hidden":true},
+    {"args":[[1,null,2]],"expected":[1,2],"hidden":true},
+    {"args":[[5,5,5,5,5]],"expected":[5,5,5,null,null,5,5],"hidden":true},
+    {"args":[[0,0,null,0,null,0]],"expected":[0,null,0,null,0,null,0],"hidden":true},
+    {"args":[[-1,-2,-3,-4,-5,-6,-7]],"expected":[-1,-3,-2,-7,-6,-5,-4],"hidden":true},
+    {"args":[[1,2,3,4,null,null,5]],"expected":[1,3,2,5,null,null,4],"hidden":true},
+    {"args":[[3,9,20,null,null,15,7]],"expected":[3,20,9,7,15],"hidden":true},
+    {"args":[[1,2,null,3,null,4,null,5]],"expected":[1,null,2,null,3,null,4,null,5],"hidden":true},
+    {"args":[[1,null,2,null,3,null,4]],"expected":[1,2,null,3,null,4],"hidden":true},
+    {"args":[[10,-100,100,null,50,-50]],"expected":[10,100,-100,null,-50,50],"hidden":true},
+    {"args":[[23,-56,null,null,-2,56,78,9,-77,-93,-97,null,null,null,null,94]],"expected":[23,null,-56,-2,null,78,56,-97,-93,-77,9,null,null,null,94],"hidden":true},
+    {"args":[[-91,-70,41,23,-59,-74,16,46,37,76,-74,null,-57,null,null,7,-92,null,-6,-48,-38,66,null,null,null,null,null,null,55,null,null,null,null,-79,null,32,-72,-100,null,null,null,-20,-36]],"expected":[-91,41,-70,16,-74,-59,23,null,null,-57,null,-74,76,37,46,null,null,null,66,-38,-48,-6,null,-92,7,-72,32,null,-79,null,null,null,null,55,null,null,null,null,null,-36,-20,null,null,null,-100],"hidden":true},
+    {"args":[[-39,-48,75,76,-2,null,-7,73,84,-61,null,83,-53,-67,1,-66,-7,93,null,null,null,-100,null,null,null,null,4,72,24,81,-66,null,22,-64,77,null,95,null,-85,null,null,76,null,-85,-33,null,null,89,96,null,68,null,null,null,null,-31,null,-60,-29,null,null,-10,null,null,null,null,null,null,null,15,null,null,null,59,null,null,12]],"expected":[-39,75,-48,-7,null,-2,76,-53,83,null,-61,84,73,null,-100,null,null,null,93,-7,-66,1,-67,77,-64,22,null,-66,81,24,72,4,null,null,null,68,null,96,89,null,null,-33,-85,null,76,null,null,-85,null,95,null,null,null,null,null,null,-10,null,null,-29,-60,null,-31,null,null,null,null,null,59,null,null,null,15,null,null,null,null,12],"hidden":true},
+    {"args":[[88,-29,null,-27,null,-49,null,-25,null,-49,null,-21,null,3,null,72,null,95,null,-65,null,57,null,-31,null,97,null,-86,null,-56,null,-1,null,16,null,-70,null,-42,null,25,null,47,null,42,null,31,null,-83,null,-2,null,35,null,-80,null,6,null,91,null,91,null,61,null,67,null,4,null,-56,null,45,null,-17,null,14,null,-80,null,86,null,-13,null,56,null,59,null,-73,null,69,null,63,null,-59,null,-17,null,-49,null,82,null,-79,null,100,null,2,null,100,null,-48,null,14,null,-47,null,-12,null,24,null,-11,null,67,null,85,null,-69,null,5,null,100,null,-16,null,37,null,56,null,-100,null,-46,null,-99,null,99,null,96,null,5,null,79,null,-8,null,-44,null,-85,null,-26,null,90,null,22,null,-100,null,-2,null,31,null,-8,null,-28,null,32,null,-57,null,-36,null,4,null,-18,null,36,null,-64,null,-1,null,-14,null,-62,null,-14,null,-18,null,21,null,35]],"expected":[88,null,-29,null,-27,null,-49,null,-25,null,-49,null,-21,null,3,null,72,null,95,null,-65,null,57,null,-31,null,97,null,-86,null,-56,null,-1,null,16,null,-70,null,-42,null,25,null,47,null,42,null,31,null,-83,null,-2,null,35,null,-80,null,6,null,91,null,91,null,61,null,67,null,4,null,-56,null,45,null,-17,null,14,null,-80,null,86,null,-13,null,56,null,59,null,-73,null,69,null,63,null,-59,null,-17,null,-49,null,82,null,-79,null,100,null,2,null,100,null,-48,null,14,null,-47,null,-12,null,24,null,-11,null,67,null,85,null,-69,null,5,null,100,null,-16,null,37,null,56,null,-100,null,-46,null,-99,null,99,null,96,null,5,null,79,null,-8,null,-44,null,-85,null,-26,null,90,null,22,null,-100,null,-2,null,31,null,-8,null,-28,null,32,null,-57,null,-36,null,4,null,-18,null,36,null,-64,null,-1,null,-14,null,-62,null,-14,null,-18,null,21,null,35],"hidden":true},
+    {"args":[[-62,null,-78,null,-94,null,53,null,-55,null,36,null,-40,null,-85,null,-66,null,-92,null,9,null,-30,null,91,null,-2,null,-70,null,66,null,72,null,-97,null,49,null,41,null,84,null,-48,null,-78,null,-45,null,-65,null,3,null,-86,null,-13,null,61,null,-55,null,8,null,57,null,37,null,52,null,29,null,80,null,-87,null,23,null,62,null,-15,null,14,null,87,null,77,null,-38,null,-78,null,-96,null,-35,null,64,null,-85,null,-67,null,-85,null,-90,null,-62,null,-91,null,94,null,-11,null,-53,null,40,null,2,null,-30,null,-7,null,-97,null,-17,null,66,null,5,null,41,null,42,null,74,null,5,null,61,null,-96,null,-42,null,27,null,-30,null,11,null,-36,null,-63,null,43,null,-87,null,-22,null,9,null,-50,null,-39,null,-86,null,87,null,69,null,75,null,91,null,-13,null,-7,null,-66,null,19,null,90,null,19,null,59,null,93,null,-13,null,-64,null,30,null,66]],"expected":[-62,-78,null,-94,null,53,null,-55,null,36,null,-40,null,-85,null,-66,null,-92,null,9,null,-30,null,91,null,-2,null,-70,null,66,null,72,null,-97,null,49,null,41,null,84,null,-48,null,-78,null,-45,null,-65,null,3,null,-86,null,-13,null,61,null,-55,null,8,null,57,null,37,null,52,null,29,null,80,null,-87,null,23,null,62,null,-15,null,14,null,87,null,77,null,-38,null,-78,null,-96,null,-35,null,64,null,-85,null,-67,null,-85,null,-90,null,-62,null,-91,null,94,null,-11,null,-53,null,40,null,2,null,-30,null,-7,null,-97,null,-17,null,66,null,5,null,41,null,42,null,74,null,5,null,61,null,-96,null,-42,null,27,null,-30,null,11,null,-36,null,-63,null,43,null,-87,null,-22,null,9,null,-50,null,-39,null,-86,null,87,null,69,null,75,null,91,null,-13,null,-7,null,-66,null,19,null,90,null,19,null,59,null,93,null,-13,null,-64,null,30,null,66],"hidden":true},
+    {"args":[[97,62,-26,27,4,-39,42,-76,-88,-75,96,-50,79,5,5,54,86,-63,42,41,38,-58,99,-61,51,-10,83,62,49,84,16,6,-57,36,91,-100,35,-70,36,99,100,99,-6,-45,-45,-30,35,-73,-67,57,-88,-6,-6,71,21,65,-32,13,-85,-41,-22,-44,-81,-90,61,43,10,-89,-23,-16,-56,-6,28,-59,86,50,24,44,61,-51,81,78,26,54,-86,-44,-12,76,72,-29,-49,42,51,-16,-59,-8,1,-92,-76]],"expected":[97,-26,62,42,-39,4,27,5,5,79,-50,96,-75,-88,-76,16,84,49,62,83,-10,51,-61,99,-58,38,41,42,-63,86,54,-81,-44,-22,-41,-85,13,-32,65,21,71,-6,-6,-88,57,-67,-73,35,-30,-45,-45,-6,99,100,99,36,-70,35,-100,91,36,-57,6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-76,-92,1,-8,-59,-16,51,42,-49,-29,72,76,-12,-44,-86,54,26,78,81,-51,61,44,24,50,86,-59,28,-6,-56,-16,-23,-89,10,43,61,-90],"hidden":true},
+    {"args":[[-39,45,12,46,16,-27,63,52,-88,null,-25,-94,99,null,42,69,null,null,null,-69,7,-86,59,null,63,34,-56,-60,-77,null,null,-4,41,78,-37,null,null,null,null,-87,34,-58,85,-41,-90,null,null,null,null,null,100,-51,39,26,56,null,89,null,null,-57,-95,79,-59,null,-40,28,90,null,null,9,-47,81,null,88,null,87,-62,-44,null,null,-12,-19,null,null,null,40,3,null,12,null,null,76,29,-2,91,-16,51,13,-45,71,60,null,-43,null,-42,null,null,97,-74,null,null,null,null,null,null,null,null,null,63,-28,null,null,null,null,null,null,null,null,null,-18,96,-15,91,null,null,null,null,null,null,37,null,null,null,null,null,29,null,null,21,null,null,-53,100,-68,-96,null,58,null,null,37,null,null,null,null,-36,null,null,77,null,null,25,14,null,null,null,null,null,-90,-65,67,-35,73,-59,-64,54,null,null,null,null,null,null,null,null,null,null,null,null,-27]],"expected":[-39,12,45,63,-27,16,46,42,null,99,-94,-25,null,-88,52,-56,34,63,null,59,-86,7,-69,null,null,null,69,85,-58,34,-87,null,null,null,null,-37,78,41,-4,null,null,-77,-60,-59,79,-95,-57,null,null,89,null,56,26,39,-51,100,null,null,null,null,null,-90,-41,3,40,null,null,null,-19,-12,null,null,-44,-62,87,null,88,null,81,-47,9,null,null,90,28,-40,null,null,null,null,null,null,null,-74,97,null,null,-42,null,-43,null,60,71,-45,13,51,-16,91,-2,29,76,null,null,12,null,null,null,null,null,null,37,null,null,null,null,null,null,91,-15,96,-18,null,null,null,null,null,null,null,null,null,-28,63,null,null,null,null,null,58,null,-96,-68,100,-53,null,null,21,null,null,29,null,14,25,null,null,77,null,null,-36,null,null,null,null,37,-59,73,-35,67,-65,-90,null,null,null,null,null,null,null,null,null,null,null,null,null,null,54,-64,null,-27],"hidden":true},
+    {"args":[[32,-35,10,50,-76,10,-10,-67,-11,-61,94,58,3,null,18,100,-45,-86,null,null,null,null,null,94,29,-14,-47,90,null,null,null,null,53,null,-20,-91,12,-54,44,13,94,1,-92,null,null,null,null,-68,null,6,17,-74,-40,null,-73,98,null,null,null,2,null,86,null,-77,-79,27,null,null,null,78,null,-52,null,3,61,null,null,null,38,null,null,null,null,73,48,89,-95,null,null,69,74,null,-20,null,63,96,-79,-83,-25,null,47,-51,68,-21,20,-36,-71,null,null,null,null,2,null,null,null,-14,73,null,null,-79,-48,null,null,null,null,3,-11,57,-10,-45,-92,null,-16,null,92,null,null,null,null,-66,null,null,15,null,null,null,null,null,88,null,81,-73,-26,null,29,null,null,null,null,null,null,null,8,null,null,null,57,-77,null,null,null,-13,null,null,-79,-50,null,null,81,null,-78,null,null,null,null,null,null,null,null,-44,-70,null,null,-12,null,null,null,null,-49]],"expected":[32,10,-35,-10,10,-76,50,18,null,3,58,94,-61,-11,-67,null,90,-47,-14,29,94,null,null,null,null,null,-86,-45,100,null,null,-92,1,94,13,44,-54,12,-91,-20,null,53,null,null,null,-79,-77,null,86,null,2,null,null,null,98,-73,null,-40,-74,17,6,null,-68,null,null,-95,89,48,73,null,null,null,null,38,null,null,null,61,3,null,-52,null,78,null,null,null,27,-71,-36,20,-21,68,-51,47,null,-25,-83,-79,96,63,null,-20,null,74,69,null,null,null,null,92,null,-16,null,-92,-45,-10,57,-11,3,null,null,null,null,-48,-79,null,null,73,-14,null,null,null,2,null,null,null,null,8,null,null,null,null,null,null,null,29,null,-26,-73,81,null,88,null,null,null,null,null,15,null,null,-66,null,null,81,null,null,-50,-79,null,null,-13,null,null,null,-77,57,null,null,null,-70,-44,null,null,null,null,null,null,null,null,-78,null,null,null,null,-12,null,null,-49],"hidden":true}
+  ]
+}

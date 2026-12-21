@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document ID | CIS-VM-001 |
-| Version | 1.4 |
+| Version | 1.5 |
 | Date | 2026-12-26 |
 | Status | Draft for review |
 | Product | Coding Interview Sandbox |
@@ -46,7 +46,7 @@ The System has two modes, chosen on a rotary dial, and each mode has four pages:
 | 1 | Mode selector | Mode selector |
 | 2 | Rules and agreement (consent) | Roadmap of the NeetCode 250 categories |
 | 3 | Challenge wheel (random selection) | Problem list of one category |
-| 4 | Coding page: full screen, timed, no way back | Coding page: timed, with links to the problem's video, NeetCode and LeetCode pages |
+| 4 | Coding page: full screen, timed; ← Back returns to the wheel or the rules | Coding page: timed, with links to the problem's video, NeetCode and LeetCode pages, and a menu of solutions |
 
 Section 4.4.1 describes the pages, their addresses and how the browser's history moves between them.
 
@@ -60,7 +60,7 @@ Interviewers and hiring managers (stakeholders), developers and maintainers, rev
 | --- | --- |
 | Candidate | Person taking the assessment |
 | Interviewer | Person who selects the challenge and reads the outcome |
-| Challenge | One problem with its description, starter code and test cases, stored as one JSON file |
+| Challenge | One problem with its description, starter code, test cases and solutions, stored as one JSON file |
 | Sample case | Test case with `hidden: false`; run by **Run** and **Submit** |
 | Hidden case | Test case with `hidden: true`; run only by **Submit** |
 | Verdict | Overall outcome of a run: Accepted, Wrong Answer, Runtime Error, Time Limit Exceeded or Compile Error |
@@ -72,9 +72,10 @@ Interviewers and hiring managers (stakeholders), developers and maintainers, rev
 | Page | One of the four steps of a mode, named in the address as `?page=` (section 4.4.1) |
 | Manifest | `data/manifest.json` (problems, difficulties, links) and `data/categories.json` (the roadmap) |
 | Roadmap | The practice map: one box per category, with curves from each category to the ones that follow it |
-| Challenge file | `challenges/<slug>.json`, one problem with its statement and tests, named by the LeetCode slug |
-| Stub | A practice problem that has no challenge file yet: its title, links and an editor, without tests |
+| Challenge file | `data/challenges/<slug>.json`, one problem with its statement, tests and solutions, named by the LeetCode slug; its images are in `data/challenges/images/` |
+| Stub | A practice problem listed without a challenge file: its title, links and an editor, without tests. None at present |
 | Reference solution | A correct solution used to compute the expected answers; kept outside the repository |
+| Solution | One of NeetCode's solutions in a challenge file, shown by the solutions menu in practice (FR-27) |
 
 ### 1.5 References
 
@@ -253,22 +254,22 @@ flowchart TB
     APP --- SS
     APP <-->|pushState, popstate| HIST
     MAP -->|fetch| MAN[data/manifest.json]
-    APP -->|fetch| DATA[data/assessment.json, challenges/slug.json]
+    APP -->|fetch| DATA[data/assessment.json, data/challenges/slug.json]
     APP -->|fetch| H
     TOOLS[tools/validate.py] -.->|maintainer, offline| DATA
     TOOLS -.-> MAN
     TOOLS -.->|imports| H
 ```
 
-Architectural style: client-side single-page application with an address-driven router, a data-driven content layer and an isolated execution layer. Two maintainer tools check the data before release; they are not part of the site at run time.
+Architectural style: client-side single-page application with an address-driven router, a data-driven content layer and an isolated execution layer. Two tools, one that checks the data before release and one that runs the app offline, are not part of the site itself.
 
 | Layer | Components | Responsibility |
 | --- | --- | --- |
 | Presentation | `index.html`, `assets/css/styles.css` | Layout, gate pages, panes, result panel, metadata |
 | Application | `assets/js/app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `board.js` | Routing and history, the two modes' pages, challenge loading, editor, run orchestration, timer, resizing |
 | Execution | `assets/js/pyodide-worker.js`, `assets/python/harness.py` | Isolated Python execution and judging per test case |
-| Data | `data/manifest.json`, `data/assessment.json`, `challenges/<slug>.json` | Practice data, the wheel's pool, problem statements and test cases |
-| Tooling | `tools/validate.py` | Check challenge files and, with `--data`, the practice data (maintainer only) |
+| Data | `data/manifest.json`, `data/categories.json`, `data/assessment.json`, `data/challenges/<slug>.json`, `data/challenges/images/` | Practice data, the wheel's pool, problem statements, test cases, solutions and images |
+| Tooling | `tools/validate.py`, `tools/offline.py` | Check challenge files and, with `--data`, the practice data; download the app's dependencies and serve it offline |
 | Delivery | GitHub Pages, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Hosting and discoverability |
 
 ### 4.3 Key design decisions
@@ -370,7 +371,7 @@ sequenceDiagram
     C->>A: turn dial to Assessment, Continue
     A->>A: push ?page=code-rules
     opt a challenge is named, or the wheel already picked one in this tab
-        A->>S: fetch challenges/name.json (behind the rules)
+        A->>S: fetch data/challenges/name.json (behind the rules)
     end
     C->>A: I Agree and Begin
     A->>A: request full screen
@@ -378,7 +379,7 @@ sequenceDiagram
         A->>S: fetch data/assessment.json
         A->>A: push ?page=code-selection; draw a random index; spin the wheel
         A->>A: keep the pick for the tab; replace with ?page=code-selection&challenge=id
-        A->>S: fetch challenges/name.json
+        A->>S: fetch data/challenges/name.json
     end
     A->>A: remove gate, push ?page=code-assessment&challenge=id, start timer and focus watch
 ```
@@ -397,7 +398,7 @@ sequenceDiagram
     C->>A: click a problem
     A->>A: push ?page=code-problem&problem=id; show ← Back; start this problem's timer
     alt its file exists
-        A->>S: fetch challenges/slug.json; show statement, tests, Run and Submit
+        A->>S: fetch data/challenges/slug.json; show statement, tests, Run and Submit
     else no file yet
         A->>A: show title, links and editor; Run and Submit disabled
     end
@@ -444,16 +445,14 @@ If the timer expires, the page terminates the worker, starts a new one, and repo
 
 #### 4.6.1 Challenge file
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-The file is named by the problem's LeetCode slug, `challenges/<slug>.json`, and uses LeetCode's Python 3 signature.
+The file is named by the problem's LeetCode slug, `data/challenges/<slug>.json`, and uses LeetCode's Python 3 signature.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | integer | yes | LeetCode problem number |
 | `title` | string | yes | Heading |
 | `difficulty` | string | yes | Easy, Medium or Hard; shown beside the title |
-| `description` | string[] | yes | Paragraphs in the project's own words; backticks, `**bold**` and images, `![alt](assets/img/<file>)`, supported |
+| `description` | string[] | yes | Paragraphs in the project's own words; backticks, `**bold**` and images, `![alt](data/challenges/images/<file>)`, supported |
 | `examples` | object[] | yes | At least two `{input, output, explanation?}`; trees, lists and grids written as LeetCode's arrays; images at the start of `explanation` are shown above the input |
 | `constraints` | string[] | yes | Constraint list |
 | `followUp` | string | no | Note under the constraints |
@@ -462,8 +461,9 @@ The file is named by the problem's LeetCode slug, `challenges/<slug>.json`, and 
 | `starterCode` | string | yes | Initial editor content; must compile and must fail at least one case |
 | `timeLimitMs` | integer | no | Per-case limit, default 5000 |
 | `testcases` | object[] | yes | `{args: any[], expected: any, hidden: boolean}`: 2 to 5 sample cases and at least 10 hidden ones |
+| `solutions` | object[] | no | `{name, time, space, code, note?}`, in menu order: a unique name, the time and space complexity, the Python code, and a note such as `may exceed the time limit` (FR-27) |
 | `compare` | string | no | `exact` (default), `unordered`, `unordered-deep` or `float` |
-| `types` | object | no | `{args: [...], return: ...}` with `ListNode`, `TreeNode` or `Node`: converts LeetCode's arrays to and from those classes |
+| `types` | object | no | `{args: [...], return: ...}` with `ListNode`, `TreeNode` or `Node`: converts LeetCode's arrays to and from those classes; `float` keeps a whole-number argument a float, which JavaScript would otherwise send as an integer |
 | `inPlace` | integer | no | Index of the argument the method changes; that argument after the call is the answer |
 | `design` | boolean | no | Class-design problem: `args` is `[operations, arguments]`, the answer the list of what each call returned |
 | `checker` | string | no | Python defining `check(args, result, expected)`, for problems with several right answers |
@@ -487,7 +487,7 @@ The file is named by the problem's LeetCode slug, `challenges/<slug>.json`, and 
 
 `categories.json`: `[{name, slug, x, y, after}]`, a roadmap box each; `x`, `y` its place on the map; `after` the slugs of the categories it follows.
 
-Rules checked by `tools/validate.py --data`, which only reads: every category has all its fields and unique name and slug; every `after` names a category slug; problem slugs and ids are unique; every problem has a slug, title, category and difficulty, its category exists and its difficulty is listed; every link has a key, icon, title and url; every challenge in `assessment.json` has a file; `sitemap.xml` lists exactly the home page, the roadmap, every category and every problem except the assessment challenges. Challenge files that the manifest does not list are reported.
+Rules checked by `tools/validate.py --data`, which only reads: every category has all its fields and unique name and slug; every `after` names a category slug; problem slugs and ids are unique; every problem has a slug, title, category and difficulty, its category exists and its difficulty is listed; every link has a key, icon, title and url; every challenge in `assessment.json` has a file; every image a statement shows is in `data/challenges/images/`; every solution has a unique name, time, space and code that compiles; every script and style sheet in `index.html` names one release; `sitemap.xml` lists exactly the home page, the roadmap, every category and every problem except the assessment challenges. Challenge files that the manifest does not list are reported.
 
 #### 4.6.4 Browser storage
 
@@ -541,7 +541,7 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 | Threat | Control |
 | --- | --- |
 | Script injection through challenge text or results | All text is HTML-escaped before it is rendered; only backtick and bold markers are converted afterwards |
-| Path traversal through `?challenge=` | The name must match `^[A-Za-z0-9_-]+$` and is used only inside `challenges/<name>.json` |
+| Path traversal through `?challenge=` | The name must match `^[A-Za-z0-9_-]+$` and is used only inside `data/challenges/<name>.json` |
 | Malicious or runaway candidate code | Runs in WebAssembly inside a Web Worker in the candidate's own browser; terminated at the time limit |
 | Copying of the problem text | Selection, copy, cut, drag and context menu are blocked on the statement panel |
 | Reading hidden tests | Not prevented: tests are static files (see section 13) |
@@ -576,17 +576,17 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 
 | Module | File | Approx. lines | Responsibility |
 | --- | --- | --- | --- |
-| M-01 Page | `index.html` | 145 | Structure, the gate's pages, metadata, script loading |
-| M-02 Styles | `assets/css/styles.css` | 147 | Theme, layout, gate boxes, dial, roadmap, problem list, wheel, footer, timer |
-| M-03 Controller | `assets/js/app.js` | 705 | Router and history, the two modes' pages, challenge loading, editor, execution control, results, timer, resizing |
+| M-01 Page | `index.html` | 167 | Structure, the gate's pages, metadata, script loading |
+| M-02 Styles | `assets/css/styles.css` | 173 | Theme, layout, gate boxes, dial, roadmap, problem list, solutions menu, marker board, wheel, footer, timer |
+| M-03 Controller | `assets/js/app.js` | 817 | Router and history, the two modes' pages, challenge loading, editor, solutions menu, execution control, results, timer, resizing |
 | M-04 Wheel | `assets/js/wheel.js` | 60 | Draw and animate the wheel, stop on a target |
 | M-05 Worker | `assets/js/pyodide-worker.js` | 31 | Host Pyodide, relay messages |
-| M-06 Harness | `assets/python/harness.py` | 247 | Execute and judge candidate code per case; LeetCode data structures |
-| M-07 Data | `data/manifest.json`, `data/categories.json`, `data/assessment.json`, `challenges/<slug>.json` | n/a | Practice data, the wheel's pool, problems and tests |
+| M-06 Harness | `assets/python/harness.py` | 248 | Execute and judge candidate code per case; LeetCode data structures |
+| M-07 Data | `data/manifest.json`, `data/categories.json`, `data/assessment.json`, `data/challenges/<slug>.json`, `data/challenges/images/` | n/a | Practice data, the wheel's pool, problems, tests, solutions and images |
 | M-08 Site files | `robots.txt`, `sitemap.xml`, `site.webmanifest`, `404.html` | n/a | Discoverability and error page |
 | M-09 Dial | `assets/js/dial.js` | 75 | Rotary mode selector: positions, click, drag, keys |
-| M-10 Roadmap | `assets/js/roadmap.js` | 63 | Load the manifest; look up categories and problems; draw the roadmap |
-| M-11 Tools | `tools/validate.py` | 196 | Check challenge files and the manifest before release |
+| M-10 Roadmap | `assets/js/roadmap.js` | 72 | Load the manifest; look up categories and problems; draw the roadmap |
+| M-11 Tools | `tools/validate.py`, `tools/offline.py` | 258, 355 | Check challenge files and the lists before release; download the dependencies and serve the app offline |
 | M-12 Board | `assets/js/board.js` | 160 | Marker board: draw, erase, undo, clear, scroll with the text |
 
 #### Module dependencies
@@ -660,7 +660,7 @@ flowchart LR
 
 - `load_user(code, spec_json)` executes a prelude with what LeetCode's Python 3 has in scope (`typing`, `collections`, `heapq`, `bisect`, `math`, `itertools`, `functools`, `string`, `re`, `random`, `operator`, and the classes `ListNode`, `TreeNode`, `Node`), then the candidate's code, in a fresh namespace named `__main__`. It keeps the spec and executes the challenge's `checker` or `driver`, if any, in a separate namespace.
 - `run_case(case_json)`:
-  1. Decode the arguments; with `types`, build `ListNode`, `TreeNode` or graph `Node` structures from LeetCode's arrays.
+  1. Decode the arguments; with `types`, build `ListNode`, `TreeNode` or graph `Node` structures from LeetCode's arrays, and turn `float` arguments into floats.
   2. Produce the answer, with standard output redirected into a buffer:
      - `driver`: `run(ns, method, args)` decides;
      - `design`: create the class with the first operation, call each later one, collect what each returned;
@@ -671,22 +671,24 @@ flowchart LR
 
 ### 5.6 M-07 Data: design rules
 
-- Each challenge has 2 to 5 sample cases and at least 10 hidden cases (new files have at least 15) that cover minimum and maximum sizes, boundary values, disconnected or degenerate structures, and ordering variants; 2 to 4 of them are large, seeded inputs. A file stays under 300 KB.
+- Each challenge has 2 to 5 sample cases and at least 10 hidden cases (new files have at least 15) that cover minimum and maximum sizes, boundary values, disconnected or degenerate structures, and ordering variants; 2 to 4 of them are large, seeded inputs. A new file stays under 300 KB; Meeting Rooms (about 480 KB) and Top K Frequent Elements (about 2.3 MB) are older and larger.
 - Every `expected` value is computed by an independent reference solution; inputs respect the stated constraints. The reference must pass every case well within the time limit, and the starter code and a deliberately wrong solution must each fail at least one case (`tools/validate.py`).
 - Where several answers are valid, `compare` or `checker` is set accordingly.
-- Statements are written in the project's own words and checked against at least one public source; premium LeetCode problems follow NeetCode's version with LeetCode's Python 3 signature. Images belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; they are kept in `assets/img/<slug>-<n>`; trees, lists and grids are also given as LeetCode's arrays.
-- The manifest lists every problem in study order; a problem without a challenge file yet opens as a stub.
+- Statements are written in the project's own words and checked against at least one public source; premium LeetCode problems follow NeetCode's version with LeetCode's Python 3 signature. Images belong to LeetCode, except those the README credits to NeetCode and Wikimedia Commons; they are kept in `data/challenges/images/<slug>-<n>`; trees, lists and grids are also given as LeetCode's arrays.
+- Solutions are NeetCode's Python solutions, in NeetCode's order, changed only where this project's inputs or class names differ. Each is run on every case in Pyodide before it is added: one that gives a wrong answer is left out, one that exceeds a limit gets a `note`.
+- The manifest lists every problem in study order; a problem listed without a challenge file opens as a stub.
 
 ### 5.7 M-09 Dial, M-10 Roadmap and M-11 Tools: design
 
 - **Dial.** `initDial(knob, labels, angles, onChange)` places the labels at the given angles (−60°, 0°, 60°) and turns the knob by a CSS variable. A label click selects it; a knob click steps to the next position; a drag with pointer capture follows the pointer and snaps to the nearest position on release; arrow keys, Home and End step. It sets `aria-valuenow` and `aria-valuetext`. It returns an object whose `value` is the current position.
 - **Roadmap.** `loadPractice()` fetches the manifest and the categories into `PRACTICE`. `problemsIn`, `categoryBySlug`, `categoryOf` and `problemBySlug` are lookups. `drawRoadmap(svg, hrefOf)` sets the SVG's view box to fit every category, draws a Bézier curve from each category in `after` to the category, then for each category a link containing a rounded box (wider for names over 21 characters), its name and its problem count. Vertical positions are scaled by 0.55 to fit the screen.
 - **`tools/validate.py <file> <reference.py> [wrong.py …]`.** Checks the file's shape (section 4.6.1 and the rules above), then runs every case through the harness with the reference (each case within a fifth of the time limit), the starter code and each wrong solution. Prints `OK` or each problem found, and exits with an error status on failure.
-- **`tools/validate.py --data`.** Checks the manifest, categories and pool against each other and the challenge files (section 4.6.3), including that each problem's `id`, `title` and `difficulty` match its file; it reads only and prints one `FAIL` line per problem found.
+- **`tools/validate.py --data`.** Checks the manifest, categories and pool against each other and the challenge files (section 4.6.3), including that each problem's `id`, `title` and `difficulty` match its file, that every image exists and that every solution is complete and compiles; it does not run the solutions. It reads only and prints one `FAIL` line per problem found.
+- **`tools/offline.py`.** `download` fetches CodeMirror, Pyodide and the problems' videos into `offline/`, continuing where it stopped; `serve` serves the site from local copies, replacing the CDN addresses and video links as it sends the files; `status` lists what is missing.
 
 ### 5.8 Challenge bank
 
-The bank is the NeetCode 250 as listed in the manifest: 18 categories and 250 problems (Easy 60, Medium 155, Hard 35). A challenge file is being written for each, one agent per problem, each file passing `tools/validate.py`; until a problem has its file, practice shows it as a stub. `tools/build_manifest.py` reports how many problems have one.
+The bank is the NeetCode 250 as listed in the manifest: 18 categories and 250 problems (Easy 60, Medium 155, Hard 35). Every problem has a challenge file, with 874 solutions in all; 75 of the files show images, 130 in total. `tools/validate.py --data` reports how many problems have a file.
 
 The assessment wheel's pool (`data/assessment.json`) is the six original challenges:
 
@@ -726,7 +728,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 ├── site.webmanifest
 ├── robots.txt
 ├── sitemap.xml
-├── LICENSE
+├── LICENSE  LICENSE-NEETCODE
 ├── README.md
 ├── .editorconfig  .gitignore  .nojekyll
 ├── assets/
@@ -737,9 +739,10 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 ├── data/
 │   ├── manifest.json     the problems, difficulties and link buttons
 │   ├── categories.json   the roadmap's categories
-│   └── assessment.json   the assessment wheel's pool
-├── challenges/
-│   └── <slug>.json       one file per challenge
+│   ├── assessment.json   the assessment wheel's pool
+│   └── challenges/
+│       ├── <slug>.json   one file per challenge: statement, tests and solutions
+│       └── images/       the statements' images, <slug>-<n>
 ├── tools/{validate.py, offline.py}
 └── docs/V-MODEL.md
 ```
@@ -753,7 +756,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 | Separation | No inline logic in HTML except the structured-data block; data never embedded in code |
 | Compatibility | Standard APIs; `webkit` fallback for full screen; `-webkit-user-select` |
 | Dependencies | Only two third-party libraries, pinned to exact versions |
-| Naming | Challenge files are named by the LeetCode slug, which is also the name used in the address and the manifest |
+| Naming | Challenge files are named by the LeetCode slug, as in the manifest, and their images `<slug>-<n>`; addresses use the LeetCode number |
 | Navigation | Page links are `<a href data-nav>`; every page change goes through `go()` or `backTo()`, never by setting `location` |
 | Data | No problem, category or link is written in code; they come from the manifest (FR-24) |
 | Design system | Colours and font sizes only from the CSS variables in `styles.css`; gate pages reuse the `.gatebox` and `.box-head` styles |
@@ -764,8 +767,8 @@ There is no build step. A release is a commit on `main` with the release raised 
 
 ### 6.5 Procedure: adding a challenge
 
-1. Write `challenges/<slug>.json` (section 4.6.1), the statement in your own words; compute every `expected` value with a reference solution.
-2. Run `python -I tools/validate.py challenges/<slug>.json <reference.py> <wrong.py>` until it prints `OK`. Keep the reference and wrong solutions outside the repository.
+1. Write `data/challenges/<slug>.json` (section 4.6.1), the statement in your own words; compute every `expected` value with a reference solution. Put its images in `data/challenges/images/` and, for the solutions menu, add `solutions` (section 5.6).
+2. Run `python -I tools/validate.py data/challenges/<slug>.json <reference.py> <wrong.py>` until it prints `OK`. Keep the reference and wrong solutions outside the repository.
 3. If the problem is new to the practice pages, add it to `data/manifest.json` (and its category, if new); then run `python -I tools/validate.py --data` and fix anything it reports.
 4. For the assessment wheel, add the name to `data/assessment.json`.
 5. Open `?page=code-problem&problem=<id>` and run test ST-12 (correct solution accepted, wrong solution rejected).
@@ -898,7 +901,7 @@ Level: the complete System in a real browser, against the system requirements an
 | ST-34 | Consistent pages | Visit every gate page | The coding page's header bar on all; ← Back at the top left of every page but the dial; no hint lines on the dial | FR-19, FR-23 | Planned |
 | ST-35 | New-tab links | Ctrl-click and middle-click a roadmap box, a problem title and ← Back | Each opens in a new tab at the right address; the current tab is unchanged | FR-18, FR-21 | Planned |
 | ST-36 | Practice link buttons | Click 🎥, 📄 and 🔗 on a list row and on a coding page | The video, NeetCode page and LeetCode page open in new tabs; the current page is unchanged | FR-21, FR-22 | Planned |
-| ST-37 | NeetCode 250 coverage | Open every problem in the manifest | Every problem with `file: true` shows a statement and tests; Submit with its reference solution is Accepted | FR-22, FR-25 | Planned |
+| ST-37 | NeetCode 250 coverage | Open every problem in the manifest | Every problem shows a statement, tests and solutions; Submit with its reference solution is Accepted | FR-22, FR-25 | Planned |
 
 ### 9.2 Non-functional system tests
 
@@ -909,7 +912,7 @@ Level: the complete System in a real browser, against the system requirements an
 | ST-22 | Maximum input | Submit a linear-time solution to each challenge | Accepted within 5 s per case | NFR-03 | Planned |
 | ST-23 | Compatibility | Repeat ST-05, ST-08, ST-11 on Chrome, Edge, Firefox (Windows, macOS, Linux) and Safari (macOS) | All pass | NFR-02, NFR-10 | Planned |
 | ST-24 | Injection | Put `<img src=x onerror=alert(1)>` in a test challenge title and a candidate `print` | Rendered as text; no script runs | NFR-05 | Planned |
-| ST-25 | Path handling | Open `?challenge=../README`, `?challenge=a/b` | "invalid challenge name"; no request outside `challenges/` | NFR-05 | Planned |
+| ST-25 | Path handling | Open `?challenge=../README`, `?challenge=a/b` | "invalid challenge name"; no request outside `data/challenges/` | NFR-05 | Planned |
 | ST-26 | Privacy | Inspect cookies and network requests | No cookies; only requests to the host, jsDelivr and cdnjs | NFR-06 | Planned |
 | ST-27 | Discoverability | Validate head metadata, `robots.txt`, `sitemap.xml`, manifest and favicons with standard validators | No errors; robots allows indexing; canonical and sitemap addresses are consistent | NFR-08 | Planned |
 | ST-28 | Error page | Open an unknown path on the live site | `404.html` served, with `noindex` | NFR-08 | Planned |
@@ -990,6 +993,9 @@ The following checks have been performed by static analysis of the files, by scr
 | Manifest as data source (v1.1) | The navigation run above repeated after moving all practice data to `data/manifest.json`; screenshots of a problem list and a coding page | All passed; lists, durations and link buttons drawn from the manifest |
 | Harness v2 (v1.1) | Scripted cases: linked list, tree and graph conversion; in place; design; driver; checker; `float`, `unordered`, `unordered-deep`, `exact` (UT-07 to UT-09, UT-21, UT-22) | Right answers judged right, a deliberately wrong answer judged wrong |
 | Challenge files (v1.1) | `tools/validate.py` on the six original files and the files written so far, each with a reference and a wrong solution (UT-24) | `OK` for each; files still being written are validated as they are added |
+| Solutions (v1.4) | Every solution run on its problem's cases in CPython and in Pyodide 0.26.4 under Node.js, 5 s per case; after three timeouts a solution's remaining cases are skipped (UT-30) | 874 solutions, no wrong answer; 145 carry a note for the time, recursion or API-call limit; one more left out, because the checker of Construct Quad Tree rejects shared nodes |
+| Solutions menu (v1.4) | Headless Chrome, 12 checks: menu, own code kept and restored, Reset, reload, next problem, assessment without the menu (IT-39) | All passed |
+| Data folder (v1.5) | Headless Chrome: all 250 challenge files, 874 solutions and every statement image load from `data/challenges/`; a practice Submit; an assessment opens | All passed |
 | Data checks (v1.1) | `tools/validate.py --data` (UT-26, UT-27) | 250 problems, 18 categories, 6 in the pool, no failures |
 
 ---
@@ -1050,7 +1056,7 @@ Coverage rule: every requirement has at least one system-level test; every funct
 | R-02 | The rules screen, full-screen mode and copy block are honor-system controls | They cannot detect other tools, a second device or leaving full screen | Combine with a live interview; this is a deterrent, not a proctoring system |
 | R-03 | Dependency on public CDNs | Page cannot run Python if a CDN is blocked or down | Versions are pinned; `tools/offline.py` runs the app from local copies |
 | R-04 | First load downloads about 10 MB | Slow start on poor connections | Load in the background behind the rules screen; cached afterwards |
-| R-05 | Python's default recursion limit applies | Deep recursive solutions fail with a runtime error | Challenges avoid inputs that need recursion deeper than about 1 000 |
+| R-05 | Python's default recursion limit applies | Deep recursive solutions fail with a runtime error | A challenge's reference solution stays within it; solutions in the menu that exceed it carry a note |
 | R-06 | Execution time in WebAssembly is slower than native Python | Valid but slow solutions may hit the time limit | Limits set to 5 s per case; inputs sized for linear and n log n solutions |
 | R-07 | Elapsed-time limits cannot verify algorithmic complexity | A slower algorithm can pass on small inputs | Add larger hidden inputs; the follow-up is advisory |
 | R-08 | Browser behaviours differ (full screen on iPhone, storage in private modes) | Reduced features on some clients | Feature detection and guarded calls; documented support scope |
@@ -1110,6 +1116,9 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
   "params": ["intervals"],
   "starterCode": "class Solution:\n    def canAttendMeetings(self, intervals):\n        pass\n",
   "timeLimitMs": 5000,
+  "solutions": [
+    { "name": "Sorting", "time": "O(n log n)", "space": "O(n)", "code": "class Solution:\n    ..." }
+  ],
   "testcases": [
     { "args": [[[7,10],[2,4]]], "expected": true, "hidden": false },
     { "args": [[]], "expected": true, "hidden": true }
@@ -1134,8 +1143,9 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0 | 2026-11-24 | Initial V-model documentation |
+| 1.5 | 2026-12-26 | Document reviewed against the current files: solutions, images, `float`, `tools/offline.py` and the complete challenge bank described; `challenges/` moved to `data/challenges/`, and the statements' images from `assets/img/` to `data/challenges/images/` |
 | 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ← Back, link and marker buttons at the right of the bar |
 | 1.3 | 2026-12-25 | Marker board on the coding page (FR-26, M-12); Title and difficulty of a problem on one row, its link buttons in the bar above; Images in 75 problem statements, saved in `assets/img` and written `![alt](assets/img/<file>)` in `description` and `explanation`; `tools/validate.py --data` checks that they exist; NFR-11 and R-12 changed to allow them, stating that they belong to LeetCode |
 | 1.2 | 2026-12-18 | Every page of a mode named after it (`code-rules`, `code-selection`, `code-assessment`, `code-practice`, `code-category`, `code-problem`), with no redirects from earlier names; problems and challenges named by LeetCode number in addresses; practice data split into `data/manifest.json`, `data/categories.json` and `data/assessment.json`; `tools/validate.py --data` replaces `tools/build_manifest.py`; release number (`?v=`) on every file the page loads; sitemap of every practice page, assessment challenges `noindex`; pages laid out like the coding view, with no countdown |
 | 1.1 | 2026-12-18 | Two modes of four pages each (section 4.4.1): mode dial, practice roadmap, problem lists and practice coding page; addresses and browser history for every page; ← Back on every page; practice timer; all practice data in `data/manifest.json`; harness for every LeetCode problem kind; `tools/validate.py` and `tools/build_manifest.py`; NeetCode 250 challenge bank in progress. New SN-10, SN-11, FR-21 to FR-25, NFR-12, DD-11 to DD-18, M-11, UT-21 to UT-29, IT-23 to IT-37, ST-33 to ST-37, AT-10, AT-11, R-12 to R-16 |
+| 1.0 | 2026-11-24 | Initial V-model documentation |

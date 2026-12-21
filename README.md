@@ -53,15 +53,15 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Mode selector:** the site opens on a rotary dial with three positions: Off, Assessment and Practice. Turn it by clicking a label, clicking the knob, dragging it or with the arrow keys; Continue (or Enter) opens the chosen mode. Off chooses nothing.
 - **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
 - **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
-- **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. Problems with a challenge file run their tests; the others have the editor only, with no tests yet.
-- **Solutions menu:** in practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity. Your own code is kept: **My code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
+- **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. All 250 problems have a statement, tests and solutions.
+- **Solutions menu:** 874 NeetCode solutions, usually two to five per problem. In practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity; a note marks the ones that may exceed a limit on the largest tests. Your own code is kept: **My code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
 - **Marker board:** 🖍️ in the coding page's top bar, at the right end after the 🎥, 📄 and 🔗 buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
 - **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
 - **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
 - **Fixed challenge links:** `?challenge=<id>` (the LeetCode number) opens one specific challenge, with no wheel; a link naming the challenge still works and is rewritten to its number.
 - **Page in the address, with working Back and Forward:** every step has its own address and history entry, and its own tab title. See [Addresses](#addresses).
-- **Challenge bank:** each challenge is one JSON file, with no code change needed to add one.
+- **Challenge bank:** each challenge is one JSON file with its statement, tests and solutions, and its images are in the folder beside it. Adding one needs no code change.
 - **Protected statement:** the problem text cannot be selected, copied or dragged.
 - **Works offline:** one script downloads the editor, Python and the videos, and runs the app with no Internet. See [Offline use](#offline-use).
 - **Search-ready:** meta tags, Open Graph and Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, favicon set and a web manifest.
@@ -114,7 +114,7 @@ python -I tools/offline.py serve
 | `--no-videos` | Only the editor and Python |
 | `--cookies-from-browser <browser>` | Uses that browser's YouTube sign-in, for when YouTube asks to confirm you are not a bot |
 
-- **Video names:** each video is named like its challenge file: `offline/videos/two-sum.mp4` for `challenges/two-sum.json`.
+- **Video names:** each video is named like its challenge file: `offline/videos/two-sum.mp4` for `data/challenges/two-sum.json`.
 - **Differences offline:** 🎥 plays the local video, or opens YouTube if it is not downloaded yet. The NeetCode and LeetCode buttons are left out because those sites need Internet. Code saved at another address, such as the live site or port 8000, does not appear here. If port 8765 is taken, use `serve --port <number>`.
 - **Keep `offline/` out of the repository:** git ignores it. The videos belong to their authors and are for your own offline use, subject to YouTube's terms.
 
@@ -124,7 +124,7 @@ python -I tools/offline.py serve
  Browser
  ├── index.html ── assets/js/app.js        page logic, panes, results
  │                 assets/js/wheel.js      challenge wheel
- │                 fetch ─► challenges/*.json   problem, starter code, tests
+ │                 fetch ─► data/challenges/*.json   problem, starter code, tests, solutions
  │
  └── Web Worker ── assets/js/pyodide-worker.js
                    └── Pyodide (from CDN, or offline/) + assets/python/harness.py
@@ -166,12 +166,12 @@ Every step of both modes has an address of its own:
 
 ## Challenge bank
 
-Three lists in `data/` say what the site offers; `challenges/` holds only the challenge files. The roadmap, the problem lists and the link buttons are drawn from them, with nothing hard-coded in the page, so a problem, a category or a link type is added by editing them:
+Everything the site offers is in `data/`: three lists, and `data/challenges/` with one file per problem and their images in `data/challenges/images/`. The page loads the lists once and each challenge file only when its problem is opened. The roadmap, the problem lists and the link buttons are drawn from them, with nothing hard-coded in the page, so a problem, a category or a link type is added by editing them:
 
 - **`manifest.json`: the problems.** `{ "difficulties", "links", "problems" }`:
   - `difficulties`: their order in the summaries;
   - `links`: the buttons of each problem, `{ "key", "icon", "title", "url" }`, where `url` is filled in from the problem's fields, e.g. `https://leetcode.com/problems/{slug}/`;
-  - `problems`: in list order, `{ "id", "slug", "title", "category", "difficulty", "minutes", "youtube" }`: `id` is the LeetCode number (used in addresses), `category` a category's slug, `youtube` the video's id. A problem without a challenge file yet opens with its links and an editor only.
+  - `problems`: in list order, `{ "id", "slug", "title", "category", "difficulty", "minutes", "youtube" }`: `id` is the LeetCode number (used in addresses), `category` a category's slug, `youtube` the video's id. A problem added without a challenge file opens with its links and an editor only.
 - **`categories.json`: the roadmap**, `[{ "name", "slug", "x", "y", "after" }]`: `x` and `y` place the box on the map, `after` lists the slugs of the categories it follows (drawn as curves).
 - **`assessment.json`: the assessment wheel's pool**, a list of challenge slugs.
 
@@ -179,14 +179,14 @@ Three lists in `data/` say what the site offers; `challenges/` holds only the ch
 
 Each challenge file has a few sample cases and a larger set of hidden edge cases, including maximum-size inputs. The expected answers were computed with reference solutions, which are kept out of the repository.
 
-The solutions shown in practice are in the challenge files too, 874 in all, so anyone can read them, including those of the assessment challenges.
+The solutions shown in practice are separate from those: they are NeetCode's, 874 in all, stored in the challenge files. Each was run on its problem's cases in Pyodide: none gives a wrong answer, and one that is too slow or recurses too deeply for some cases carries a `note`. Anyone can read them, including those of the assessment challenges.
 
 ## Adding a challenge
 
-1. Write `challenges/<slug>.json`, named by the problem's LeetCode slug (see the reference below; copy an existing file to start). Write the statement in your own words.
+1. Write `data/challenges/<slug>.json`, named by the problem's LeetCode slug (see the reference below; copy an existing file to start). Write the statement in your own words. Put its images, if any, in `data/challenges/images/` as `<slug>-<n>.png` or `.jpg`, and its `solutions`, if any, in the order the menu should show them.
 2. Check it with a reference solution and a wrong one, kept outside the repository:
-   `python -I tools/validate.py challenges/<slug>.json path/to/reference.py path/to/wrong.py`
-   It checks the file's shape and runs every case through the page's own harness: the reference must pass every case well within the time limit, and the starter code and the wrong solution must each fail at least one.
+   `python -I tools/validate.py data/challenges/<slug>.json path/to/reference.py path/to/wrong.py`
+   It checks the file's shape and runs every case through the page's own harness: the reference must pass every case well within the time limit, and the starter code and the wrong solution must each fail at least one. It does not run the file's own `solutions`, only checks that they are complete and compile: try them in the page.
 3. Add its entry to `data/manifest.json` (`id`, `title` and `difficulty` as in the file, plus `slug`, `category`, `minutes`, `youtube`) and, unless it is an assessment challenge, its address to `sitemap.xml` (`?page=code-problem&amp;problem=<id>`), then run `python -I tools/validate.py --data`.
 4. For the assessment wheel, also add its slug to `data/assessment.json`, and keep it out of `sitemap.xml`: its practice page is marked `noindex`, so search engines do not show it.
 5. Open `http://localhost:8000/?page=code-problem&problem=<id>` (the challenge file's `id`) and try it.
@@ -221,7 +221,7 @@ The solutions shown in practice are in the challenge files too, 874 in all, so a
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `id`, `title`, `difficulty` | yes | LeetCode number, heading, and Easy, Medium or Hard (shown beside the title) |
-| `description`, `examples`, `constraints` | yes | Statement text. Backticks and `**bold**` are supported. An image is `![alt](assets/img/<slug>-<n>.png)`: a paragraph of its own in `description`, or at the start of an example's `explanation`, which shows it above that example's input |
+| `description`, `examples`, `constraints` | yes | Statement text. Backticks and `**bold**` are supported. An image is `![alt](data/challenges/images/<slug>-<n>.png)`: a paragraph of its own in `description`, or at the start of an example's `explanation`, which shows it above that example's input |
 | `function`, `params` | yes | Method name and parameter names (a design problem has no `function`, and its params are `["operations", "arguments"]`) |
 | `starterCode` | yes | Initial editor content |
 | `testcases` | yes | `args` is the list of arguments, `expected` the answer, `hidden` marks cases that run only on Submit |
@@ -234,7 +234,7 @@ How an answer is produced and checked (all optional; `assets/python/harness.py` 
 | Field | Meaning |
 | --- | --- |
 | `compare` | `"exact"` (default), `"unordered"` (a list in any order), `"unordered-deep"` (a list of lists, both in any order) or `"float"` (within 1e-5) |
-| `types` | `{ "args": [...], "return": ... }` turns JSON into LeetCode's `ListNode`, `TreeNode` or graph `Node` and back: a list is `[1,2,3]`, a tree is LeetCode's level order `[3,9,20,null,null,15,7]`, a graph an adjacency list. `"float"` keeps a whole number such as `2.0` a float |
+| `types` | `{ "args": [...], "return": ... }` one entry per argument, `null` for a plain value: turns JSON into LeetCode's `ListNode`, `TreeNode` or graph `Node` and back: a list is `[1,2,3]`, a tree is LeetCode's level order `[3,9,20,null,null,15,7]`, a graph an adjacency list. `"float"` keeps a whole number such as `2.0` a float (JavaScript would send it as `2`) |
 | `inPlace` | the index of the argument the method changes; that argument after the call is the answer |
 | `design` | `true` for a class-design problem: `args` is `[operations, arguments]`, as on LeetCode, and the answer is the list of what each call returned |
 | `checker` | Python source defining `check(args, result, expected)`, for problems with more than one right answer |
@@ -268,16 +268,17 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 │   │   ├── roadmap.js          practice data (manifest and categories) and the roadmap drawing
 │   │   └── pyodide-worker.js   Python worker
 │   ├── python/harness.py       test harness, run inside Pyodide and by tools/validate.py
-│   └── img/                    icons, social preview image and the statements' images (<slug>-<n>)
+│   └── img/                    icons and social preview image
 ├── data/
 │   ├── manifest.json           the problems, their difficulties and link buttons
 │   ├── categories.json         the roadmap's categories
-│   └── assessment.json         the assessment wheel's challenge slugs
-├── challenges/
-│   └── <slug>.json             one file per challenge
+│   ├── assessment.json         the assessment wheel's challenge slugs
+│   └── challenges/
+│       ├── <slug>.json         one file per challenge: statement, tests and solutions
+│       └── images/             the statements' images (<slug>-<n>)
 ├── tools/
 │   ├── validate.py             checks a challenge file against reference and wrong solutions,
-│   │                           and with --data the manifest, categories and pool
+│   │                           and with --data the lists, images, solutions and sitemap
 │   └── offline.py              downloads the editor, Python and videos, and serves the app offline
 ├── offline/                    made by offline.py, ignored by git: videos/<slug>.mp4, vendor/, venv/
 └── docs/
@@ -288,7 +289,7 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 
 The site is plain static files, so any static host works. For GitHub Pages:
 
-1. Raise the release in `index.html`: every `?v=` on the site's scripts and style sheet, e.g. `app.js?v=1.2` to `?v=1.3`. The page adds the same number to every file it loads afterwards (data, challenges, the harness, the Python worker), so browsers fetch the new copies instead of mixing them with cached old ones. `python -I tools/validate.py --data` fails if the numbers differ.
+1. Raise the release in `index.html`: every `?v=` on the site's scripts and style sheet, e.g. `app.js?v=1.2` to `?v=1.3`. The page adds the same number to every file it loads afterwards (data, challenges, the harness, the Python worker), so browsers fetch the new copies instead of mixing them with cached old ones. `python -I tools/validate.py --data` fails if the numbers differ. Raise it after the last change to any of these files: a browser that already loaded a file under a number keeps that copy.
 2. Push the repository to GitHub.
 3. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
 4. The site address is `https://ainlamyae.github.io/coding-interview-sandbox/`. If you fork the project, or use a custom domain or another repository name, replace that address in:
@@ -303,7 +304,7 @@ The site is plain static files, so any static host works. For GitHub Pages:
 - **Solutions are not secret.** Assessment mode hides the solutions menu, but a candidate can open the same problem in practice, or read its challenge file.
 - **Tests are not secret.** The tests are static files that the browser downloads, so anyone with dev tools can read them. "Hidden" only means not shown in the page. Keeping tests truly secret needs a backend that runs the code and returns only the verdict.
 - **Honor system.** The rules page, full-screen mode and the copy block on the statement deter casual cheating. They cannot detect other tools, a second device or leaving full screen.
-- **Public site.** Search engines can index the page and the challenge files. Do not put anything confidential in `challenges/`.
+- **Public site.** Search engines can index the page and the challenge files. Do not put anything confidential in `data/challenges/`.
 - **Sandbox.** Candidate code runs inside WebAssembly in a Web Worker, in the candidate's own browser. It has no access to your files or network through Python.
 - **Performance.** Pyodide is about 10 MB on the first load, then cached. Python code runs slower than native Python.
 - **Recursion.** Python's default recursion limit applies, so very deep recursive solutions fail with a runtime error.

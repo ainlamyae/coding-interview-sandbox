@@ -7,7 +7,7 @@
 download puts all of it in offline/, which git ignores:
     offline/vendor/<host>/...   CodeMirror and Pyodide, copied from their CDNs
     offline/videos/<slug>.mp4   the YouTube video of each problem in data/manifest.json, named like
-                                its challenge file: two-sum.mp4 for challenges/two-sum.json
+                                its challenge file: two-sum.mp4 for data/challenges/two-sum.json
     offline/venv/               yt-dlp, the YouTube downloader, kept apart from your Python
 It can be stopped and run again at any time: files already there are skipped. It needs ffmpeg,
 and Node.js or Deno, which yt-dlp uses to read YouTube's pages.
