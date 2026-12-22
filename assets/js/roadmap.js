@@ -1,14 +1,16 @@
 /* The practice pages' data, so a problem, a category or a link button is added there with no
    code change (python -I tools/validate.py --data checks them):
-     data/manifest.json    { difficulties, links, problems }
+     data/manifest.json    { difficulties, links, ai, problems }
        difficulties: their order in the summaries
        links:        [{ key, icon, title, url }]: each problem's buttons; url is filled in from the
                      problem's fields, e.g. {slug}
+       ai:           [{ key, title, url, ask }]: the sites of the "Ask AI" menu; ask is the address
+                     that takes the question as {prompt}, left out when the site has none
        problems:     [{ id, slug, title, category, difficulty, minutes, youtube }], in list order;
                      id is the LeetCode number, which names the problem in its page's address
      data/categories.json  [{ name, slug, x, y, after }]: the roadmap's boxes, x and y their
                      place on the map, after the slugs of the categories they follow */
-let PRACTICE = { difficulties: [], links: [], categories: [], problems: [] };
+let PRACTICE = { difficulties: [], links: [], ai: [], categories: [], problems: [] };
 
 async function loadPractice() {
   const get = async (path) => {

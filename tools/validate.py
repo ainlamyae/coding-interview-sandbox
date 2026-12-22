@@ -13,7 +13,7 @@ page shows are a separate thing: they are in the challenge file, under "solution
 
 --data checks that data/manifest.json, data/categories.json and data/assessment.json fit
 together and agree with the challenge files: every category a problem or a curve names
-exists, slugs and ids are unique, every difficulty is listed, every link is complete, each
+exists, slugs and ids are unique, every difficulty is listed, every link and AI site is complete, each
 problem's id, title and difficulty match its challenge file, every challenge in the
 assessment pool has a file, every image a statement shows exists, every solution has a name,
 time, space and code that compiles, and sitemap.xml lists exactly the home page, the roadmap, every
@@ -149,6 +149,16 @@ def check_data():
         for k in ("key", "icon", "title", "url"):
             if not l.get(k):
                 fail("link %r has no %s" % (l.get("key"), k))
+    dupes("ai sites: key", [a.get("key") for a in manifest.get("ai", [])])
+    for a in manifest.get("ai", []):
+        for k in ("key", "title", "url"):
+            if not a.get(k):
+                fail("ai site %r has no %s" % (a.get("key"), k))
+        for k in ("url", "ask"):
+            if k in a and not str(a[k]).startswith("https://"):
+                fail("ai site %r: %s must start with https://" % (a.get("key"), k))
+        if "ask" in a and "{prompt}" not in a["ask"]:
+            fail("ai site %r: ask must contain {prompt}" % a.get("key"))
     for p in items:
         for k in ("slug", "title", "category", "difficulty"):
             if not p.get(k):

@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=1.9">
+<link rel="stylesheet" href="assets/css/styles.css?v=2.2">
 </head>
 <body>
 <div id="gate">
@@ -127,10 +127,12 @@
         <span class="away" id="awayNote" hidden></span>
         <span class="spacer"></span>
         <span class="timer" id="timer" title="Time spent on this challenge" aria-label="Time spent">00:00</span>
-        <select id="solutionSelect" aria-label="Solution shown in the editor" hidden></select>
         <button class="btn ghost" id="resetBtn" title="Restore the starter code, or the solution shown">Reset</button>
         <button class="btn" id="runBtn">Run</button>
         <button class="btn primary" id="submitBtn">Submit</button>
+        <button class="btn" id="aiBtn" title="Ask an AI site about this problem and your code" aria-haspopup="true" aria-expanded="false" aria-controls="aiMenu" hidden>Ask AI ▾</button>
+        <div id="aiMenu" role="group" aria-label="Ask AI" hidden></div>
+        <select id="solutionSelect" aria-label="Solution shown in the editor" hidden></select>
       </div>
       <div id="editorHost"></div>
     </section>
@@ -158,10 +160,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script src="assets/js/wheel.js?v=1.9"></script>
-<script src="assets/js/dial.js?v=1.9"></script>
-<script src="assets/js/roadmap.js?v=1.9"></script>
-<script src="assets/js/board.js?v=1.9"></script>
-<script src="assets/js/app.js?v=1.9"></script>
+<script src="assets/js/wheel.js?v=2.2"></script>
+<script src="assets/js/dial.js?v=2.2"></script>
+<script src="assets/js/roadmap.js?v=2.2"></script>
+<script src="assets/js/board.js?v=2.2"></script>
+<script src="assets/js/app.js?v=2.2"></script>
 </body>
 </html>

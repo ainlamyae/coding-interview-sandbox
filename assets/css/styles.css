@@ -120,6 +120,12 @@ textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: 
 #solutionSelect[hidden] { display: none; }
 #solutionSelect:hover { filter: brightness(1.15); }
 #solutionSelect:focus-visible { outline: 2px solid var(--blue); }
+/* practice: the "Ask AI" menu; fixed, because the editor's panel cuts off what overflows it */
+#aiBtn { flex: none; padding: 5px 10px; font-weight: 400; white-space: nowrap; }
+#aiBtn[hidden], #aiMenu[hidden] { display: none; }
+#aiMenu { position: fixed; z-index: 50; width: 180px; padding: 6px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 16px rgba(0,0,0,.5); }
+#aiMenu a { display: flex; justify-content: space-between; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
+#aiMenu a:hover, #aiMenu a:focus-visible { background: var(--control); outline: none; }
 /* results */
 .casebar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .chip { border: 0; background: var(--surface); color: var(--text); font: inherit; padding: 3px 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; }

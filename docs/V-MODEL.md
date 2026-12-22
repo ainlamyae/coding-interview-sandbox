@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document ID | CIS-VM-001 |
-| Version | 1.5 |
+| Version | 1.6 |
 | Date | 2026-12-26 |
 | Status | Draft for review |
 | Product | Coding Interview Sandbox |
@@ -178,6 +178,7 @@ Priority: M = must, S = should.
 | FR-25 | The System shall accept solutions in LeetCode's Python 3 form for every kind of NeetCode 250 problem: linked lists, binary trees and graphs given as LeetCode's arrays; methods that change an argument in place; class-design problems given as lists of operations; and interactive APIs. | SN-01, SN-10 | M |
 | FR-26 | The coding page shall have one bar with ← Back, the Description tab and, at its right end, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
 | FR-27 | The practice coding page shall offer a menu of the problem's solutions, by name with time and space complexity. Choosing one shall show its code in the editor, where it can be changed and run; the user's own code shall be kept and shall return on choosing My code. An assessment shall not show the menu. | SN-10 | S |
+| FR-28 | The practice coding page shall offer a menu of AI sites. Choosing one shall open that site in a new tab with a question made of the problem and the code in the editor, and copy the question to the clipboard. It shall need no API key, and an assessment shall not show the menu. | SN-10 | S |
 
 ### 3.4 Non-functional requirements
 
@@ -188,7 +189,7 @@ Priority: M = must, S = should.
 | NFR-03 | Performance | After the first load, a Run on a sample set shall complete within the per-case time limit; Python shall be ready within 30 seconds on a 20 Mbit/s connection (about 10 MB first download, then cached). |
 | NFR-04 | Responsiveness | A candidate program that loops forever shall not make the page unresponsive, and shall be reported within the time limit plus 1 second. |
 | NFR-05 | Security | The System shall escape all challenge, manifest and result text before rendering, shall accept challenge names only of the pattern `[A-Za-z0-9_-]+`, shall open only categories and problems the manifest lists, and shall run candidate code only inside the browser sandbox. |
-| NFR-06 | Privacy | The System shall not use cookies, analytics or server-side storage. Candidate code and timer values stay in the candidate's browser. |
+| NFR-06 | Privacy | The System shall not use cookies, analytics or server-side storage. Candidate code and timer values stay in the candidate's browser, except when the user sends the code to an AI site (FR-28). |
 | NFR-07 | Maintainability | Markup, styles, logic, worker, harness and data shall be in separate files; challenge data shall be separate from code. |
 | NFR-08 | Discoverability | The page shall provide description, robots, canonical, Open Graph, Twitter and JSON-LD metadata, a sitemap, a `robots.txt` that allows indexing, and a favicon set. |
 | NFR-09 | Usability | Controls shall be labelled in plain English; the result panel shall always state the verdict first. |
@@ -293,6 +294,7 @@ Architectural style: client-side single-page application with an address-driven 
 | DD-15 | All practice data in two files read at start-up: the manifest (problems) and categories (the roadmap) | Categories, problems and links change without code changes (FR-24) | Data inside `roadmap.js` |
 | DD-16 | Gate pages share one grid cell; a hidden page keeps its size (`visibility: hidden`) | Every gate page has the size of the largest, so pages do not jump when navigating | A fixed size per page |
 | DD-17 | Reference solutions are kept outside the repository; the validator takes them as arguments | They serve only validation; the solutions shown in practice are separate (DD-19) | Solutions committed next to the challenge files |
+| DD-20 | Ask AI opens the site's own page with the question in the address, and always copies it | No key, cost or server; works with the user's own account. The address parameters are not documented by every site and can change, so the copy is the fallback | Calling an AI service from the page (needs a key, which a static site cannot keep secret) |
 | DD-19 | The solutions menu's code is in the challenge files, also for the assessment challenges | Works offline and with no extra request; the same solutions are already public on NeetCode. Accepted cost: a candidate can find them in practice or in the file | Leave out the assessment challenges; a separate file per problem |
 | DD-18 | Back or Forward during an assessment reloads the page at the new address | Full screen and the timer end cleanly; the rules then show again with the same pick | Rebuilding the page state in place |
 
@@ -483,6 +485,7 @@ The file is named by the problem's LeetCode slug, `data/challenges/<slug>.json`,
 | --- | --- | --- |
 | `difficulties` | string[] | Difficulty names, in the order the summaries show them |
 | `links` | object[] | `{key, icon, title, url}`: the buttons each problem shows, in order; `url` is filled in from the problem's fields, e.g. `{slug}` |
+| `ai` | object[] | `{key, title, url, ask?}`: the sites of the Ask AI menu; `ask` holds `{prompt}`, replaced by the question |
 | `problems` | object[] | `{id, slug, title, category, difficulty, minutes, youtube}`, in study order; `id` the LeetCode number, `category` a category's slug, `minutes` the video length, `youtube` the video's id |
 
 `categories.json`: `[{name, slug, x, y, after}]`, a roadmap box each; `x`, `y` its place on the map; `after` the slugs of the categories it follows.
@@ -578,7 +581,7 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 | --- | --- | --- | --- |
 | M-01 Page | `index.html` | 167 | Structure, the gate's pages, metadata, script loading |
 | M-02 Styles | `assets/css/styles.css` | 173 | Theme, layout, gate boxes, dial, roadmap, problem list, solutions menu, marker board, wheel, footer, timer |
-| M-03 Controller | `assets/js/app.js` | 817 | Router and history, the two modes' pages, challenge loading, editor, solutions menu, execution control, results, timer, resizing |
+| M-03 Controller | `assets/js/app.js` | 886 | Router and history, the two modes' pages, challenge loading, editor, solutions menu, execution control, results, timer, resizing |
 | M-04 Wheel | `assets/js/wheel.js` | 60 | Draw and animate the wheel, stop on a target |
 | M-05 Worker | `assets/js/pyodide-worker.js` | 31 | Host Pyodide, relay messages |
 | M-06 Harness | `assets/python/harness.py` | 248 | Execute and judge candidate code per case; LeetCode data structures |
@@ -615,6 +618,7 @@ flowchart LR
 | `loadStub(p)` | Show a practice problem without a challenge file: title, difficulty, links, an editor, no tests | FR-22 |
 | `listChallenges()`, `prettyName(slug)` | Read `data/assessment.json`; a challenge's title from the manifest, or made from its slug | FR-08, FR-14 |
 | `renderSolutions()`, `openSolution(next)` | Fill the solutions menu (practice only); show a solution or the user's own code in the editor. A solution is never saved as the user's code | FR-27 |
+| `aiQuestion()`, `openAi()`, `copyText(text)` | Build the question from the problem and the editor; show the menu of sites; copy the question. A question whose address exceeds 8 000 characters is only copied | FR-28 |
 | `renderDescription()` | Build the statement HTML from escaped fields; in practice, add the problem's link buttons | FR-01, FR-22, NFR-05 |
 | `initEditor()` | Create the CodeMirror editor, or reuse it for the next practice problem; restore saved code, bind shortcuts; fall back to a text area when CodeMirror is missing | FR-02, FR-03 |
 | `lockClipboard(el)` | Block copy, cut, paste, drop and their shortcuts in the editor, during an assessment only | FR-13 |
@@ -865,6 +869,7 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-37 | Editor clipboard | Paste by mode | Paste into the editor in practice, then during an assessment | Pasted in practice; blocked in the assessment | FR-13 | Planned |
 | IT-38 | Marker board | Draw on a problem | Open the board; draw on the text and on the editor; scroll; erase; Undo; Clear; Ctrl+Z; Done; type in the editor; open another problem and come back | Marks on the text scroll with it; each step undone once; the page works again after Done; each problem shows its own marks | FR-26 | Verified (automated) |
 | IT-39 | Solutions menu | Own code kept | In practice, type code; open a solution; Run; change it; Reset; choose My code; reload; open the same problem as an assessment | Solution shown and Accepted; Reset restores it; own code returns, also after the reload; no menu in the assessment | FR-27 | Verified (automated) |
+| IT-40 | Ask AI menu | Question and links | In practice, open the menu with starter code, own code and a solution shown; choose a site; open an assessment | Question fits each case; the address decodes to it; the clipboard holds it; the site opens in a new tab; no menu in the assessment | FR-28 | Verified (automated); that each site shows the question is Planned |
 
 Exit criterion: all integration tests pass; every message type in section 4.7.1 has been exercised.
 
@@ -1031,6 +1036,7 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-25 | DD-04, 5.5 | M-06 | UT-21, UT-22, UT-23 | IT-30 | ST-37 | AT-10 |
 | FR-26 | n/a | M-12, M-03 `showProblem`, M-01, M-02 | UT-19 | IT-38 | n/a | n/a |
 | FR-27 | DD-19 | M-03 `renderSolutions`, `openSolution`, M-07 | UT-30 | IT-39 | n/a | n/a |
+| FR-28 | DD-20 | M-03 `aiQuestion`, `openAi`, M-07 manifest | n/a | IT-40 | n/a | n/a |
 | NFR-01 | DD-01, 4.9 | all | n/a | n/a | ST-30 | AT-08 |
 | NFR-02 | 4.10 | M-02, M-03 | n/a | n/a | ST-23 | AT-02 |
 | NFR-03 | 4.10 | M-05 | n/a | IT-01 | ST-20, ST-22 | AT-02 |
@@ -1143,6 +1149,7 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.6 | 2026-12-26 | Ask AI menu in practice (FR-28, DD-20, IT-40), its sites listed in `data/manifest.json` |
 | 1.5 | 2026-12-26 | Document reviewed against the current files: solutions, images, `float`, `tools/offline.py` and the complete challenge bank described; `challenges/` moved to `data/challenges/`, and the statements' images from `assets/img/` to `data/challenges/images/` |
 | 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ← Back, link and marker buttons at the right of the bar |
 | 1.3 | 2026-12-25 | Marker board on the coding page (FR-26, M-12); Title and difficulty of a problem on one row, its link buttons in the bar above; Images in 75 problem statements, saved in `assets/img` and written `![alt](assets/img/<file>)` in `description` and `explanation`; `tools/validate.py --data` checks that they exist; NFR-11 and R-12 changed to allow them, stating that they belong to LeetCode |

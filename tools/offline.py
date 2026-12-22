@@ -14,7 +14,7 @@ and Node.js or Deno, which yt-dlp uses to read YouTube's pages.
 
 serve changes no file of the site. It replaces the CDN addresses with the local copies while
 sending index.html and the Python worker, and points the video buttons at the local videos. The
-NeetCode and LeetCode buttons are left out, as those sites need Internet. A video that is not
+NeetCode and LeetCode buttons and the Ask AI menu are left out, as they need Internet. A video that is not
 downloaded yet opens on YouTube instead.
 """
 import argparse
@@ -202,6 +202,7 @@ def offline_manifest():
     data = json.loads(read(ROOT / "data" / "manifest.json"))
     data["links"] = [{**link, "url": "/offline/videos/{slug}.mp4"}
                      for link in data["links"] if link["key"] == "youtube"]
+    data["ai"] = []   # the Ask AI sites need Internet
     return json.dumps(data, ensure_ascii=False)
 
 

@@ -5,6 +5,15 @@
     {"key": "neetcode", "icon": "📄", "title": "NeetCode page", "url": "https://neetcode.io/solutions/{slug}"},
     {"key": "leetcode", "icon": "🔗", "title": "LeetCode problem", "url": "https://leetcode.com/problems/{slug}/"}
   ],
+  "ai": [
+    {"key": "chatgpt", "title": "ChatGPT", "url": "https://chatgpt.com/", "ask": "https://chatgpt.com/?q={prompt}"},
+    {"key": "claude", "title": "Claude", "url": "https://claude.ai/new", "ask": "https://claude.ai/new?q={prompt}"},
+    {"key": "gemini", "title": "Gemini", "url": "https://gemini.google.com/app"},
+    {"key": "perplexity", "title": "Perplexity", "url": "https://www.perplexity.ai/", "ask": "https://www.perplexity.ai/search?q={prompt}"},
+    {"key": "grok", "title": "Grok", "url": "https://grok.com/", "ask": "https://grok.com/?q={prompt}"},
+    {"key": "copilot", "title": "Copilot", "url": "https://copilot.microsoft.com/"},
+    {"key": "deepseek", "title": "DeepSeek", "url": "https://chat.deepseek.com/"}
+  ],
   "problems": [
     {"id": 1929, "slug": "concatenation-of-array", "title": "Concatenation of Array", "category": "arrays-hashing", "difficulty": "Easy", "minutes": 4, "youtube": "68isPRHgcFQ"},
     {"id": 217, "slug": "contains-duplicate", "title": "Contains Duplicate", "category": "arrays-hashing", "difficulty": "Easy", "minutes": 7, "youtube": "3OamzN90kPg"},

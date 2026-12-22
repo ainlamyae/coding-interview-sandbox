@@ -191,10 +191,14 @@ const setCode = (v) => { if (editor) editor.setValue(v); else $("fallback").valu
 let solution = null;   // the solution in the editor, or null for your own code
 let myCode = "";       // your own code, while a solution is open
 const saveCode = (v) => { if (!solution) store.set("code:" + challengeName, v); };
+// the problem on the page is open in practice, not in an assessment
+const practising = () => !!practiceProblem && practiceProblem.slug === challengeName;
 const complexity = (s) => [s.time && "Time: " + s.time, s.space && "Space: " + s.space].filter(Boolean).join("\n");
 function renderSolutions() {
+  closeAi();
+  $("aiBtn").hidden = !practising() || !(PRACTICE.ai || []).length;
   const el = $("solutionSelect");
-  const list = practiceProblem && practiceProblem.slug === challengeName && P.solutions || [];
+  const list = practising() && P.solutions || [];
   el.hidden = !list.length;
   el.innerHTML = `<option value="">My code</option><optgroup label="Solutions">` + list.map((s, i) =>
     `<option value="${i}">${i + 1}. ${esc(s.name)}${s.note ? ` (${esc(s.note)})` : ""}</option>`).join("") + `</optgroup>`;
@@ -212,6 +216,71 @@ function openSolution(next) {
   renderSolutions();
 }
 $("solutionSelect").onchange = (e) => openSolution(e.target.value === "" ? null : P.solutions[+e.target.value]);
+
+/* ---------- Ask AI: a menu of AI sites, in practice only ---------- */
+// Each entry of the manifest's "ai" is a link to that site with the question in its address, so no
+// API key is needed. The question is also copied, for the sites that take none from an address,
+// for a question too long for one, and for a site that drops it, e.g. while signing in.
+const ASK_MAX = 8000;   // longest address to send; servers refuse much longer ones
+function aiQuestion() {
+  const plain = (s) => s.replace(FIGURE, (m, alt) => (alt ? `[Image: ${alt}] ` : "")).replace(/\*\*([^*]+)\*\*/g, "$1");
+  const code = getCode().trim(), number = practiceProblem.id ? ` (LeetCode ${practiceProblem.id})` : "";
+  const parts = [`Problem: ${P.title}${number}, ${P.difficulty}`];
+  if (!P.stub) {
+    parts.push(P.description.map(plain).join("\n\n"));
+    P.examples.forEach((e, i) => parts.push(`Example ${i + 1}:\nInput: ${e.input}\nOutput: ${e.output}`));
+    parts.push("Constraints:\n" + P.constraints.map((c) => "- " + plain(c)).join("\n"));
+  }
+  const block = "```python\n" + code + "\n```";
+  if (solution) parts.push(`A Python solution (${solution.name}):\n${block}`,
+    "Explain step by step how this solution works, why it is correct, and its time and space complexity.");
+  else if (!code || code === P.starterCode.trim()) parts.push(`Starter code:\n${block}`,
+    "I have not started yet. Explain the problem and guide me to an approach with hints, without giving the full solution at first.");
+  else parts.push(`My Python solution:\n${block}`,
+    "Review my solution. Is it correct? Point out any bugs or missed edge cases, give its time and space complexity, and suggest how to improve it.");
+  return parts.join("\n\n");
+}
+// Copies at once, before the new tab takes the focus, which navigator.clipboard would need to keep.
+function copyText(text) {
+  const ta = document.createElement("textarea"), focused = document.activeElement;
+  ta.value = text;
+  ta.style.cssText = "position:fixed;top:0;opacity:0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  if (focused) focused.focus({ preventScroll: true });
+  return ok;
+}
+function openAi() {
+  const menu = $("aiMenu"), question = aiQuestion();
+  menu.innerHTML = PRACTICE.ai.map((a) => {
+    const full = a.ask ? a.ask.replace("{prompt}", encodeURIComponent(question)) : "";
+    const filled = full && full.length <= ASK_MAX;
+    return `<a href="${esc(filled ? full : a.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(a.title)}</span>` +
+      (filled ? "" : `<span class="hint">paste</span>`) + `</a>`;
+  }).join("");
+  menu.querySelectorAll("a").forEach((a) => {
+    const copy = () => { copyText(question); setTimeout(closeAi); };
+    a.addEventListener("click", copy);
+    a.addEventListener("auxclick", (e) => { if (e.button === 1) copy(); });
+  });
+  menu.hidden = false;
+  $("aiBtn").setAttribute("aria-expanded", "true");
+  const r = $("aiBtn").getBoundingClientRect();
+  menu.style.top = r.bottom + 6 + "px";
+  menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + "px";
+  menu.querySelector("a").focus();
+}
+function closeAi() {
+  $("aiMenu").hidden = true;
+  $("aiBtn").setAttribute("aria-expanded", "false");
+}
+$("aiBtn").onclick = () => ($("aiMenu").hidden ? openAi() : closeAi());
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#aiMenu, #aiBtn")) closeAi(); });
+$("aiMenu").addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAi(); $("aiBtn").focus(); } });
+window.addEventListener("resize", closeAi);
 
 // Reset asks for a second click on the button itself. A browser confirm() box would
 // make the browser leave full-screen mode.
