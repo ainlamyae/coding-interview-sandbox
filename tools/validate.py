@@ -205,9 +205,28 @@ def check_data():
             fail("sitemap.xml lists %s, which is not a practice page" % url)
     dupes("sitemap entries", locs)
 
-    # index.html: the site's own scripts and style sheet all name one release, e.g. app.js?v=1.2
+    # cheatsheet.json: [{ title, items: [[code, meaning], ...] }]
+    sheet = json.load(open(os.path.join(root, "data", "cheatsheet.json"), encoding="utf-8"))
+    for s in sheet:
+        rows = s.get("items") or []
+        if not s.get("title") or not rows or any(len(r) != 2 or not all(isinstance(x, str) and x for x in r) for r in rows):
+            fail("cheatsheet.json: section %r needs a title and [code, meaning] rows" % s.get("title"))
+    dupes("cheat sheet sections", [s.get("title") for s in sheet])
+
+    # index.html: the site's own scripts, modules and style sheet all name one release, e.g.
+    # main.js?v=1.2, and the import map lists every module
     page = open(os.path.join(root, "index.html"), encoding="utf-8").read()
     assets = re.findall(r'(?:src|href)="(assets/[^"]+\.(?:js|css)[^"]*)"', page)
+    modules = {os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")
+               for d, _, names in os.walk(os.path.join(root, "assets", "js")) for f in names if f.endswith(".js")}
+    mapped = json.loads(re.search(r'<script type="importmap">(.*?)</script>', page, re.S).group(1))["imports"]
+    for m in sorted(modules - {k[2:] for k in mapped}):
+        if m != "assets/js/main.js" and "/workers/" not in m:   # main.js is a script tag; runner.js starts the worker
+            fail("index.html: the import map does not list " + m)
+    for k, v in mapped.items():
+        if k[2:] not in modules or v.split("?")[0] != k:
+            fail("index.html: the import map's %s is not right" % k)
+    assets += mapped.values()
     versions = {a: (re.search(r"\?v=([^&\"]+)", a) or [None, None])[1] for a in assets}
     for a, v in versions.items():
         if not v:

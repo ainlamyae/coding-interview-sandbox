@@ -36,18 +36,34 @@ a.btn[hidden] { display: none; }   /* e.g. the coding page's ← Back, which an 
 #roadmap a:hover rect, #roadmap a:focus-visible rect { stroke: var(--accent); }
 /* practice: a category's problems; a click opens one in the coding view */
 .problem-list { flex: 1; min-height: 0; overflow: auto; padding: 8px 8px 0; }
-#problemList { width: 100%; border-collapse: collapse; }
-#problemList td { padding: 8px 12px; border-bottom: 1px solid var(--surface); white-space: nowrap; }
-#problemList td:first-child { width: 1%; text-align: right; }
-#problemList th { padding: 0 12px 6px; text-align: left; font-weight: 600; color: var(--muted); font-size: var(--text-s); position: sticky; top: 0; background: var(--panel); }
+.list { width: 100%; border-collapse: collapse; }
+.list td { padding: 8px 12px; border-bottom: 1px solid var(--surface); white-space: nowrap; }
+.list td:first-child { width: 1%; text-align: right; }
+.list th { padding: 0 12px 6px; text-align: left; font-weight: 600; color: var(--muted); font-size: var(--text-s); position: sticky; top: 0; background: var(--panel); }
 .links { display: flex; gap: 4px; }
 .row-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; border-radius: 6px; background: var(--control); text-decoration: none; }
 button.row-link { padding: 0; border: 0; font: inherit; cursor: pointer; }
 .row-link:hover { filter: brightness(1.15); }
-#problemList tbody tr { cursor: pointer; }
-#problemList tbody tr:hover td, #problemList tbody tr:focus-within td { background: var(--surface); }
+.list tbody tr { cursor: pointer; }
+.list tbody tr:hover td, .list tbody tr:focus-within td { background: var(--surface); }
 .row-name { color: var(--text); text-decoration: none; outline: none; }
 .diff.Easy { color: var(--green); } .diff.Medium { color: var(--accent); } .diff.Hard { color: var(--red); }
+.list tbody .none, .list tbody .none:hover td { cursor: default; background: none; }
+.list-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.filter { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 20px 4px; }
+.filter [role="group"] { display: flex; gap: 8px; }
+.chip[aria-pressed="true"] { background: var(--control); }
+.field { padding: 4px 10px; border: 1px solid var(--control); border-radius: 6px; font: inherit; color: var(--text); background: var(--panel); }
+.field:focus-visible { outline: 2px solid var(--blue); outline-offset: -1px; }
+#searchBox { width: 240px; min-width: 0; }
+/* the roadmap as a list, for phones */
+#roadmapList { display: none; }
+/* the assessment's report */
+#report > * { max-width: 900px; }
+#report table { border-collapse: collapse; margin-bottom: 8px; }
+#report th, #report td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--surface); text-align: left; vertical-align: top; }
+#report th { color: var(--muted); font-weight: 400; }
+#report .verdict { font-size: inherit; }
 /* mode selector: a rotary knob with Off, Assessment and Practice around its top */
 .dial { position: relative; width: 360px; height: 270px; margin: 0 auto; --cy: 175px; }
 .dial-label, .dial-tick { position: absolute; left: 50%; top: var(--cy); }
@@ -73,6 +89,10 @@ main { flex: 1; min-height: 0; display: flex; padding: 8px 8px 32px; gap: 0; }
 #right { flex: 1; background: none; border-radius: 0; gap: 0; overflow: visible; }
 #editorPane { height: 55%; }
 #resultPane { flex: 1; }
+#phoneTabs { display: none; }
+/* in a narrow pane the notes in the editor's bar give way, not its buttons */
+#editorBar .status, #editorBar .away { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#editorBar .btn { flex: none; white-space: nowrap; }
 .gutter { flex: none; background: transparent; }
 .gutter.v { width: 8px; cursor: col-resize; }
 .gutter.h { height: 8px; cursor: row-resize; }
@@ -83,6 +103,12 @@ main { flex: 1; min-height: 0; display: flex; padding: 8px 8px 32px; gap: 0; }
 .tabs .spacer { flex: 1; }
 .scroll { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
 #desc { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#desc[hidden], #cheatSheet[hidden], #cheatBtn[hidden] { display: none; }
+#cheatSheet h3 { margin: 18px 0 6px; }
+#cheatSheet h3:first-child { margin-top: 0; }
+#cheatSheet table { width: 100%; border-collapse: collapse; }
+#cheatSheet td { width: 50%; padding: 4px 8px 4px 0; border-top: 1px solid var(--surface); vertical-align: top; overflow-wrap: anywhere; }
+#cheatSheet code { white-space: pre-wrap; }
 h1 { font-size: var(--text-l); font-weight: 600; margin: 0 0 8px; }
 .problem-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 12px; }
 .problem-head h1 { margin: 0; }
@@ -122,7 +148,8 @@ textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: 
 #solutionSelect:focus-visible { outline: 2px solid var(--blue); }
 /* practice: the "Ask AI" menu; fixed, because the editor's panel cuts off what overflows it */
 #aiBtn { flex: none; padding: 5px 10px; font-weight: 400; white-space: nowrap; }
-#aiBtn[hidden], #aiMenu[hidden] { display: none; }
+#finishBtn { flex: none; white-space: nowrap; }
+#finishBtn[hidden], #aiBtn[hidden], #aiMenu[hidden] { display: none; }
 #aiMenu { position: fixed; z-index: 50; width: 180px; padding: 6px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 16px rgba(0,0,0,.5); }
 #aiMenu a { display: flex; justify-content: space-between; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
 #aiMenu a:hover, #aiMenu a:focus-visible { background: var(--control); outline: none; }
@@ -154,10 +181,10 @@ textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: 
 #problemBar .row-link { flex: 0 1 27px; min-width: 18px; }
 #problemBar .marker { flex: 0 1 24px; min-width: 18px; }
 #problemBar .links, #boardTools { display: contents; }
-#board[hidden], #boardTools[hidden], #descTab[hidden] { display: none; }
+#board[hidden], #boardTools[hidden], #descTab[hidden], #problemBar.drawing #cheatBtn { display: none; }
 #problemBar .btn { padding: 3px 8px; }
 #problemBar button:disabled { opacity: .5; cursor: default; }
-#boardBtn[aria-pressed="true"], #boardTools [aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: -2px; }
+#boardBtn[aria-pressed="true"], #cheatBtn[aria-pressed="true"], #boardTools [aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: -2px; }
 .marker { width: 24px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
 .marker::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: var(--ink); }
 .marker[data-tool="red"] { --ink: var(--red); } .marker[data-tool="accent"] { --ink: var(--accent); }
@@ -177,3 +204,60 @@ html:-webkit-full-screen main { padding-bottom: 8px; }
 }
 
 .timer { font: inherit; font-weight: 400; color: var(--text); margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+/* phone: narrow screens and windows (the editor's bar needs about 500px), and small touch screens held sideways. The coding page shows one pane at a
+   time (data-pane, see panes.js) between the tabs that choose it and the editor's bar, which stays
+   at the bottom so Run and Submit are always there. 16px in what is typed in: iPhone zooms in on less. */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 950px) {
+  main { flex-direction: column; gap: 6px; }
+  #right, #editorPane { display: contents; }
+  .gutter { display: none; }
+  #phoneTabs { display: flex; padding: 0 4px; border: 0; border-radius: 8px; }
+  #phoneTabs .tab { flex: 1; height: 32px; }
+  #phoneTabs .tab.active { background: var(--control); }
+  #left, #editorHost, #resultPane { display: none; flex: 1; min-height: 0; width: auto !important; border-radius: 8px; overflow: hidden; }
+  main[data-pane="problem"] #left, main[data-pane="result"] #resultPane { display: flex; }
+  main[data-pane="code"] #editorHost { display: block; }
+  #editorBar { order: 1; flex-wrap: wrap; height: auto; padding: 6px 8px; gap: 6px; border: 0; border-radius: 8px; }
+  #editorBar > .tab { display: none; }
+  #editorBar .status { margin-left: 4px; }
+  #editorBar .away { margin: 0; }
+  #editorBar .timer { margin-left: auto; }
+  #editorBar .spacer { order: 1; flex: 0 0 100%; height: 0; }   /* the second row starts here */
+  #editorBar .spacer ~ .btn:not(#resetBtn), #solutionSelect { order: 2; min-height: 36px; }
+  #editorBar #runBtn, #editorBar #submitBtn, #editorBar #finishBtn { flex: 1 0 auto; }
+  #solutionSelect { flex: 1 1 60px; }
+  .CodeMirror, textarea#fallback, .field, #solutionSelect { font-size: var(--text-l); }
+
+  .box-head { height: auto; min-height: 44px; padding: 4px 8px; }
+  .box-head .btn { flex: none; white-space: nowrap; padding: 5px 10px; }
+  .box-head h2 { line-height: 1.3; }
+  .box-head .spacer { flex: 1 0 0; }
+  #categorySummary { display: none; }
+  #searchBox { flex: 0 1 220px; width: auto; }
+  .box-body { padding: 16px; }
+  .box-body.center { padding: 12px 0; }
+
+  /* the roadmap's boxes would be too small to read or tap */
+  #roadmap { display: none; }
+  #roadmapView { justify-content: flex-start; }
+  #roadmapList { display: block; width: 100%; padding: 0 8px; }
+  #roadmapList a { display: flex; justify-content: space-between; padding: 11px 12px; border-bottom: 1px solid var(--surface); color: var(--text); text-decoration: none; }
+
+  /* a problem on two lines: its name, then the rest */
+  .filter { flex-wrap: wrap; gap: 6px 12px; padding: 10px 12px 4px; }
+  .problem-list { padding: 0 4px; }
+  .list, .list tbody { display: block; }
+  .list thead { display: none; }
+  .list tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 8px; border-bottom: 1px solid var(--surface); }
+  .list td, .list td:first-child { width: auto; padding: 0; border: 0; }
+  .list td.number { flex: 0 0 34px; }
+  .list td.name { flex: 0 0 calc(100% - 46px); white-space: normal; font-weight: 600; }
+  .list td.diff { margin-left: 46px; }
+  .list tbody tr:hover, .list tbody tr:focus-within { background: var(--surface); }
+  .list tbody tr:hover td, .list tbody tr:focus-within td { background: none; }
+  .list td.category { display: none; }
+  .list td:last-child { margin-left: auto; }
+  .list .row-link { width: 36px; height: 32px; }
+}
+@media (max-width: 400px) { .dial { zoom: .88; } }

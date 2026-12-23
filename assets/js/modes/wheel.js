@@ -1,5 +1,5 @@
 /* Wheel of challenges: spins and stops on `target`, then resolves. */
-function spinWheel(canvas, labels, target, ms) {
+export function spinWheel(canvas, labels, target, ms) {
   const ctx = canvas.getContext("2d");
   const size = canvas.width, c = size / 2, r = c - 6;
   const n = labels.length, seg = (Math.PI * 2) / n;

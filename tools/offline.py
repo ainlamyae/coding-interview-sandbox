@@ -38,7 +38,7 @@ OFFLINE = ROOT / "offline"
 VENDOR = OFFLINE / "vendor"
 VIDEOS = OFFLINE / "videos"
 VENV = OFFLINE / "venv"
-WORKER = ROOT / "assets" / "js" / "pyodide-worker.js"
+WORKER = ROOT / "assets" / "js" / "workers" / "pyodide-worker.js"
 
 CDN = re.compile(r"https://(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/")
 CDN_FILE = re.compile(CDN.pattern + r"[^\"'\s]+")
@@ -209,7 +209,7 @@ def offline_manifest():
 REWRITTEN = {
     "/": ("text/html", lambda: localize(read(ROOT / "index.html"))),
     "/index.html": ("text/html", lambda: localize(read(ROOT / "index.html"))),
-    "/assets/js/pyodide-worker.js": ("text/javascript", lambda: localize(read(WORKER))),
+    "/assets/js/workers/pyodide-worker.js": ("text/javascript", lambda: localize(read(WORKER))),
     "/data/manifest.json": ("application/json", offline_manifest),
 }
 

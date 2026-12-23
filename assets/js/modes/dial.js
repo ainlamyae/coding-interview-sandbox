@@ -1,7 +1,7 @@
 /* Rotary selector: a knob with one position per label, at the given angles (0 = straight up).
    Click a label, click the knob to step to the next position, drag the knob, or use the arrow keys.
    Calls onChange(index) whenever the position changes. */
-function initDial(knob, labels, angles, onChange) {
+export function initDial(knob, labels, angles, onChange) {
   const dial = knob.parentElement;
   let value = -1;
   labels.forEach((l, i) => {

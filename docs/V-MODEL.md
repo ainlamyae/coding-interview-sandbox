@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document ID | CIS-VM-001 |
-| Version | 1.6 |
+| Version | 1.9 |
 | Date | 2026-12-26 |
 | Status | Draft for review |
 | Product | Coding Interview Sandbox |
@@ -179,6 +179,11 @@ Priority: M = must, S = should.
 | FR-26 | The coding page shall have one bar with ← Back, the Description tab and, at its right end, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
 | FR-27 | The practice coding page shall offer a menu of the problem's solutions, by name with time and space complexity. Choosing one shall show its code in the editor, where it can be changed and run; the user's own code shall be kept and shall return on choosing My code. An assessment shall not show the menu. | SN-10 | S |
 | FR-28 | The practice coding page shall offer a menu of AI sites. Choosing one shall open that site in a new tab with a question made of the problem and the code in the editor, and copy the question to the clipboard. It shall need no API key, and an assessment shall not show the menu. | SN-10 | S |
+| FR-29 | The practice coding page shall show a Python cheat sheet over the problem text while a button is on, with the editor still usable. An assessment shall not show the button. | SN-10 | S |
+| FR-30 | The roadmap page shall find problems of every category by name or LeetCode number, and the results and each category list shall be narrowed by difficulty. Back and a reload shall return to the same results. | SN-10 | S |
+| FR-31 | On a phone the coding page shall show one pane at a time with Run and Submit always in reach, and every page shall fit the screen's width. | SN-10 | S |
+| FR-32 | An assessment shall offer Finish, which tests the final code, ends the assessment and shows a report to download: problem, result, time used, submissions, cheat count, and code. The report shall state that it is made in the browser and can be changed. | SN-10 | S |
+| FR-33 | An assessment shall count every time the window is left and every try to copy, cut or paste, show the total while coding, and list each with its time in the report. The copied or pasted text shall not be kept. | SN-10 | S |
 
 ### 3.4 Non-functional requirements
 
@@ -230,10 +235,9 @@ flowchart TB
     subgraph Browser
       subgraph MainThread[Main thread]
         UI[index.html + styles.css]
-        APP[app.js: router, pages, editor, runs, timer]
-        WHEEL[wheel.js: challenge wheel]
-        DIAL[dial.js: mode dial]
-        MAP[roadmap.js: practice data, roadmap drawing]
+        APP[main.js, coding/, modes/: pages, editor, runs, menus]
+        CORE[core/: state, router, full screen, helpers]
+        MAP[core/catalog.js: practice data]
       end
       subgraph WorkerThread[Web Worker]
         PW[pyodide-worker.js]
@@ -245,15 +249,14 @@ flowchart TB
       HIST[(History API)]
     end
     UI --- APP
-    APP --- WHEEL
-    APP --- DIAL
+    APP --- CORE
     APP --- MAP
     APP <-->|postMessage| PW
     PW --- PY
     PY --- H
     APP --- LS
     APP --- SS
-    APP <-->|pushState, popstate| HIST
+    CORE <-->|pushState, popstate| HIST
     MAP -->|fetch| MAN[data/manifest.json]
     APP -->|fetch| DATA[data/assessment.json, data/challenges/slug.json]
     APP -->|fetch| H
@@ -267,8 +270,8 @@ Architectural style: client-side single-page application with an address-driven 
 | Layer | Components | Responsibility |
 | --- | --- | --- |
 | Presentation | `index.html`, `assets/css/styles.css` | Layout, gate pages, panes, result panel, metadata |
-| Application | `assets/js/app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `board.js` | Routing and history, the two modes' pages, challenge loading, editor, run orchestration, timer, resizing |
-| Execution | `assets/js/pyodide-worker.js`, `assets/python/harness.py` | Isolated Python execution and judging per test case |
+| Application | `assets/js/main.js`, `core/`, `coding/`, `modes/` | Routing and history, the two modes' pages, challenge loading, editor, run orchestration, timer, resizing |
+| Execution | `assets/js/workers/pyodide-worker.js`, `assets/python/harness.py` | Isolated Python execution and judging per test case |
 | Data | `data/manifest.json`, `data/categories.json`, `data/assessment.json`, `data/challenges/<slug>.json`, `data/challenges/images/` | Practice data, the wheel's pool, problem statements, test cases, solutions and images |
 | Tooling | `tools/validate.py`, `tools/offline.py` | Check challenge files and, with `--data`, the practice data; download the app's dependencies and serve it offline |
 | Delivery | GitHub Pages, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Hosting and discoverability |
@@ -291,10 +294,13 @@ Architectural style: client-side single-page application with an address-driven 
 | DD-12 | A new history entry for each page opened, recording the address it was opened from; ← Back calls the browser's Back when that address is the page above | Both Backs lead to the same place and ← Back does not grow the history; after a deep link it still opens the page above | Replace-only addresses (Back left the site); ← Back always pushing (history grows in loops) |
 | DD-13 | Query parameters (`?page=…`), not paths or hashes | GitHub Pages serves one `index.html` for them with no server rules; addresses stay readable | Path routing (needs server rewrites); hash routing |
 | DD-14 | Every page link is a real `<a href>` handled by one click listener | Ctrl-click, middle-click and "open in new tab" work, as on any site | Buttons with click handlers |
-| DD-15 | All practice data in two files read at start-up: the manifest (problems) and categories (the roadmap) | Categories, problems and links change without code changes (FR-24) | Data inside `roadmap.js` |
+| DD-15 | All practice data in two files read at start-up: the manifest (problems) and categories (the roadmap) | Categories, problems and links change without code changes (FR-24) | Data inside the scripts |
 | DD-16 | Gate pages share one grid cell; a hidden page keeps its size (`visibility: hidden`) | Every gate page has the size of the largest, so pages do not jump when navigating | A fixed size per page |
 | DD-17 | Reference solutions are kept outside the repository; the validator takes them as arguments | They serve only validation; the solutions shown in practice are separate (DD-19) | Solutions committed next to the challenge files |
 | DD-20 | Ask AI opens the site's own page with the question in the address, and always copies it | No key, cost or server; works with the user's own account. The address parameters are not documented by every site and can change, so the copy is the fallback | Calling an AI service from the page (needs a key, which a static site cannot keep secret) |
+| DD-21 | ES modules in small files, with an import map in `index.html` that gives each its release (`?v=`) | Each file has one job and names what it uses; no build step (DD-10). The map keeps one release number in one file, so a browser never mixes old and new modules | One large script; a bundler; `?v=` written in every `import` |
+| DD-22 | The phone layout is CSS only, from one attribute (`data-pane`) that the scripts always set | One page and one set of elements for every screen; nothing to rebuild when a phone is turned | A separate phone page; showing and hiding panes in scripts |
+| DD-23 | Finish replaces the coding page by loading the report's own page; every report has its own address (`report=<time finished>`) and is kept in `localStorage` | Full screen, the timer and the run end cleanly, Back does not reopen the coding page, and an address always shows the same report | Showing the report over the coding page |
 | DD-19 | The solutions menu's code is in the challenge files, also for the assessment challenges | Works offline and with no extra request; the same solutions are already public on NeetCode. Accepted cost: a candidate can find them in practice or in the file | Leave out the assessment challenges; a separate file per problem |
 | DD-18 | Back or Forward during an assessment reloads the page at the new address | Full screen and the timer end cleanly; the rules then show again with the same pick | Rebuilding the page state in place |
 
@@ -363,7 +369,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant C as Candidate
-    participant A as app.js
+    participant A as Page scripts
     participant W as Worker
     participant S as Static files
     A->>W: start worker, load Pyodide (background)
@@ -391,7 +397,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as Candidate
-    participant A as app.js
+    participant A as Page scripts
     participant S as Static files
     C->>A: turn dial to Practice, Continue
     A->>A: push ?page=code-practice; show the roadmap drawn from the manifest
@@ -413,7 +419,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as Candidate
-    participant A as app.js
+    participant A as Page scripts
     participant W as Worker
     participant H as harness.py
     C->>A: Run or Submit
@@ -499,8 +505,10 @@ Rules checked by `tools/validate.py --data`, which only reads: every category ha
 | `localStorage` | `code:<slug>` | string | Saved editor content, per challenge or practice problem |
 | `localStorage` | `start:<name>` | epoch milliseconds | Assessment timer start |
 | `localStorage` | `practice-start:<slug>` | epoch milliseconds | Practice timer start, per problem |
-| `localStorage` | `away:<name>` | JSON list of `{at, seconds}` | Times the assessment window lost focus |
+| `localStorage` | `cheats:<name>` | JSON list of `{at, kind, seconds?}` | An assessment's cheat count: `left` (with the seconds away), `copy`, `cut`, `paste` |
+| `localStorage` | `submits:<name>` | JSON list of `{at, status, passed, total}` | An assessment's submissions, for its report |
 | `sessionStorage` | `assessment-pick` | challenge name | The wheel's pick, kept for the browser tab |
+| `localStorage` | `report:<name>:<time>` | JSON | One finished assessment's report |
 | History entry | `state.prev` | address | The address a page was opened from, for ← Back |
 
 A timer start is ignored when older than 12 hours or in the future. All storage access is wrapped in `try/catch`, so the page works when storage is blocked.
@@ -577,20 +585,25 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 
 ### 5.1 Module overview
 
+The scripts are standard ES modules in three folders: `core/` (used by every page), `coding/` (the coding page) and `modes/` (the pages before it). `modes/` may import from `coding/` and `core/`, `coding/` from `core/`, and `core/` from neither, with no import cycles (DD-21). The values several modules share are the fields of `state` in `core/state.js`; everything else is private to its module.
+
 | Module | File | Approx. lines | Responsibility |
 | --- | --- | --- | --- |
-| M-01 Page | `index.html` | 167 | Structure, the gate's pages, metadata, script loading |
-| M-02 Styles | `assets/css/styles.css` | 173 | Theme, layout, gate boxes, dial, roadmap, problem list, solutions menu, marker board, wheel, footer, timer |
-| M-03 Controller | `assets/js/app.js` | 886 | Router and history, the two modes' pages, challenge loading, editor, solutions menu, execution control, results, timer, resizing |
-| M-04 Wheel | `assets/js/wheel.js` | 60 | Draw and animate the wheel, stop on a target |
-| M-05 Worker | `assets/js/pyodide-worker.js` | 31 | Host Pyodide, relay messages |
+| M-01 Page | `index.html` | 217 | Structure, the gate's pages, metadata, script loading |
+| M-02 Styles | `assets/css/styles.css` | 264 | Theme, layout, phone layout, gate boxes, dial, roadmap, problem list, solutions menu, cheat sheet, marker board, wheel, footer, timer |
+| M-03 Controller | `assets/js/main.js`; `core/`: `state.js`, `utils.js`, `router.js`, `fullscreen.js`; `coding/`: `problem.js`, `editor.js`, `runner.js`, `results.js`, `solutions.js`, `ask-ai.js`, `timer.js`, `panes.js`; `modes/`: `gate.js`, `home.js`, `assessment.js`, `practice.js`, `cheat-watch.js` | 1028 in 18 files | Router and history, the two modes' pages, challenge loading, editor, solutions menu, execution control, results, timer, resizing |
+| M-04 Wheel | `assets/js/modes/wheel.js` | 60 | Draw and animate the wheel, stop on a target |
+| M-05 Worker | `assets/js/workers/pyodide-worker.js` | 31 | Host Pyodide, relay messages |
 | M-06 Harness | `assets/python/harness.py` | 248 | Execute and judge candidate code per case; LeetCode data structures |
 | M-07 Data | `data/manifest.json`, `data/categories.json`, `data/assessment.json`, `data/challenges/<slug>.json`, `data/challenges/images/` | n/a | Practice data, the wheel's pool, problems, tests, solutions and images |
 | M-08 Site files | `robots.txt`, `sitemap.xml`, `site.webmanifest`, `404.html` | n/a | Discoverability and error page |
-| M-09 Dial | `assets/js/dial.js` | 75 | Rotary mode selector: positions, click, drag, keys |
-| M-10 Roadmap | `assets/js/roadmap.js` | 72 | Load the manifest; look up categories and problems; draw the roadmap |
-| M-11 Tools | `tools/validate.py`, `tools/offline.py` | 258, 355 | Check challenge files and the lists before release; download the dependencies and serve the app offline |
-| M-12 Board | `assets/js/board.js` | 160 | Marker board: draw, erase, undo, clear, scroll with the text |
+| M-09 Dial | `assets/js/modes/dial.js` | 75 | Rotary mode selector: positions, click, drag, keys |
+| M-10 Roadmap | `assets/js/core/catalog.js`, `assets/js/modes/roadmap.js` | 58, 44 | Load the manifest; look up categories and problems; draw the roadmap |
+| M-11 Tools | `tools/validate.py`, `tools/offline.py`, `tests/browser.mjs` | 287, 356, 591 | Check challenge files and the lists before release; download the dependencies and serve the app offline; test the site in headless Chrome |
+| M-12 Board | `assets/js/coding/board.js` | 160 | Marker board: draw, erase, undo, clear, scroll with the text |
+| M-13 Cheat sheet | `assets/js/coding/cheat-sheet.js`, `data/cheatsheet.json` | 41, n/a | Python cheat sheet over the problem text, in practice only |
+| M-14 Search and lists | `assets/js/modes/search.js`, `assets/js/modes/problem-list.js` | 48, 41 | Search by name or number; problem tables; difficulty buttons |
+| M-15 Report | `assets/js/modes/report.js` | 101 | Finish, the log of submissions, the report page and its file |
 
 #### Module dependencies
 
@@ -601,6 +614,10 @@ flowchart LR
     M03 --> M09[M-09 Dial]
     M03 --> M10[M-10 Roadmap]
     M03 --> M12[M-12 Board]
+    M03 --> M13[M-13 Cheat sheet]
+    M03 --> M14[M-14 Search and lists]
+    M03 --> M15[M-15 Report]
+    M12 --> M13
     M10 --> M07[M-07 Data: manifest]
     M03 --> M07b[M-07 Data: index, challenge files]
     M03 --> M05[M-05 Worker]
@@ -618,10 +635,10 @@ flowchart LR
 | `loadStub(p)` | Show a practice problem without a challenge file: title, difficulty, links, an editor, no tests | FR-22 |
 | `listChallenges()`, `prettyName(slug)` | Read `data/assessment.json`; a challenge's title from the manifest, or made from its slug | FR-08, FR-14 |
 | `renderSolutions()`, `openSolution(next)` | Fill the solutions menu (practice only); show a solution or the user's own code in the editor. A solution is never saved as the user's code | FR-27 |
-| `aiQuestion()`, `openAi()`, `copyText(text)` | Build the question from the problem and the editor; show the menu of sites; copy the question. A question whose address exceeds 8 000 characters is only copied | FR-28 |
+| `aiQuestion()`, `openAskAi()`, `copyText(text)` | Build the question from the problem and the editor; show the menu of sites; copy the question. A question whose address exceeds 8 000 characters is only copied | FR-28 |
 | `renderDescription()` | Build the statement HTML from escaped fields; in practice, add the problem's link buttons | FR-01, FR-22, NFR-05 |
 | `initEditor()` | Create the CodeMirror editor, or reuse it for the next practice problem; restore saved code, bind shortcuts; fall back to a text area when CodeMirror is missing | FR-02, FR-03 |
-| `lockClipboard(el)` | Block copy, cut, paste, drop and their shortcuts in the editor, during an assessment only | FR-13 |
+| `block(event, kind)` | Block copy, cut, paste, drop and their shortcuts on the whole page, during an assessment only, and count each try once | FR-13, FR-33 |
 | `updateIndentGuides(cm)` | On every change, compute each line's indent level (blank lines take the smaller level of the nearest non-blank lines above and below) and set the line class `ig-N`; the CSS draws N one-pixel lines four characters apart. The CSS selectors start with `.CodeMirror pre` so they override CodeMirror's own `background: transparent` on lines | FR-02 |
 | `startWorker()`, `execute(cases)` | Create the worker, send cases, arm and re-arm the time-limit timer, restart on timeout | FR-06, NFR-04 |
 | `run(mode)` | Re-request full screen (the click is a user gesture), select cases, call `execute`, compute states and verdict, render. While a run is in progress, Run and Submit get the `busy` class and ignore clicks; they are not disabled, because disabling the button just clicked moves focus away from it | FR-03, FR-04, FR-05, FR-10 |
@@ -631,7 +648,7 @@ flowchart LR
 | `enterFullscreen()` | Use the standard or `webkit` API, ignore refusal; returns a promise that resolves to whether the page is in full screen | FR-10 |
 | `onFullscreenChange()` | On `fullscreenchange` / `webkitfullscreenchange`: if the assessment has started and full screen was entered once, request it again at once, silently | FR-10 |
 | `startTimer(key)` | Read or store the start time under `key` (`start:<name>` or `practice-start:<slug>`), display the elapsed time; one interval for the page | FR-11 |
-| `startFocusWatch(start)` | Count and show the times the assessment window lost focus | FR-09 |
+| `startCheatWatch(start)`, `cheatLog(start)` | Count and show leaving the window and copy, cut and paste tries; the list for the report | FR-09, FR-33 |
 | `drag(handle, onMove)` | Pane resizing with pointer capture | FR-12 |
 | Gate handler (`confirmBtn`) | Confirm, full screen, the wheel unless a challenge is fixed or kept, remove the gate, push the coding address, start the timer | FR-07, FR-09, FR-10 |
 | `href(page, params)`, `readAddress()` | Build an address with only the parameters a page uses, in a fixed order; read the address | FR-18 |
@@ -639,7 +656,7 @@ flowchart LR
 | `backTo(parent)` | ← Back: the browser's Back when the page was opened from `parent`, otherwise open `parent` as a new entry | FR-23 |
 | Click listener for `a[data-nav]` | Open page links in place on a plain left click; leave Ctrl, Cmd, Shift and middle clicks to the browser | FR-18, FR-21 |
 | `PAGES`, `showGate(page, params, title)` | Per gate page: its box, tab title and page above. Show one box, set the address, title and ← Back target, move the focus to the title on a page change | FR-18, FR-23 |
-| `render()` | Show the page the address names, correcting addresses that cannot be shown (section 4.4.1) | FR-07, FR-18 |
+| `addRoutes(pages)`, `render()` | Each mode registers its pages; show the page the address names, correcting addresses that cannot be shown (section 4.4.1) | FR-07, FR-18 |
 | `popstate` listener | Back or Forward: `render()`, or reload the page during an assessment | FR-18 |
 | `initDial` callback, `chooseMode()` | Enable Continue except at Off; open the rules or the roadmap | FR-19 |
 | `drawPractice()`, `countBy(list)` | Draw the roadmap with links to the categories; summarise problems by the manifest's difficulties | FR-20, FR-24 |
@@ -737,17 +754,19 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 ├── .editorconfig  .gitignore  .nojekyll
 ├── assets/
 │   ├── css/styles.css
-│   ├── js/{app.js, wheel.js, dial.js, roadmap.js, board.js, pyodide-worker.js}
+│   ├── js/               main.js, and the modules in core/, coding/, modes/ and workers/
 │   ├── python/harness.py
 │   └── img/ (favicon.svg, PNG icons, og-image.png)
 ├── data/
 │   ├── manifest.json     the problems, difficulties and link buttons
 │   ├── categories.json   the roadmap's categories
 │   ├── assessment.json   the assessment wheel's pool
+│   ├── cheatsheet.json   the Python cheat sheet
 │   └── challenges/
 │       ├── <slug>.json   one file per challenge: statement, tests and solutions
 │       └── images/       the statements' images, <slug>-<n>
 ├── tools/{validate.py, offline.py}
+├── tests/browser.mjs
 └── docs/V-MODEL.md
 ```
 
@@ -756,7 +775,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 | Rule | Detail |
 | --- | --- |
 | Style | `.editorconfig`: UTF-8, LF line endings, two-space indentation (four for Python) |
-| Safety | Escape before render; strict mode (`"use strict"`); guarded storage access |
+| Safety | Escape before render; strict mode (as every ES module is); guarded storage access |
 | Separation | No inline logic in HTML except the structured-data block; data never embedded in code |
 | Compatibility | Standard APIs; `webkit` fallback for full screen; `-webkit-user-select` |
 | Dependencies | Only two third-party libraries, pinned to exact versions |
@@ -807,7 +826,7 @@ Status values: **Verified (static)** = evidenced by file analysis (section 11); 
 | UT-16 | `spinWheel` | Landing position | Each index 0 to n-1 | Final angle places the target segment under the pointer | FR-08 | Planned |
 | UT-17 | Challenge schema | Required fields and types | Every challenge file | All required fields present; `args` is an array; `hidden` is boolean | FR-14 | Verified (static) |
 | UT-18 | Challenge data | Expected values | Every test case | Matches an independent reference solution; inputs within the stated constraints | FR-04 | Verified (static) |
-| UT-19 | JavaScript sources | Syntax | `app.js`, `wheel.js`, `dial.js`, `roadmap.js`, `board.js`, `pyodide-worker.js` | Parse without errors | NFR-07 | Verified (static) |
+| UT-19 | JavaScript sources | Syntax | Every file in `assets/js/` | Parse without errors | NFR-07 | Verified (static) |
 | UT-20 | Site files | Well-formedness | `site.webmanifest`, `data/assessment.json`, `data/manifest.json`, `sitemap.xml`, JSON-LD block | Parse without errors | NFR-08 | Verified (static) |
 | UT-21 | `harness` data structures | Conversion both ways | Reverse a list (`ListNode`), invert a tree (`TreeNode`), clone a graph (`Node`) | Answers converted back to LeetCode's arrays and judged right; a wrong answer judged wrong | FR-25 | Verified (automated) |
 | UT-22 | `harness` call forms | In place, design, driver, checker | Merge Sorted Array (`inPlace`), Min Stack (`design`), Guess Number (`driver`), Course Schedule II (`checker`) | Each judged right with a correct solution and wrong with a wrong one | FR-25, FR-15 | Verified (automated) |
@@ -870,6 +889,11 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-38 | Marker board | Draw on a problem | Open the board; draw on the text and on the editor; scroll; erase; Undo; Clear; Ctrl+Z; Done; type in the editor; open another problem and come back | Marks on the text scroll with it; each step undone once; the page works again after Done; each problem shows its own marks | FR-26 | Verified (automated) |
 | IT-39 | Solutions menu | Own code kept | In practice, type code; open a solution; Run; change it; Reset; choose My code; reload; open the same problem as an assessment | Solution shown and Accepted; Reset restores it; own code returns, also after the reload; no menu in the assessment | FR-27 | Verified (automated) |
 | IT-40 | Ask AI menu | Question and links | In practice, open the menu with starter code, own code and a solution shown; choose a site; open an assessment | Question fits each case; the address decodes to it; the clipboard holds it; the site opens in a new tab; no menu in the assessment | FR-28 | Verified (automated); that each site shows the question is Planned |
+| IT-41 | Cheat sheet | Open and close | In practice, open the cheat sheet; type in the editor; close it with its button, Esc, Description and the marker; open another problem; open an assessment | Every section and row of `data/cheatsheet.json` is shown; the editor stays usable; the problem text returns at the same scroll position; no button in the assessment | FR-29 | Verified (automated) |
+| IT-42 | Search and lists | Search and filter | Search by name, number, with other spacing and capitals; filter; open a result and go Back; reload; clear; type and open a problem at once | Matching problems in place of the map; same results after Back and reload; the map returns | FR-30 | Verified (automated) |
+| IT-43 | Styles and panes | Phone layout | At 390, 360 and 844 px (sideways) with touch, open every page; switch panes; choose a solution; Submit; open Ask AI | Nothing wider than the screen; every button in reach; one pane at a time; Submit shows the result | FR-31 | Verified (automated, emulated phone) |
+| IT-44 | Report | Finish | A wrong Submit, leave the window, correct the code, Finish twice, download, reload, Back | Report and file show the final result, one submission, one absence and the code; a reload keeps it; Back opens the rules; a second assessment gets another address and the first still shows the first report | FR-32 | Verified (automated) |
+| IT-45 | Cheat count | Leaving, copy, cut, paste | Leave the window; press Ctrl+V, Ctrl+C and Ctrl+X, held down; copy and paste by event outside the code; use other shortcuts; Finish | Each blocked and counted once, others not counted; the report has the total, the count of each kind and a line per try; practice counts nothing | FR-33 | Verified (automated) |
 
 Exit criterion: all integration tests pass; every message type in section 4.7.1 has been exercised.
 
@@ -1001,6 +1025,8 @@ The following checks have been performed by static analysis of the files, by scr
 | Solutions (v1.4) | Every solution run on its problem's cases in CPython and in Pyodide 0.26.4 under Node.js, 5 s per case; after three timeouts a solution's remaining cases are skipped (UT-30) | 874 solutions, no wrong answer; 145 carry a note for the time, recursion or API-call limit; one more left out, because the checker of Construct Quad Tree rejects shared nodes |
 | Solutions menu (v1.4) | Headless Chrome, 12 checks: menu, own code kept and restored, Reset, reload, next problem, assessment without the menu (IT-39) | All passed |
 | Data folder (v1.5) | Headless Chrome: all 250 challenge files, 874 solutions and every statement image load from `data/challenges/`; a practice Submit; an assessment opens | All passed |
+| Modules (v1.7) | `node tests/browser.mjs` before and after splitting `app.js` into modules: navigation, editor, runs, judging, menus, marker, assessment, data (73 checks); then with the cheat sheet's checks added (IT-41); the coding page also served by `tools/offline.py` | All passed, with no JavaScript errors |
+| Search, phone layout and report (v1.8) | `node tests/browser.mjs` with new groups for each (IT-42 to IT-44), in headless Chrome, phones emulated by size and touch | All passed; not yet tried on a real phone |
 | Data checks (v1.1) | `tools/validate.py --data` (UT-26, UT-27) | 250 problems, 18 categories, 6 in the pool, no failures |
 
 ---
@@ -1017,11 +1043,11 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-06 | DD-02, DD-05, DD-06 | M-03 `execute`, M-05 | n/a | IT-06, IT-07 | ST-21 | AT-02 |
 | FR-07 | 4.4.1, 4.4.2 | M-03 `loadProblem`, `render`, gate handler | UT-12 | IT-08, IT-09, IT-19 | ST-25 | AT-06 |
 | FR-08 | DD-08, 4.4.2 | M-03 `pickWithWheel`, `keptPick`, M-04 | UT-10, UT-16 | IT-10, IT-11, IT-28, IT-36 | n/a | AT-06 |
-| FR-09 | 4.4.2 | M-03 gate handler, `startFocusWatch`, M-01 | n/a | n/a | ST-04, ST-05 | AT-04 |
+| FR-09 | 4.4.2 | M-03 gate handler, `startCheatWatch`, M-01 | n/a | n/a | ST-04, ST-05 | AT-04 |
 | FR-10 | 4.7.3 | M-03 `enterFullscreen`, `onFullscreenChange`, `run` | n/a | IT-14 | ST-16, ST-32 | AT-04 |
 | FR-11 | DD-09, 4.6.4 | M-03 `startTimer` | UT-14, UT-15 | IT-29 | ST-06, ST-07 | AT-05 |
 | FR-12 | 4.2 | M-02, M-03 `drag` | n/a | n/a | ST-01, ST-02 | AT-01 |
-| FR-13 | 4.8 | M-03 `lockClipboard`, M-02 | n/a | IT-37 | ST-14 | AT-04 |
+| FR-13 | 4.8 | M-03 `block`, M-02 | n/a | IT-37 | ST-14 | AT-04 |
 | FR-14 | DD-03, DD-15, 4.6 | M-07, M-03, M-10 | UT-17, UT-18 | IT-17 | ST-12 | AT-07 |
 | FR-15 | DD-04, 5.5 | M-06 `same`, checker | UT-08, UT-22 | IT-30 | ST-13 | AT-03 |
 | FR-16 | 4.6.4 | M-03 | n/a | IT-12 | n/a | AT-02 |
@@ -1036,7 +1062,12 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-25 | DD-04, 5.5 | M-06 | UT-21, UT-22, UT-23 | IT-30 | ST-37 | AT-10 |
 | FR-26 | n/a | M-12, M-03 `showProblem`, M-01, M-02 | UT-19 | IT-38 | n/a | n/a |
 | FR-27 | DD-19 | M-03 `renderSolutions`, `openSolution`, M-07 | UT-30 | IT-39 | n/a | n/a |
-| FR-28 | DD-20 | M-03 `aiQuestion`, `openAi`, M-07 manifest | n/a | IT-40 | n/a | n/a |
+| FR-28 | DD-20 | M-03 `aiQuestion`, `openAskAi`, M-07 manifest | n/a | IT-40 | n/a | n/a |
+| FR-29 | n/a | M-13, M-12, M-01, M-02 | n/a | IT-41 | n/a | n/a |
+| FR-30 | n/a | M-14, M-03 `showCategory` | n/a | IT-42 | n/a | n/a |
+| FR-31 | DD-22 | M-02, M-03 `showPane` | n/a | IT-43 | n/a | n/a |
+| FR-32 | DD-23 | M-15, M-03 `run`, `startCheatWatch` | n/a | IT-44 | n/a | n/a |
+| FR-33 | 4.6.4 | M-03 `startCheatWatch`, `block`, M-15 | n/a | IT-45 | n/a | n/a |
 | NFR-01 | DD-01, 4.9 | all | n/a | n/a | ST-30 | AT-08 |
 | NFR-02 | 4.10 | M-02, M-03 | n/a | n/a | ST-23 | AT-02 |
 | NFR-03 | 4.10 | M-05 | n/a | IT-01 | ST-20, ST-22 | AT-02 |
@@ -1149,6 +1180,9 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.9 | 2026-12-26 | Copy, cut and paste tries added to leaving the window as one cheat count (FR-33, IT-45), `focus-watch.js` renamed `cheat-watch.js`; every report has its own address |
+| 1.8 | 2026-12-26 | Search and difficulty filters (FR-30, M-14, IT-42); phone layout (FR-31, DD-22, IT-43); assessment report (FR-32, DD-23, M-15, IT-44) |
+| 1.7 | 2026-12-26 | `app.js` split into ES modules in `core/`, `coding/` and `modes/`, the worker in `workers/` (DD-21, section 5.1); browser tests in `tests/browser.mjs`; Python cheat sheet in practice (FR-29, M-13, IT-41) |
 | 1.6 | 2026-12-26 | Ask AI menu in practice (FR-28, DD-20, IT-40), its sites listed in `data/manifest.json` |
 | 1.5 | 2026-12-26 | Document reviewed against the current files: solutions, images, `float`, `tools/offline.py` and the complete challenge bank described; `challenges/` moved to `data/challenges/`, and the statements' images from `assets/img/` to `data/challenges/images/` |
 | 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ← Back, link and marker buttons at the right of the bar |

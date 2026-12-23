@@ -49,14 +49,19 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Real Python 3:** the candidate's code runs in a Web Worker, so an endless loop is stopped and reported as Time Limit Exceeded.
 - **Run and Submit:** Run tests the sample cases. Submit also runs the hidden cases.
 - **Clear verdicts:** Accepted, Wrong Answer, Runtime Error, Time Limit Exceeded and Compile Error, with input, output, expected value and stdout.
-- **Two modes, four steps each:** Assessment goes dial → rules → wheel → coding; Practice goes dial → roadmap → problem list → coding. Every page after the dial has **← Back** at its top left, in the same place as in the coding view.
+- **Two modes, four steps each:** Assessment goes dial → rules → wheel → coding, then a report; Practice goes dial → roadmap → problem list → coding. Every page after the dial has **← Back** at its top left, in the same place as in the coding view.
 - **Mode selector:** the site opens on a rotary dial with three positions: Off, Assessment and Practice. Turn it by clicking a label, clicking the knob, dragging it or with the arrow keys; Continue (or Enter) opens the chosen mode. Off chooses nothing.
 - **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
+- **Search and filters:** the search box on the roadmap page finds any of the 250 problems by name or LeetCode number, e.g. `two sum` or `1863`. All, Easy, Medium and Hard narrow the results and every category list. The search is part of the address, so Back and a reload return to it.
+- **Phone layout:** on a phone or in a narrow window (900 px or less) the coding page shows one pane at a time, Problem, Code or Result, with Run and Submit always at the bottom; the roadmap becomes a list of categories.
+- **Assessment report:** **Finish**, beside Submit in an assessment, tests the final code and opens a report: problem, result, time used, every submission, the cheat count, and the code. **Download report** saves it as one HTML file to send or print. Every report has its own address, which always shows that report in the browser that took the assessment. It is sent nowhere.
+- **Cheat count:** in an assessment, every time the candidate leaves the window, and every try to copy, cut or paste (keys or menus, anywhere on the page), is counted. The total is shown in red in the editor's bar, and the report lists each one with its time. Copy and paste are also blocked. What was copied or pasted is not kept.
 - **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
 - **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. All 250 problems have a statement, tests and solutions.
 - **Solutions menu:** 874 NeetCode solutions, usually two to five per problem. In practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity; a note marks the ones that may exceed a limit on the largest tests. Your own code is kept: **My code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
 - **Ask AI:** in practice, a menu beside Submit opens ChatGPT, Claude, Gemini, Perplexity, Grok, Copilot or DeepSeek in a new tab with a question made of the problem and the code in the editor. No API key is needed; you use your own account on that site. The question is also copied, because some sites (marked **paste**) cannot take it from a link: paste it there with Ctrl+V. The menu is not shown in an assessment.
-- **Marker board:** 🖍️ in the coding page's top bar, at the right end after the 🎥, 📄 and 🔗 buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
+- **Cheat sheet:** in practice, 📘 beside the marker shows a Python cheat sheet over the problem text: syntax, built-ins, data structures, common patterns, pitfalls and Big-O. The editor stays usable. Click 📘 again, Description, or press Esc to close it. The button is not shown in an assessment.
+- **Marker board:** 🖍️ in the coding page's top bar, at the right end after the other buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
 - **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
 - **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
@@ -123,11 +128,13 @@ python -I tools/offline.py serve
 
 ```
  Browser
- ├── index.html ── assets/js/app.js        page logic, panes, results
- │                 assets/js/wheel.js      challenge wheel
+ ├── index.html ── assets/js/main.js       starts the app; imports:
+ │                   core/                 shared state, data lists, addresses, full screen
+ │                   modes/                dial, assessment, practice
+ │                   coding/               problem, editor, runs, results, menus, marker
  │                 fetch ─► data/challenges/*.json   problem, starter code, tests, solutions
  │
- └── Web Worker ── assets/js/pyodide-worker.js
+ └── Web Worker ── assets/js/workers/pyodide-worker.js
                    └── Pyodide (from CDN, or offline/) + assets/python/harness.py
                        runs the candidate's code once per test case
 ```
@@ -148,6 +155,7 @@ Candidates write a `class Solution` with the method named in the challenge, the 
 2. The candidate accepts the assessment guidelines. On **Begin** (or at once for a fixed challenge) the coding page opens in full screen; the rules and the wheel stay in a normal window.
 3. The candidate writes the solution, uses Run on the samples, and Submit for the full test set.
 4. The result panel shows the verdict and the number of passed tests. The editor keeps the code in the browser, so a refresh does not lose it.
+5. The candidate presses **Finish** twice, then **Download report**, and sends you the file. Run its code again to confirm the result: a candidate could edit the file.
 
 ## Addresses
 
@@ -159,15 +167,17 @@ Every step of both modes has an address of its own:
 | 2 | `?page=code-rules` (the rules) | `?page=code-practice` (the roadmap) |
 | 3 | `?page=code-selection` (the wheel) | `?page=code-category&category=<slug>`, e.g. `graphs`, `1-d-dynamic-programming` |
 | 4 | `?page=code-assessment&challenge=<id>` | `?page=code-problem&problem=<LeetCode number>`, e.g. `1` (Two Sum) |
+| 5 | `?page=code-report&challenge=<id>&report=<time>` (one report, e.g. `20261226-132530`) | |
 
 - Each step is a new history entry, so the browser's Back and Forward move through the steps. **← Back** at the top left does the same: it is the browser's Back when the page was opened from the step before, and opens that step otherwise (after a link was opened directly).
 - Roadmap boxes and problem names are links: Ctrl-click or the middle button opens them in a new tab, and their address can be copied.
 - A reload, or an address opened directly, shows the same page. An address that cannot be shown as it is changes in place to the nearest one: an unknown page opens the dial, an unknown category or problem the roadmap.
+- The roadmap also takes `&search=<text>`, and the search and a category take `&difficulty=<Easy, Medium or Hard>`.
 - An assessment cannot be resumed from an address, because full screen needs the candidate's click on **Begin** (or **I Agree and Begin** for a fixed challenge). `?page=code-selection` and `?page=code-assessment&challenge=<id>` open the rules of that challenge, and Back or Forward during an assessment reloads the page at that address. The code and the timer are kept, so agreeing again continues where the candidate was.
 
 ## Challenge bank
 
-Everything the site offers is in `data/`: three lists, and `data/challenges/` with one file per problem and their images in `data/challenges/images/`. The page loads the lists once and each challenge file only when its problem is opened. The roadmap, the problem lists and the link buttons are drawn from them, with nothing hard-coded in the page, so a problem, a category or a link type is added by editing them:
+Everything the site offers is in `data/`: three lists, the cheat sheet, and `data/challenges/` with one file per problem and their images in `data/challenges/images/`. The page loads the lists once, the cheat sheet when it is first opened, and each challenge file only when its problem is opened. The roadmap, the problem lists and the link buttons are drawn from them, with nothing hard-coded in the page, so a problem, a category or a link type is added by editing them:
 
 - **`manifest.json`: the problems.** `{ "difficulties", "links", "ai", "problems" }`:
   - `difficulties`: their order in the summaries;
@@ -176,6 +186,7 @@ Everything the site offers is in `data/`: three lists, and `data/challenges/` wi
   - `problems`: in list order, `{ "id", "slug", "title", "category", "difficulty", "minutes", "youtube" }`: `id` is the LeetCode number (used in addresses), `category` a category's slug, `youtube` the video's id. A problem added without a challenge file opens with its links and an editor only.
 - **`categories.json`: the roadmap**, `[{ "name", "slug", "x", "y", "after" }]`: `x` and `y` place the box on the map, `after` lists the slugs of the categories it follows (drawn as curves).
 - **`assessment.json`: the assessment wheel's pool**, a list of challenge slugs.
+- **`cheatsheet.json`: the cheat sheet**, `[{ "title", "items": [["code", "meaning"]] }]`, in the order shown.
 
 `python -I tools/validate.py --data` checks all three lists against the challenge files: every category a problem or a curve names exists, slugs and ids are unique, every difficulty is listed, every link and AI site is complete, each problem's `id`, `title` and `difficulty` match its challenge file, every challenge in the pool has a file, every image a statement shows exists, every solution is complete and compiles, and `sitemap.xml` lists every practice page except the assessment challenges. It only reads. Run it after adding or changing a challenge or a problem.
 
@@ -263,18 +274,40 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 ├── assets/
 │   ├── css/styles.css          styles
 │   ├── js/
-│   │   ├── app.js              page logic
-│   │   ├── wheel.js            challenge wheel
-│   │   ├── dial.js             mode dial
-│   │   ├── board.js            marker board
-│   │   ├── roadmap.js          practice data (manifest and categories) and the roadmap drawing
-│   │   └── pyodide-worker.js   Python worker
+│   │   ├── main.js             starts the app
+│   │   ├── core/               what every page needs
+│   │   │   ├── state.js        the problem on the page and other shared values
+│   │   │   ├── utils.js        small helpers, browser storage
+│   │   │   ├── catalog.js      practice data: manifest, categories, link buttons
+│   │   │   ├── router.js       pages, addresses, Back and Forward
+│   │   │   └── fullscreen.js   full screen
+│   │   ├── coding/             the coding page
+│   │   │   ├── problem.js      loads and shows a problem
+│   │   │   ├── editor.js       code editor, indent guides
+│   │   │   ├── runner.js       Run and Submit
+│   │   │   ├── results.js      Testcase and Test Result tabs
+│   │   │   ├── solutions.js    solutions menu, Reset
+│   │   │   ├── ask-ai.js       Ask AI menu
+│   │   │   ├── cheat-sheet.js  Python cheat sheet
+│   │   │   ├── board.js        marker board
+│   │   │   ├── timer.js        timer
+│   │   │   └── panes.js        resizable panes, and one at a time on a phone
+│   │   ├── modes/              the pages before the coding page
+│   │   │   ├── gate.js         shows one page at a time, with its title and ← Back
+│   │   │   ├── home.js, dial.js            mode dial
+│   │   │   ├── assessment.js, wheel.js     rules, challenge wheel, start
+│   │   │   ├── cheat-watch.js              cheat count: leaving the window, copy, cut and paste
+│   │   │   ├── report.js                   Finish and the assessment report
+│   │   │   ├── practice.js, roadmap.js     roadmap and category pages
+│   │   │   └── search.js, problem-list.js  search box, problem tables and filters
+│   │   └── workers/pyodide-worker.js       Python worker
 │   ├── python/harness.py       test harness, run inside Pyodide and by tools/validate.py
 │   └── img/                    icons and social preview image
 ├── data/
 │   ├── manifest.json           the problems, their difficulties and link buttons
 │   ├── categories.json         the roadmap's categories
 │   ├── assessment.json         the assessment wheel's challenge slugs
+│   ├── cheatsheet.json         the Python cheat sheet
 │   └── challenges/
 │       ├── <slug>.json         one file per challenge: statement, tests and solutions
 │       └── images/             the statements' images (<slug>-<n>)
@@ -282,6 +315,7 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 │   ├── validate.py             checks a challenge file against reference and wrong solutions,
 │   │                           and with --data the lists, images, solutions and sitemap
 │   └── offline.py              downloads the editor, Python and videos, and serves the app offline
+├── tests/browser.mjs           drives the site in headless Chrome
 ├── offline/                    made by offline.py, ignored by git: videos/<slug>.mp4, vendor/, venv/
 └── docs/
     └── V-MODEL.md              requirements, design and test plan
@@ -291,7 +325,7 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 
 The site is plain static files, so any static host works. For GitHub Pages:
 
-1. Raise the release in `index.html`: every `?v=` on the site's scripts and style sheet, e.g. `app.js?v=1.2` to `?v=1.3`. The page adds the same number to every file it loads afterwards (data, challenges, the harness, the Python worker), so browsers fetch the new copies instead of mixing them with cached old ones. `python -I tools/validate.py --data` fails if the numbers differ. Raise it after the last change to any of these files: a browser that already loaded a file under a number keeps that copy.
+1. Raise the release in `index.html`: every `?v=` on the site's scripts and style sheet, e.g. `?v=1.2` to `?v=1.3`, in the import map too. The page adds the same number to every file it loads afterwards (data, challenges, the harness, the Python worker), so browsers fetch the new copies instead of mixing them with cached old ones. `python -I tools/validate.py --data` fails if the numbers differ or the import map misses a module. A new file in `assets/js/` needs a line in the import map. Raise it after the last change to any of these files: a browser that already loaded a file under a number keeps that copy.
 2. Push the repository to GitHub.
 3. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
 4. The site address is `https://ainlamyae.github.io/coding-interview-sandbox/`. If you fork the project, or use a custom domain or another repository name, replace that address in:
@@ -306,7 +340,8 @@ The site is plain static files, so any static host works. For GitHub Pages:
 - **Solutions are not secret.** Assessment mode hides the solutions menu, but a candidate can open the same problem in practice, or read its challenge file.
 - **Ask AI sends data to another company.** Choosing a site sends it the problem text and the code in the editor. Nothing is sent before that click.
 - **Tests are not secret.** The tests are static files that the browser downloads, so anyone with dev tools can read them. "Hidden" only means not shown in the page. Keeping tests truly secret needs a backend that runs the code and returns only the verdict.
-- **Honor system.** The rules page, full-screen mode and the copy block on the statement deter casual cheating. They cannot detect other tools, a second device or leaving full screen.
+- **The report is not proof.** It is made in the candidate's browser, so it can be changed. A report that can be trusted needs a server.
+- **Honor system.** The rules page, full-screen mode and the cheat count deter casual cheating. They cannot detect other tools, a second device or leaving full screen.
 - **Public site.** Search engines can index the page and the challenge files. Do not put anything confidential in `data/challenges/`.
 - **Sandbox.** Candidate code runs inside WebAssembly in a Web Worker, in the candidate's own browser. It has no access to your files or network through Python.
 - **Performance.** Pyodide is about 10 MB on the first load, then cached. Python code runs slower than native Python.
@@ -314,7 +349,7 @@ The site is plain static files, so any static host works. For GitHub Pages:
 
 ## Browser support
 
-A current version of Chrome, Edge, Firefox or Safari with JavaScript and WebAssembly enabled. Full-screen mode needs a browser that supports the Fullscreen API. iPhone Safari has no Fullscreen API, so the page runs in a normal window there.
+A current version of Chrome, Edge, Firefox or Safari with JavaScript and WebAssembly enabled (Chrome or Edge 89, Firefox 108, Safari 16.4 or later, for import maps). Full-screen mode needs a browser that supports the Fullscreen API. iPhone Safari has no Fullscreen API, so the page runs in a normal window there.
 
 ## Contributing
 
@@ -323,7 +358,7 @@ Contributions are welcome, especially new challenges.
 1. Fork the repository and create a branch.
 2. Add or change files, following [`.editorconfig`](.editorconfig).
 3. For a new challenge, verify the expected answers with an independent reference solution, keep inputs within the stated constraints, and include edge cases and maximum-size inputs.
-4. Run the site locally and check the change with a correct solution and a wrong one.
+4. Run the site locally and check the change with a correct solution and a wrong one. Then run `node tests/browser.mjs` (Node.js 22 or later, and Chrome or Edge): it opens the site in a hidden browser and checks navigation, the editor, runs, the menus, the marker and the assessment in under a minute.
 5. Open a pull request that describes the change and why.
 
 ## Acknowledgements

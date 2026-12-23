@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Coding Interview Sandbox – Python Coding Assessment</title>
 <meta name="description" content="A browser-based Python coding interview tool: read the problem, write code in the editor and run it against test cases. No installation, no server.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=2.2">
+<link rel="stylesheet" href="assets/css/styles.css?v=3.2">
 </head>
 <body>
 <div id="gate">
@@ -66,14 +66,20 @@
     </div>
   </div>
   <div id="practiceBox" class="gatebox" hidden>
-    <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Roadmap</h2></div>
-    <div class="box-body center">
+    <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Roadmap</h2><span class="spacer"></span><input id="searchBox" class="field" type="search" placeholder="Search name or number" aria-label="Search all problems by name or number" autocomplete="off" spellcheck="false"></div>
+    <div class="box-body center" id="roadmapView">
       <svg id="roadmap" role="group" aria-label="NeetCode 250 roadmap: categories in the order to learn them"></svg>
+      <nav id="roadmapList" aria-label="Categories in the order to learn them"></nav>
+    </div>
+    <div class="list-view" id="searchView" hidden>
+      <div class="filter"><span id="searchFilter" role="group" aria-label="Difficulty"></span><span class="hint" id="searchSummary" aria-live="polite"></span></div>
+      <div class="problem-list"><table id="searchList" class="list"></table></div>
     </div>
   </div>
   <div id="categoryBox" class="gatebox" hidden>
     <div class="box-head"><a class="btn ghost back" href="?page=code-practice">← Back</a><h2 id="categoryTitle"></h2><span class="spacer"></span><span class="hint" id="categorySummary"></span></div>
-    <div class="problem-list"><table id="problemList"></table></div>
+    <div class="filter"><span id="categoryFilter" role="group" aria-label="Difficulty"></span></div>
+    <div class="problem-list"><table id="problemList" class="list"></table></div>
   </div>
   <div id="rules" class="gatebox" hidden>
     <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Code Assessment Rules and Agreement</h2><span class="spacer"></span><button class="btn primary" id="confirmBtn">I Agree and Begin</button></div>
@@ -82,7 +88,9 @@
       <ul>
         <li>You will not use AI assistants, autocomplete or code-generation tools.</li>
         <li>You will not copy solutions from any source or get help from anyone, in person or remotely.</li>
+        <li>You will not copy, cut, paste or leave this window in any form. Each is counted as cheating.</li>
       </ul>
+      <p class="hint">When you press Finish, you get a report to download, with your result, time, submissions, cheat count and code. It is not sent anywhere.</p>
     </div>
   </div>
   <div id="wheelBox" class="gatebox" hidden>
@@ -95,15 +103,25 @@
       <div id="wheelResult" aria-live="polite"></div>
     </div>
   </div>
+  <div id="reportBox" class="gatebox" hidden>
+    <div class="box-head"><a class="btn ghost back" href="?page=mode">← Back</a><h2>Assessment Report</h2><span class="spacer"></span><button class="btn primary" id="downloadBtn">Download report</button></div>
+    <div class="box-body" id="report"></div>
+  </div>
 </div>
 
-<main id="main">
+<main id="main" data-pane="problem">
+  <div class="tabs" id="phoneTabs" role="group" aria-label="Panes">
+    <button class="tab active" data-pane="problem">Problem</button>
+    <button class="tab" data-pane="code">Code</button>
+    <button class="tab" data-pane="result">Result</button>
+  </div>
   <section class="panel" id="left">
     <div class="tabs" id="problemBar">
       <a class="btn ghost back" id="problemBack" href="?page=code-practice" hidden>← Back</a>
       <button class="tab active" id="descTab">Description</button>
       <span class="spacer"></span>
       <span class="links" id="problemLinks"></span>
+      <button class="row-link" id="cheatBtn" title="Python cheat sheet: click again or press Esc to close" aria-label="Python cheat sheet" aria-pressed="false" aria-controls="cheatSheet" hidden>📘</button>
       <button class="row-link" id="boardBtn" title="Marker: draw on the page" aria-label="Marker: draw on the page" aria-pressed="false">🖍️</button>
       <span id="boardTools" role="group" aria-label="Marker tools" hidden>
         <button class="marker" data-tool="red" title="Red marker" aria-label="Red marker"></button>
@@ -117,11 +135,12 @@
       </span>
     </div>
     <div class="scroll" id="desc"></div>
+    <div class="scroll" id="cheatSheet" role="region" aria-label="Python cheat sheet" tabindex="0" hidden></div>
   </section>
   <div class="gutter v" id="gv"></div>
   <div id="right" class="panel">
     <section class="panel" id="editorPane">
-      <div class="tabs">
+      <div class="tabs" id="editorBar">
         <button class="tab active">Code</button>
         <span class="status" id="pyStatus">Loading Python…</span>
         <span class="away" id="awayNote" hidden></span>
@@ -130,6 +149,7 @@
         <button class="btn ghost" id="resetBtn" title="Restore the starter code, or the solution shown">Reset</button>
         <button class="btn" id="runBtn">Run</button>
         <button class="btn primary" id="submitBtn">Submit</button>
+        <button class="btn" id="finishBtn" title="End the assessment and get your report" hidden>Finish</button>
         <button class="btn" id="aiBtn" title="Ask an AI site about this problem and your code" aria-haspopup="true" aria-expanded="false" aria-controls="aiMenu" hidden>Ask AI ▾</button>
         <div id="aiMenu" role="group" aria-label="Ask AI" hidden></div>
         <select id="solutionSelect" aria-label="Solution shown in the editor" hidden></select>
@@ -158,12 +178,39 @@
   </div>
 </noscript>
 
+<!-- Gives every module its release (?v=), so that a browser never mixes old and new files -->
+<script type="importmap">
+{ "imports": {
+  "./assets/js/coding/ask-ai.js": "./assets/js/coding/ask-ai.js?v=3.2",
+  "./assets/js/coding/board.js": "./assets/js/coding/board.js?v=3.2",
+  "./assets/js/coding/cheat-sheet.js": "./assets/js/coding/cheat-sheet.js?v=3.2",
+  "./assets/js/coding/editor.js": "./assets/js/coding/editor.js?v=3.2",
+  "./assets/js/coding/panes.js": "./assets/js/coding/panes.js?v=3.2",
+  "./assets/js/coding/problem.js": "./assets/js/coding/problem.js?v=3.2",
+  "./assets/js/coding/results.js": "./assets/js/coding/results.js?v=3.2",
+  "./assets/js/coding/runner.js": "./assets/js/coding/runner.js?v=3.2",
+  "./assets/js/coding/solutions.js": "./assets/js/coding/solutions.js?v=3.2",
+  "./assets/js/coding/timer.js": "./assets/js/coding/timer.js?v=3.2",
+  "./assets/js/core/catalog.js": "./assets/js/core/catalog.js?v=3.2",
+  "./assets/js/core/fullscreen.js": "./assets/js/core/fullscreen.js?v=3.2",
+  "./assets/js/core/router.js": "./assets/js/core/router.js?v=3.2",
+  "./assets/js/core/state.js": "./assets/js/core/state.js?v=3.2",
+  "./assets/js/core/utils.js": "./assets/js/core/utils.js?v=3.2",
+  "./assets/js/modes/assessment.js": "./assets/js/modes/assessment.js?v=3.2",
+  "./assets/js/modes/cheat-watch.js": "./assets/js/modes/cheat-watch.js?v=3.2",
+  "./assets/js/modes/dial.js": "./assets/js/modes/dial.js?v=3.2",
+  "./assets/js/modes/gate.js": "./assets/js/modes/gate.js?v=3.2",
+  "./assets/js/modes/home.js": "./assets/js/modes/home.js?v=3.2",
+  "./assets/js/modes/practice.js": "./assets/js/modes/practice.js?v=3.2",
+  "./assets/js/modes/problem-list.js": "./assets/js/modes/problem-list.js?v=3.2",
+  "./assets/js/modes/report.js": "./assets/js/modes/report.js?v=3.2",
+  "./assets/js/modes/roadmap.js": "./assets/js/modes/roadmap.js?v=3.2",
+  "./assets/js/modes/search.js": "./assets/js/modes/search.js?v=3.2",
+  "./assets/js/modes/wheel.js": "./assets/js/modes/wheel.js?v=3.2"
+} }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script src="assets/js/wheel.js?v=2.2"></script>
-<script src="assets/js/dial.js?v=2.2"></script>
-<script src="assets/js/roadmap.js?v=2.2"></script>
-<script src="assets/js/board.js?v=2.2"></script>
-<script src="assets/js/app.js?v=2.2"></script>
+<script type="module" src="assets/js/main.js?v=3.2"></script>
 </body>
 </html>
