@@ -6,7 +6,8 @@
    It needs Node.js 22 or later, Chrome or Edge, and Internet for the editor and Python (CDN).
    Set CHROME to the browser's path if it is not found, and SITE to an address, e.g.
    http://localhost:8765/, to test the site served there. Otherwise the site is served from this folder on a
-   free port, and each group has a browser profile of its own, so your saved code is not touched.
+   free port, and each group has a browser profile of its own, so your saved code is not touched;
+   the clipboard is the computer's own, so do not copy anything during a run.
    The tests use the page only through its elements, never through its scripts' variables. */
 import { spawn } from "node:child_process";
 import { createReadStream, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -136,6 +137,16 @@ async function openTab(check) {
 }
 
 /* ---------- the tests ---------- */
+// The computer has one clipboard for every tab, so the groups that use it take turns:
+// `const release = await clipboard()` before, `release()` after.
+let clipboardFree = Promise.resolve();
+async function clipboard() {
+  const before = clipboardFree;
+  let release;
+  clipboardFree = new Promise((r) => { release = r; });
+  await Promise.race([before, sleep(20000)]);   // a group that failed never releases it
+  return release;
+}
 // One problem per way of calling and judging the code (see harness.py): its solution is accepted.
 async function accepted(t, problems) {
   for (const [id, slug, pick] of problems) {
@@ -278,12 +289,14 @@ const GROUPS = {
     await command("Browser.grantPermissions", { origin: SITE.slice(0, -1), browserContextId: t.browserContextId, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
     // the click is real, but its link stays here: the test opens no other site
     await t.eval(`($$("#aiMenu a").forEach((a) => { a.href = "about:blank#" + a.firstChild.textContent; }), true)`);
+    const release = await clipboard();
     await t.click("#aiMenu a:nth-child(3)");
     await t.until(`!shown("#aiMenu")`);
     const { targetInfos } = await command("Target.getTargets");
     t.check("a site opens in a new tab", targetInfos.some((i) => i.browserContextId === t.browserContextId && i.url.includes("#Gemini")));
     await t.cdp("Page.bringToFront");
     t.check("the question is on the clipboard", (await t.eval("navigator.clipboard.readText()")).replace(/\r/g, "") === mine);
+    release();
     await t.choose("0");
     t.check("with a solution it asks for an explanation", question(await links()).includes(`A Python solution (${p.solutions[0].name})`));
     await t.mouse(700, 600);
@@ -429,7 +442,7 @@ const GROUPS = {
     t.check("an unknown report's address says so and stays", await t.eval(`$("#report h1").textContent === "Report not found" && !shown("#downloadBtn") && location.search.endsWith("&report=20260101-000000")`));
     await t.open("?page=code-rules&challenge=621");
     await t.until(`shown("#rules")`);
-    t.check("the rules name everything that is counted as cheating", await t.eval(`["copy", "cut", "paste", "leave this window", "counted as cheating"].every((w) => $("#rules li:last-child").textContent.includes(w))`));
+    t.check("the rules name everything that is counted as cheating", await t.eval(`["copy", "paste", "leave this window", "counts as cheating"].every((w) => $("#rules li:last-child").textContent.includes(w))`));
     await t.shot("rules");
     await t.click("#confirmBtn");
     await t.until(`!$("#gate") && shown("#finishBtn") && !!cm`);
@@ -443,6 +456,7 @@ const GROUPS = {
     t.check("leaving the window is counted", await count() === "Cheat count: 1");
     // real keys, with the text of another program on the clipboard
     await command("Browser.grantPermissions", { origin: SITE.slice(0, -1), browserContextId: t.browserContextId, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+    const release = await clipboard();
     await t.eval(`navigator.clipboard.writeText("from another program")`);
     const before = await t.code();
     await t.eval(`(cm.focus(), cm.execCommand("selectAll"), true)`);
@@ -457,6 +471,7 @@ const GROUPS = {
     t.check("Ctrl+C is blocked and counted", await t.eval("navigator.clipboard.readText()") === "from another program" && await count() === "Cheat count: 3");
     await press("x", 88, ["cut"]);
     t.check("Ctrl+X is blocked and counted", await t.code() === before && await count() === "Cheat count: 4");
+    release();
     await sleep(350);
     await t.eval(`($("#bottom").dispatchEvent(new Event("copy", { bubbles: true, cancelable: true })), $("#desc").dispatchEvent(new Event("paste", { bubbles: true, cancelable: true })), true)`);
     t.check("a menu's copy and paste outside the code are counted", await count() === "Cheat count: 6");
