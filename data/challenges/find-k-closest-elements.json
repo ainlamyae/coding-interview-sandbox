@@ -33,6 +33,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "In a sorted array, would the closest group ever need to skip a value between two selected values?",
+    "Compare adjacent windows of length `k`. Only the outgoing left value and incoming right value differ.",
+    "Binary search the starting index from 0 to `n - k`. Move right when `x - arr[mid] > arr[mid + k] - x`. Otherwise keep the earlier window, including on ties."
+  ],
   "solutions": [
     {
       "name": "Sorting (Custom Comparator)",

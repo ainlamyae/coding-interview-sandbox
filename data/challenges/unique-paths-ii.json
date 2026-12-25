@@ -32,6 +32,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "From which two cells could you enter an open cell?",
+    "Keep one row of counts. Before updating a column, its value comes from above. The previous column already holds the new value from the left.",
+    "Seed the first column with one path before processing the grid. Reset a blocked cell to zero, including the start. For each open cell, add the count from the left when it exists."
+  ],
   "solutions": [
     {
       "name": "Dynamic Programming (Top-Down)",

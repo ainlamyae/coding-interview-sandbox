@@ -30,6 +30,11 @@
   ],
   "starterCode": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A brute force solution would be to sort the given strings and check for their equality. This would be an `O(nlogn + mlogm)` solution. Though this solution is acceptable, can you think of a better way without sorting the given strings?",
+    "By the definition of the anagram, we can rearrange the characters. Does the order of characters matter in both the strings? Then what matters?",
+    "We can just consider maintaining the frequency of each character. We can do this by having two separate hash tables for the two strings. Then, we can check whether the frequency of each character in string `s` is equal to that in string `t` and vice versa."
+  ],
   "solutions": [
     {
       "name": "Sorting",

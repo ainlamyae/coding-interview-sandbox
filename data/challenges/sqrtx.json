@@ -19,6 +19,11 @@
   ],
   "starterCode": "class Solution:\n    def mySqrt(self, x: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "For a number between two perfect squares, which square determines the rounded-down answer?",
+    "Search for the largest integer whose square is at most `x`.",
+    "Handle 0 and 1 directly. For a positive midpoint, compare it with `x // mid` to avoid multiplication overflow. Save feasible midpoints and look farther right."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

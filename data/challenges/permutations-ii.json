@@ -29,6 +29,11 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def permuteUnique(self, nums: List[int]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If two positions store the same number, does choosing one or the other change the next value in your permutation?",
+    "Count how many copies of each distinct value remain.",
+    "At each depth try each value with a positive count once. Decrease its count, recurse, then restore it. Copy the path when it uses every input position."
+  ],
   "solutions": [
     {
       "name": "Backtracking (Hash Set)",

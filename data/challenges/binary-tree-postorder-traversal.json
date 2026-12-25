@@ -43,6 +43,11 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Where must the root appear if every descendant comes before its parent?",
+    "Complete the left subtree before the right subtree. Apply this rule recursively.",
+    "Return immediately for an empty node. For each real node, append its value only after both child calls have returned."
+  ],
   "solutions": [
     {
       "name": "Depth First Search",

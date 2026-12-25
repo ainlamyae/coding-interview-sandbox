@@ -46,6 +46,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If course A must precede B, and B must precede C, what can you infer about A and C?",
+    "Build a boolean table of prerequisite relationships. A pair `[a, b]` sets the entry from `a` to `b`.",
+    "Try each course as an intermediate in the outer loop. Whenever `i` reaches that course and it reaches `j`, mark `i` as a prerequisite of `j`. Then answer each query by lookup."
+  ],
   "solutions": [
     {
       "name": "Brute Force (DFS)",

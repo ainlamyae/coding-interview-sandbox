@@ -32,6 +32,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If two values are fixed, what sum must the remaining pair reach?",
+    "Sort the array, choose the first two indices in order, then scan the suffix from both ends.",
+    "Skip repeated choices at each fixed depth. After a match, advance past duplicate values at both ends. Use a sum type wide enough for four large integers."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

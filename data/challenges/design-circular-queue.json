@@ -33,6 +33,11 @@
   ],
   "starterCode": "class MyCircularQueue:\n\n    def __init__(self, k: int):\n        pass\n\n    def enQueue(self, value: int) -> bool:\n        pass\n\n    def deQueue(self) -> bool:\n        pass\n\n    def Front(self) -> int:\n        pass\n\n    def Rear(self) -> int:\n        pass\n\n    def isEmpty(self) -> bool:\n        pass\n\n    def isFull(self) -> bool:\n        pass\n\n\n# Your MyCircularQueue object will be instantiated and called as such:\n# obj = MyCircularQueue(k)\n# param_1 = obj.enQueue(value)\n# param_2 = obj.deQueue()\n# param_3 = obj.Front()\n# param_4 = obj.Rear()\n# param_5 = obj.isEmpty()\n# param_6 = obj.isFull()\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "After the end of a fixed array, which slot should you try next?",
+    "Keep the front index and a count. The count distinguishes empty from full even when the next write position is the front.",
+    "Write at `(front + count) % k` if space remains. On removal advance the front modulo `k`. For a nonempty queue, the rear is one slot before the next write position, wrapping around."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

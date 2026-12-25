@@ -33,6 +33,11 @@
   ],
   "starterCode": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A brute force solution would be to create a copy of the string, reverse it, and then check for equality. This would be an `O(n)` solution with extra space. Can you think of a way to do this without `O(n)` space?",
+    "Can you find the logic by observing the definition of pallindrome or from the brute force solution?",
+    "A palindrome string is a string that is read the same from the start as well as from the end. This means the character at the start should match the character at the end at the same index. We can use the two pointer algorithm to do this efficiently."
+  ],
   "solutions": [
     {
       "name": "Reverse String",

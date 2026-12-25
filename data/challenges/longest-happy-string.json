@@ -33,6 +33,11 @@
   "starterCode": "class Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        pass\n",
   "timeLimitMs": 5000,
   "checker": "def check(args, result, expected):\n    a, b, c = args\n    if not isinstance(result, str) or not isinstance(expected, str):\n        return False\n    if len(result) != len(expected):\n        return False\n    if any(ch not in \"abc\" for ch in result):\n        return False\n    if result.count(\"a\") > a or result.count(\"b\") > b or result.count(\"c\") > c:\n        return False\n    return \"aaa\" not in result and \"bbb\" not in result and \"ccc\" not in result\n",
+  "hints": [
+    "Which letter would be hardest to use up if you saved it for the end?",
+    "Try the most abundant remaining letter unless it would make three in a row.",
+    "When blocked, use the most abundant alternative once, then reconsider all three counts. Stop when no legal letter remains, even if some copies are unused."
+  ],
   "solutions": [
     {
       "name": "Greedy",

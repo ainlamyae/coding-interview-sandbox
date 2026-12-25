@@ -33,6 +33,11 @@
   ],
   "starterCode": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Compare mirrored characters. How much of a matching outer pair do you need to reconsider?",
+    "At the first mismatch, you have only two useful choices for the deletion.",
+    "Check the remaining interval once without its left character and once without its right character. Use indices to avoid copying. Either interval being a palindrome is enough."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

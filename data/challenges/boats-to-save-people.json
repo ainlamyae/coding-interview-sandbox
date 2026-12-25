@@ -35,6 +35,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def numRescueBoats(self, people: List[int], limit: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Consider the heaviest person still waiting. Which partner gives them the best chance to share?",
+    "If even the lightest person is too heavy to join them, the heaviest must go alone.",
+    "Sort by weight. Send the heaviest on every trip and take the lightest along whenever the pair fits. Count the last unpaired person only once."
+  ],
   "solutions": [
     {
       "name": "Sorting + Two Pointers",

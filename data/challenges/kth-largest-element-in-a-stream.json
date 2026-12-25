@@ -34,6 +34,12 @@
   ],
   "starterCode": "from typing import List\n\n\nclass KthLargest:\n\n    def __init__(self, k: int, nums: List[int]):\n        pass\n\n    def add(self, val: int) -> int:\n        pass\n\n\n# Your KthLargest object will be instantiated and called as such:\n# obj = KthLargest(k, nums)\n# param_1 = obj.add(val)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A brute force solution would involve sorting the array in every time a number is added using `add()`, and then returning the `k-th` largest element. This would take `O(m * nlogn)` time, where `m` is the number of calls to `add()` and `n` is the total number of elements added. However, do we really need to track all the elements added, given that we only need the `k-th` largest element? Maybe you should think of a data structure which can maintain only the top `k` largest elements.",
+    "We can use a Min-Heap, which stores elements and keeps the smallest element at its top. When we add an element to the Min-Heap, it takes `O(log(k + 1))` time since we are storing at most `k` elements in it before the insertion. Retrieving the top element (the smallest in the heap) takes `O(1)` time. How can this be useful for finding the `k-th` largest element?",
+    "The `k-th` largest element is the smallest element among the top `k` largest elements. This means we only need to maintain `k` elements in our Min-Heap to efficiently determine the `k-th` largest element. Whenever the size of the Min-Heap exceeds `k`, we remove the smallest element by popping from the heap. How do you implement this?",
+    "Start with an empty Min-Heap. Insert each initial value and, after each insertion, remove the smallest element if the heap size exceeds `k`. This keeps initialization to `O(nlog(k + 1))` time and `O(k)` space. Apply the same insert-and-trim steps for each `add()` call, then return the heap's smallest element, which is the `k-th` largest element."
+  ],
   "solutions": [
     {
       "name": "Sorting",

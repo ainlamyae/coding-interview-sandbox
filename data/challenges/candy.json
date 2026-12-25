@@ -31,6 +31,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def candy(self, ratings: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Start every child with one candy. What do you learn by comparing each rating only with its left neighbor?",
+    "A left-to-right pass handles increasing runs. A decreasing run creates a requirement from the other direction.",
+    "Scan back from the right. When a child outranks the one to the right, keep the larger of its current allocation and one more than that neighbor's. Equal ratings impose no constraint."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

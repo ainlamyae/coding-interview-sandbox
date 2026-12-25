@@ -29,6 +29,11 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def reverseString(self, s: List[str]) -> None:\n        \"\"\"\n        Do not return anything, modify s in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which two characters exchange places in a reversal?",
+    "After swapping the ends, can you treat the interior as a smaller copy of the same problem?",
+    "Move both indices inward after each swap. Stop when they meet or cross. An odd-length string's middle character stays in place."
+  ],
   "solutions": [
     {
       "name": "Array",

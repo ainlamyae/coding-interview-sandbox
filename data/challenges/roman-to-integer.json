@@ -38,6 +38,11 @@
   ],
   "starterCode": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Compare `VI` and `IV`. What changes about the contribution of the smaller symbol?",
+    "A symbol immediately before a larger one is subtractive in a valid Roman numeral.",
+    "Map symbols to values. Subtract the current value when it is smaller than the next one, and add it otherwise. The final symbol is always added."
+  ],
   "solutions": [
     {
       "name": "Hash Map",

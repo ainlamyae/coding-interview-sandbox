@@ -30,6 +30,12 @@
   ],
   "starterCode": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Try to think in terms of recursion and visualize it as a decision tree, as we have choices at each recursion step. Can you determine the recurrence relation and base cases?",
+    "We recursively iterate through the strings using indices `i` and `j` for `word1` and `word2`, respectively. If the characters at the current indices match, we increment both indices without counting an operation. Otherwise, we have three choices: insert the character at the current index of `word1` (increment `j`), delete the current character of `word1` (increment `i`), or replace the character at index `i` in `word1` (increment both `i` and `j`).",
+    "If index `i` goes out of bounds, we return the number of remaining characters in `word2` (using insert operations). If index `j` goes out of bounds, we return the number of remaining characters in `word1` (using delete operations). At each step, we return the minimum operation path. This approach is exponential. Can you think of a way to optimize it?",
+    "We can use memoization to cache the results and avoid redundant calculations. A hash map or a `2D` array can be used to store these results."
+  ],
   "solutions": [
     {
       "name": "Recursion",

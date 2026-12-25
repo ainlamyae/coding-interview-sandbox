@@ -33,6 +33,11 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A shift of an entire array length changes nothing. How many steps do you actually need?",
+    "After reversing the whole array, the block that belongs at the front is there, but its internal order is backwards.",
+    "Reduce `k` modulo the length. Reverse the whole array, then reverse the first `k` elements and the remaining elements separately, using swaps in place."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

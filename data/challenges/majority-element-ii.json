@@ -36,6 +36,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "How many different values can each occur more than a third of the time?",
+    "Cancel triples of distinct values. A qualifying value must survive these cancellations, so track two candidates and their counts.",
+    "Check for a candidate match before filling an empty slot. If neither applies, decrement both counts. Recount the distinct survivors against the original threshold."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

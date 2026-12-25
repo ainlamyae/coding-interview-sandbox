@@ -34,6 +34,10 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If we move from one cell to an adjacent cell with a greater value, we won't revisit a cell, as the path is strictly increasing. A brute force approach would be to run a `dfs` from every cell and return the longest path found. This approach is exponential. Can you think of a way to optimize it to avoid redundant calculations?",
+    "We can use memoization to cache the results of recursive calls and avoid redundant computations. A hash map or a `2D` array can be used to store these results."
+  ],
   "solutions": [
     {
       "name": "Recursion",

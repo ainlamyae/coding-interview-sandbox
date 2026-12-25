@@ -33,6 +33,11 @@
   ],
   "starterCode": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which opposing senator is most urgent to ban before they get a turn?",
+    "Keep one queue of upcoming turn indices for each party. The earlier of the two front senators acts first.",
+    "Remove both front indices. Only the earlier senator returns, at their old index plus the original string length. Repeat until one queue is empty."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

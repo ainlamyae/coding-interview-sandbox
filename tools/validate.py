@@ -64,6 +64,7 @@ def check_shape(ch, slug):
         compile(ch.get("starterCode", ""), "starter", "exec")
     except SyntaxError as e:
         fail("starterCode does not compile: %s" % e)
+    check_hints(ch, fail)
     check_solutions(ch, fail)
     cases = ch.get("testcases", [])
     shown = [c for c in cases if not c.get("hidden")]
@@ -88,6 +89,13 @@ def check_shape(ch, slug):
         fail("two cases have the same args")
     if not re.match(r"^[a-z0-9-]+$", slug):
         fail("the file name must be the LeetCode slug")
+
+
+def check_hints(ch, report):
+    """The practice page's hints: optional, a list of texts with their code between backticks."""
+    hints = ch.get("hints", [])
+    if not isinstance(hints, list) or not all(isinstance(h, str) and h.strip() and h.count("`") % 2 == 0 for h in hints):
+        report("hints must be a list of texts, with backticks in pairs")
 
 
 def check_solutions(ch, report):
@@ -177,6 +185,7 @@ def check_data():
         for src in re.findall(r"!\[[^\]]*\]\(([^)]*)\)", text):
             if not re.match(r"^data/challenges/images/[\w.-]+$", src) or not os.path.isfile(os.path.join(root, src)):
                 fail("data/challenges/%s.json: image %s does not exist in data/challenges/images" % (name, src))
+        check_hints(json.loads(text), lambda msg, name=name: fail("data/challenges/%s.json: %s" % (name, msg)))
         check_solutions(json.loads(text), lambda msg, name=name: fail("data/challenges/%s.json: %s" % (name, msg)))
     for name in pool:
         if name not in files:

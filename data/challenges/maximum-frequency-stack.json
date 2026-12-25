@@ -32,6 +32,11 @@
   ],
   "starterCode": "class FreqStack:\n\n    def __init__(self):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n\n# Your FreqStack object will be instantiated and called as such:\n# obj = FreqStack()\n# obj.push(val)\n# param_2 = obj.pop()\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Frequency determines which values qualify. What breaks a tie between them?",
+    "Keep a stack for every frequency. When a push raises a value's count to three, record that push in the stack for three.",
+    "Pop from the highest nonempty frequency stack and lower that value's count. The entries for its earlier pushes are still in the lower stacks. Reduce the maximum if its stack empties."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

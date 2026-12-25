@@ -29,6 +29,11 @@
   "starterCode": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
   "checker": "def check(args, result, expected):\n    s = args[0]\n    if not isinstance(result, str):\n        return False\n    if expected == \"\":\n        return result == \"\"\n    if sorted(result) != sorted(s):\n        return False\n    return all(result[i] != result[i + 1] for i in range(len(result) - 1))\n",
+  "hints": [
+    "Could you separate five copies of one letter with only two other letters?",
+    "Give priority to the most frequent remaining character, but keep the character you just used out of consideration for one turn.",
+    "Use a max-heap of counts. At the start of each turn, if more characters are needed and the heap is empty, no rearrangement works. Otherwise take the most frequent available character, return any remaining copies of the previous one to the heap, and hold back the new one for a turn."
+  ],
   "solutions": [
     {
       "name": "Frequency Count",

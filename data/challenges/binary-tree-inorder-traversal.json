@@ -43,6 +43,11 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def inorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "For a root with two children, when should the root appear relative to its children?",
+    "Apply the same left, node, right ordering within each subtree.",
+    "Stop at an empty node. Traverse the left subtree, append the current value, then traverse the right subtree. Share one output list across calls."
+  ],
   "solutions": [
     {
       "name": "Depth First Search",

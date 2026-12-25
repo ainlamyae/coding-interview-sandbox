@@ -38,6 +38,11 @@
   ],
   "starterCode": "class Solution:\n    def decodeString(self, s: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "In `2[a3[b]]`, which repetition must finish first?",
+    "At each opening bracket, save the surrounding fragments and repeat count. Build multi-digit counts one digit at a time.",
+    "On a closing bracket, join the inner fragments, repeat the result, and append it to the saved outer fragments. Append whole chunks to a list to avoid copying the prefix repeatedly."
+  ],
   "solutions": [
     {
       "name": "Recursion",

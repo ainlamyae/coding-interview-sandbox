@@ -32,6 +32,11 @@
   "inPlace": 0,
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        \"\"\"\n        Do not return anything, modify nums in-place instead.\n        \"\"\"\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "With just three possible colors, can you grow a block of zeros on the left and twos on the right?",
+    "Keep a scan index between the two boundaries. Everything from the left boundary up to the scan index is already 1.",
+    "Swap a 0 to the left and advance both left and scan. Skip a 1. Swap a 2 to the right and shrink that boundary, then inspect the value that just arrived."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

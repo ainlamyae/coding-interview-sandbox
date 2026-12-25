@@ -35,6 +35,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Instead of tracking both scores, ask how far the player to move can finish ahead from this position.",
+    "Taking one, two or three stones gives an immediate sum. The next player's best advantage counts against you.",
+    "Work backward from a zero advantage at the end. Maximize the taken sum minus the next advantage over legal moves, even if all are negative. The sign at the start determines the winner or a tie."
+  ],
   "solutions": [
     {
       "name": "Dynamic Programming (Top-Down) - I",

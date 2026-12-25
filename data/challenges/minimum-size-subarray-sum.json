@@ -36,6 +36,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minSubArrayLen(self, target: int, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "All the values are positive. How does adding to the right or removing from the left change the sum?",
+    "Expand until the sum reaches the target. Could a shorter window ending at the same position still work?",
+    "While the sum is at least the target, record the current length and remove the leftmost value. Return zero if no window ever qualified."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

@@ -35,6 +35,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A subarray that wraps around leaves one contiguous interval out of the middle. What should the sum of that omitted interval be?",
+    "Track the best ordinary subarray, the minimum subarray and the total in one pass.",
+    "Compare the ordinary maximum with the total minus the minimum. If all values are negative, taking the complement of the entire array would leave an illegal empty answer. Return the ordinary maximum then."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

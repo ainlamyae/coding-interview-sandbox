@@ -28,6 +28,11 @@
   ],
   "starterCode": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which bits must be set in every element for the final AND to equal `x`? What is the smallest possible first element?",
+    "Treat the zero bits of `x` as free positions. For `x = 5`, the first four possibilities are 5, 7, 13 and 15.",
+    "Start counting at zero. To get the nth value directly, place the bits of `n - 1` from low to high into the zero positions of `x`, leaving every original one intact. Use a wide enough integer."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

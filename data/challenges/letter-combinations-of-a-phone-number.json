@@ -30,6 +30,11 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "We can use a hash map to pair all the digits with their corresponding letters. Think of this as a decision tree, where at each step, we have a digit, and we select one of multiple characters to proceed to the next digit in the given string `digits`. Can you think of an algorithm to generate all combinations of strings?",
+    "We can use backtracking where we select a character and process it, then backtrack to process another character. We recursively iterate on the given string with index `i`. At each step, we consider the letters from the hash map that correspond to the digit at the `i-th` index. Can you think of the base condition to stop this recursive path?",
+    "We initialize an empty string that represents the choices of the characters throughout the current recursive path. When the index `i` reaches the end of the string, we add the current string to the result list and return."
+  ],
   "solutions": [
     {
       "name": "Backtracking",

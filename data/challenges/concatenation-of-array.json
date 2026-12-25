@@ -29,6 +29,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Write the indices under two copies of `[4, 9, 2]`. Which two positions hold 9?",
+    "The copies start exactly `n` positions apart.",
+    "Allocate `2 * n` slots. Each input at index `i` fills both `i` and `i + n`."
+  ],
   "solutions": [
     {
       "name": "Iteration (Two Pass)",

@@ -39,6 +39,10 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A brute force solution would involve traversing every node and checking whether the tree rooted at each node is balanced by computing the heights of its left and right subtrees. This approach would result in an `O(n^2)` solution. Can you think of a more efficient way? Perhaps you could avoid repeatedly computing the heights for every node by determining balance and height in a single traversal.",
+    "We can use the Depth First Search (DFS) algorithm to compute the heights at each node. While calculating the heights of the left and right subtrees, we also check if the tree rooted at the current node is balanced. If `leftHeight - rightHeight > 1`, we update a global variable, such as `isBalanced = False`. After traversing all the nodes, the value of `isBalanced` indicates whether the entire tree is balanced or not."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

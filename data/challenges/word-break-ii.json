@@ -38,6 +38,11 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If the first word ends at index `j`, which part of the problem remains?",
+    "Different word choices can leave the same suffix. Cache all valid completions for each starting index.",
+    "Try every dictionary word that matches at the current index. Combine it with each completion of the remaining suffix. Treat the empty suffix as one successful completion with no extra words."
+  ],
   "solutions": [
     {
       "name": "Backtracking",

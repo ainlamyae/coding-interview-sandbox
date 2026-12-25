@@ -34,6 +34,11 @@
   ],
   "starterCode": "class MyStack:\n\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n\n\n# Your MyStack object will be instantiated and called as such:\n# obj = MyStack()\n# obj.push(x)\n# param_2 = obj.pop()\n# param_3 = obj.top()\n# param_4 = obj.empty()\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Can you move the newest item to the front using just one queue, as in the follow-up?",
+    "After adding an item, how many older items stand in front of it?",
+    "Record the old size, enqueue the new value, then move exactly that many items from front to back. The queue's front is now the stack's top."
+  ],
   "solutions": [
     {
       "name": "Using Two Queues",

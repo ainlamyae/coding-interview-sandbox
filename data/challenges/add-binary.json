@@ -29,6 +29,11 @@
   ],
   "starterCode": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Add digits starting at the right, as you would on paper. How much can two bits and a carry sum to?",
+    "Treat an exhausted input as a zero. The sum modulo two is the next result bit.",
+    "Carry the integer quotient of the sum divided by two. Continue while either string has bits or there is a carry. Collect digits in reverse order and reverse them once."
+  ],
   "solutions": [
     {
       "name": "Iteration",

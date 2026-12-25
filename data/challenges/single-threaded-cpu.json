@@ -31,6 +31,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which tasks are available when the CPU finishes its current job? Keep the original index of every task.",
+    "Sort arrivals by enqueue time. Among available tasks, use a min-heap ordered by processing time and then by original index.",
+    "Add all tasks that have arrived by the current time. If the heap is empty and tasks remain, jump to the next arrival and add every task arriving then. Run the minimum task. Advance time by its full duration using a wide integer."
+  ],
   "solutions": [
     {
       "name": "Two Min-Heaps",

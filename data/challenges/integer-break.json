@@ -27,6 +27,11 @@
   ],
   "starterCode": "class Solution:\n    def integerBreak(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Why does splitting a part of size 5 into 2 and 3 increase the product, while splitting 3 into 1 and 2 decreases it?",
+    "Try each possible first part. For the remainder, compare leaving it intact with breaking it again.",
+    "For each total `t` starting at 2, maximize `x * max(t - x, dp[t - x])` over `1 <= x < t`. Start `dp[1]` at zero. The first cut guarantees at least two parts."
+  ],
   "solutions": [
     {
       "name": "Recursion (Brute Force)",

@@ -45,6 +45,11 @@
   "checker": "def check(args, result, expected):\n    want = sorted([v for v in (args[0] or []) if v is not None] + [args[1]])\n    if not isinstance(result, list):\n        return False\n    if any(v is not None and (isinstance(v, bool) or not isinstance(v, int)) for v in result):\n        return False\n    root = build_tree(result)\n    got, stack, node = [], [], root\n    while stack or node is not None:\n        while node is not None:\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        got.append(node.val)\n        if len(got) > len(want):\n            return False\n        node = node.right\n    # an in-order walk of a binary search tree with unique values is strictly increasing\n    return got == want\n",
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def insertIntoBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which subtree could contain the new value if it were already present?",
+    "Follow the same comparisons as a search. An empty child position tells you where the search ends.",
+    "If the root is empty, the new node becomes the root. Otherwise walk left for smaller values and right for larger ones until you can attach the new leaf. Return the original root."
+  ],
   "solutions": [
     {
       "name": "Recursion",

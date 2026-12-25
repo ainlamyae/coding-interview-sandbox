@@ -36,6 +36,11 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def insertGreatestCommonDivisors(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "After inserting a node, which pair of original nodes should you examine next?",
+    "Save the original successor before changing the current link. Euclid's algorithm computes the pair's greatest common divisor.",
+    "Insert the new node between the current node and its saved successor. Advance straight to that successor, skipping the inserted node. Stop when there is no original pair left."
+  ],
   "solutions": [
     {
       "name": "Simulation",

@@ -30,6 +30,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "What must each group sum to? Check whether the total divides evenly by `k`.",
+    "Try assigning the largest numbers first. Because values are positive, a group that goes over its target cannot recover.",
+    "Track the sum of each bucket. Try each placement that fits and undo it on failure. After a failed attempt in an empty bucket, skip the other empty buckets."
+  ],
   "solutions": [
     {
       "name": "Backtracking",

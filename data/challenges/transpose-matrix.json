@@ -32,6 +32,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def transpose(self, matrix: List[List[int]]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "What shape should a two-row, three-column matrix have after transposition?",
+    "The first row becomes the first column. How does that change a cell's two indices?",
+    "Allocate one result row per original column and write each `matrix[r][c]` to `result[c][r]`. A rectangular input needs the dimensions reversed."
+  ],
   "solutions": [
     {
       "name": "Iteration - I",

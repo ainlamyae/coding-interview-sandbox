@@ -338,6 +338,20 @@ const GROUPS = {
     await t.shot("cheat-sheet");
   },
 
+  async hints(t) {
+    const p = challenge("stone-game-ii"), all = `$$("#desc .hints details")`;
+    await t.problem(1140, p.title);
+    t.check("every hint is under the statement, closed", await t.eval(`${all}.length === ${p.hints.length} && ${all}.every((d) => !d.open) && !!$("#desc ul").compareDocumentPosition($(".hints")) && $$(".hints p").every((e) => !e.checkVisibility())`));
+    await t.eval(`($(".hints").scrollIntoView(), true)`);
+    await t.click("#desc .hints details:nth-child(2) summary");
+    t.check("a click opens that hint only", await t.eval(`$$(".hints p").filter((e) => e.checkVisibility()).length === 1 && ${all}.map((d) => d.open).join() === "false,true,false"`));
+    t.check("its text is the file's, with code marked", await t.eval(`$("#desc .hints details:nth-child(2) p").textContent`) === p.hints[1].replaceAll("`", "") && await t.eval(`$$("#desc .hints details:nth-child(2) code").length`) === 2);
+    await t.shot("hints");
+    await t.click("#desc .hints details:nth-child(2) summary");
+    t.check("another click closes it", await t.eval(`${all}.every((d) => !d.open)`));
+    t.check("every challenge file has hints", await t.eval(`(async () => { const { problems } = await (await fetch("data/manifest.json")).json(); return (await Promise.all(problems.map(async (p) => (await (await fetch("data/challenges/" + p.slug + ".json")).json()).hints?.length > 0))).every(Boolean); })()`));
+  },
+
   async search(t) {
     await t.open("?page=code-practice");
     await t.until(`shown("#roadmap")`);
@@ -559,7 +573,7 @@ const GROUPS = {
     await t.click("#confirmBtn");
     await t.until(`!$("#gate") && $("#desc h1")?.textContent === "Task Scheduler" && !!cm`);
     t.check("a named challenge opens after the rules, with no wheel", await t.page() === "code-assessment");
-    t.check("it shows no links, solutions, Ask AI or cheat sheet", await t.eval(`!shown("#cheatBtn") && !$$("#problemLinks a").length && !shown("#solutionSelect") && !shown("#aiBtn")`));
+    t.check("it shows no links, solutions, hints, Ask AI or cheat sheet", await t.eval(`!$(".hints") && !shown("#cheatBtn") && !$$("#problemLinks a").length && !shown("#solutionSelect") && !shown("#aiBtn")`));
     t.check("it starts with the starter code", await t.code() === challenge("task-scheduler").starterCode);
     t.check("paste is blocked", await t.eval(`!cm.getWrapperElement().dispatchEvent(new Event("paste", { bubbles: true, cancelable: true }))`));
     t.check("its timer runs", await t.eval(`!!localStorage.getItem("start:task-scheduler")`));
@@ -585,7 +599,7 @@ const GROUPS = {
     await t.until(`shown("#rules")`);
     await t.click("#confirmBtn");
     await t.until(`!$("#gate")`);
-    t.check("what was opened in practice is not in the assessment", await t.code() === challenge("task-scheduler").starterCode && await t.eval(`!shown("#solutionSelect") && !shown("#aiBtn") && !shown("#cheatBtn") && !shown("#cheatSheet") && shown("#desc")`));
+    t.check("what was opened in practice is not in the assessment", await t.code() === challenge("task-scheduler").starterCode && await t.eval(`!shown("#solutionSelect") && !shown("#aiBtn") && !shown("#cheatBtn") && !shown("#cheatSheet") && !$(".hints") && shown("#desc")`));
   },
 
   async wheel(t) {

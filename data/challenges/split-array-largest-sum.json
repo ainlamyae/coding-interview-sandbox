@@ -31,6 +31,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Pretend someone gave you a limit for each subarray sum. How few groups would you need?",
+    "With nonnegative numbers, fill each group until the next number would exceed the limit. If you use fewer than `k` groups, you can split some without increasing the largest sum.",
+    "Binary search from the largest element to the total. A limit works if the greedy scan needs at most `k` groups. Find the smallest working limit."
+  ],
   "solutions": [
     {
       "name": "Recursion",

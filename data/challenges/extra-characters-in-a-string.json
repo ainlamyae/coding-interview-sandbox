@@ -32,6 +32,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def minExtraChar(self, s: str, dictionary: List[str]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "At a position in the string, what are your choices if the character can be left unused?",
+    "Let `dp[i]` be the fewest extra characters in the suffix starting at `i`. Skipping the character costs `1 + dp[i + 1]`.",
+    "Start with `dp[n] = 0` and work backward. Walk the trie from each index. Whenever a word ends at `j`, consider `dp[j + 1]` with no extra cost for the word."
+  ],
   "solutions": [
     {
       "name": "Recursion",

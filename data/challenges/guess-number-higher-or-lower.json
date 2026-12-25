@@ -37,6 +37,11 @@
   "starterCode": "# The guess API is already defined for you.\n# @param num, your guess\n# @return -1 if num is higher than the picked number\n#          1 if num is lower than the picked number\n#          otherwise return 0\n# def guess(num: int) -> int:\n\nclass Solution:\n    def guessNumber(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "MAX_CALLS = 1000000\n\n\ndef run(ns, method, args):\n    n, pick = args\n    if method is None:\n        raise NameError(\"Define class Solution with method guessNumber\")\n    calls = [0]\n\n    def guess(num):\n        calls[0] += 1\n        if calls[0] > MAX_CALLS:\n            raise RuntimeError(\"guess was called more than %d times: use binary search\" % MAX_CALLS)\n        if num > pick:\n            return -1\n        if num < pick:\n            return 1\n        return 0\n\n    old = ns.get(\"guess\")\n    ns[\"guess\"] = guess\n    try:\n        return method(n)\n    finally:\n        if old is None:\n            ns.pop(\"guess\", None)\n        else:\n            ns[\"guess\"] = old\n",
+  "hints": [
+    "Which guess rules out about half of the remaining possibilities even when it misses?",
+    "The API tells you how your guess compares with the secret number. A result of `-1` means you guessed too high.",
+    "Search the inclusive range 1 through `n`. Call `guess` once per midpoint. Return on zero, discard the upper half on `-1` and the lower half on `1`, including the failed guess."
+  ],
   "solutions": [
     {
       "name": "Linear Search",

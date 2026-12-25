@@ -41,6 +41,11 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which links cross the boundaries of the interval you need to reverse?",
+    "Place a dummy node before the head. Find the node just before `left` so reversing a prefix works the same as reversing an interior segment.",
+    "Keep the first node of the segment as its eventual tail. Repeatedly detach the node after it and insert that node immediately after the predecessor, exactly `right - left` times."
+  ],
   "solutions": [
     {
       "name": "Recursion - I",

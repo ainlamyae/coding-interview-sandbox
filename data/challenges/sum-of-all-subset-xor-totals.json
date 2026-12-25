@@ -36,6 +36,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def subsetXORSum(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Look at just one bit of the subset XOR. Can it ever be on if every input has a zero there?",
+    "If an element has that bit set, pair each subset without that element with the same subset including it. Exactly one member of every pair has that bit set in its XOR.",
+    "The bitwise OR identifies every bit that can contribute. Each of those bits contributes in half of all subsets. How many subsets is that for `n` elements?"
+  ],
   "solutions": [
     {
       "name": "Backtracking",

@@ -35,6 +35,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "What capacity is obviously too small for the heaviest package? What capacity would ship everything in one day?",
+    "For a trial capacity, load packages in their original order until the next one would overflow. Then start a new day.",
+    "Binary search between the heaviest weight and the total. If the trial needs at most the allowed days, keep that capacity and try smaller ones."
+  ],
   "solutions": [
     {
       "name": "Linear Search",

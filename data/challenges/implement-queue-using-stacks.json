@@ -34,6 +34,11 @@
   ],
   "starterCode": "class MyQueue:\n\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n\n\n# Your MyQueue object will be instantiated and called as such:\n# obj = MyQueue()\n# obj.push(x)\n# param_2 = obj.pop()\n# param_3 = obj.peek()\n# param_4 = obj.empty()\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Moving a stack onto another stack reverses its order. Which item ends up on top?",
+    "Let new arrivals collect in one stack while the other serves the oldest items.",
+    "Transfer all incoming items only when the outgoing stack is empty and you need its top. Transferring sooner would put new arrivals ahead of older ones."
+  ],
   "solutions": [
     {
       "name": "Using Two Stacks (Brute Force)",

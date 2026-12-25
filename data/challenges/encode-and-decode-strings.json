@@ -34,6 +34,11 @@
   "starterCode": "from typing import List\n\n\nclass Codec:\n    def encode(self, strs: List[str]) -> str:\n        \"\"\"Encodes a list of strings to a single string.\n        \"\"\"\n        pass\n\n    def decode(self, s: str) -> List[str]:\n        \"\"\"Decodes a single string to a list of strings.\n        \"\"\"\n        pass\n\n\n# Your Codec object will be instantiated and called as such:\n# codec = Codec()\n# codec.decode(codec.encode(strs))\n",
   "driver": "def run(ns, method, args):\n    strs = args[0]\n    if \"Codec\" not in ns:\n        raise NameError(\"Define class Codec with methods encode and decode\")\n    Codec = ns[\"Codec\"]\n    msg = Codec().encode(list(strs))\n    if not isinstance(msg, str):\n        raise TypeError(\"encode must return a str, got %s\" % type(msg).__name__)\n    # another message is encoded before decoding, as a second machine would not share state\n    Codec().encode([\"#\", \"\", \"decoy\"] + list(reversed(strs)))\n    return Codec().decode(msg)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A naive solution would be to use a non-ascii character as a delimiter. Can you think of a better way?",
+    "Try to encode and decode the strings using a smart approach based on the lengths of each string. How can you differentiate between the lengths and any numbers that might be present in the strings?",
+    "We can use an encoding approach where we start with a number representing the length of the string, followed by a separator character (let's use `#` for simplicity), and then the string itself. To decode, we read the number until we reach a `#`, then use that number to read the specified number of characters as the string."
+  ],
   "solutions": [
     {
       "name": "Encoding & Decoding",

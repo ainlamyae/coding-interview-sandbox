@@ -32,6 +32,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A rotation usually leaves one sorted half. What can you infer when both endpoints and the middle are identical?",
+    "Check the midpoint for a match first. If all three values agree after that check, both endpoints are safe to discard.",
+    "Otherwise identify a sorted half by comparing its endpoint with the midpoint. Keep it only if its range can contain the target. Repeated ties can force a linear scan."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

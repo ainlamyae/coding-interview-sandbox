@@ -42,6 +42,11 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def removeLeafNodes(self, root: Optional[TreeNode], target: int) -> Optional[TreeNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Removing a leaf may turn its parent into a leaf. When should you decide whether to keep the parent?",
+    "Visit both children first and assign their updated roots back to the parent.",
+    "After both updates, return an empty subtree if the node now has no children and matches the target. Otherwise return the node. This handles a chain of deletions in one traversal."
+  ],
   "solutions": [
     {
       "name": "Recursion (Postorder Traversal)",

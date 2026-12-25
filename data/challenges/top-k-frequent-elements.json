@@ -30,6 +30,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A naive solution would be to count the frequency of each number and then sort the array based on each element’s frequency. After that, we would select the top `k` frequent elements. This would be an `O(nlogn)` solution. Though this solution is acceptable, can you think of a better way?",
+    "Can you think of an algorithm which involves grouping numbers based on their frequency?",
+    "Use the bucket sort algorithm to create `n` buckets, grouping numbers based on their frequencies from `1` to `n`. Then, pick the top `k` numbers from the buckets, starting from `n` down to `1`."
+  ],
   "solutions": [
     {
       "name": "Sorting",

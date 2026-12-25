@@ -28,6 +28,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If you could find the largest remaining element cheaply, where would you place it?",
+    "A max-heap keeps that element at the root. Can the input array itself hold the heap?",
+    "Build the heap from the last parent upward. Swap the root with the last active slot, shrink the heap, and sift the new root down iteratively. Leave the sorted suffix alone."
+  ],
   "solutions": [
     {
       "name": "Quick Sort",

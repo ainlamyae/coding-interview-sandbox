@@ -32,6 +32,11 @@
   ],
   "starterCode": "class Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Ordinary base 26 has a zero digit. Here the first letter is worth one. What should happen at 26 and 27?",
+    "Subtract one before taking the remainder so the letters map to values 0 through 25.",
+    "After that subtraction, save the letter for the remainder and divide the adjusted number by 26 using integer division. Repeat until zero and reverse the letters once."
+  ],
   "solutions": [
     {
       "name": "Recursion",

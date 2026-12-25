@@ -47,6 +47,11 @@
   "checker": "def check(args, result, expected):\n    values, key = args\n    if not isinstance(result, list):\n        return False\n    want = sorted(v for v in values if v is not None and v != key)\n    if any(v is not None and type(v) is not int for v in result):\n        return False\n    root = build_tree(result)\n    got, stack, node = [], [], root\n    while stack or node is not None:\n        while node is not None:\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        got.append(node.val)\n        if len(got) > len(want):\n            return False\n        node = node.right\n    return got == want\n",
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "What root should replace a deleted node with no children? What if it has only one child?",
+    "With two children, look for the smallest value in the right subtree. It can replace the deleted key without breaking the ordering.",
+    "Let each call return its updated subtree root. After copying the successor's value, delete the successor from the right subtree and reconnect the result. Reassign the root even at the top level."
+  ],
   "solutions": [
     {
       "name": "Recursion - I",

@@ -39,6 +39,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findJudge(self, n: int, trust: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "What incoming and outgoing trust counts must the judge have?",
+    "Give each person one point per incoming edge and subtract one per outgoing edge.",
+    "A score of `n - 1` requires every other person to trust you and no outgoing trust. Check all labels, including the lone person when `n = 1`."
+  ],
   "solutions": [
     {
       "name": "Indegree & Outdegree",

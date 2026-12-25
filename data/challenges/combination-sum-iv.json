@@ -33,6 +33,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "The sequences `[1, 2]` and `[2, 1]` count separately. How do their last choices differ?",
+    "Group sequences by their last number. If the last choice is `x`, the preceding choices must total `sum - x`.",
+    "Start with one way to make zero, the empty sequence. Loop over increasing sums on the outside. For each sum add the counts for every possible last choice that fits."
+  ],
   "solutions": [
     {
       "name": "Recursion",

@@ -30,6 +30,11 @@
   ],
   "starterCode": "class MyHashMap:\n\n    def __init__(self):\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass\n\n    def get(self, key: int) -> int:\n        pass\n\n    def remove(self, key: int) -> None:\n        pass\n\n\n# Your MyHashMap object will be instantiated and called as such:\n# obj = MyHashMap()\n# obj.put(key,value)\n# param_2 = obj.get(key)\n# obj.remove(key)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Can you use the key as an index? Consider how much memory the given key range would need.",
+    "What value could represent a missing entry without being confused with a stored zero?",
+    "Initialize each slot to `-1`. A put overwrites the slot for that key, a get reads it, and a removal resets it."
+  ],
   "solutions": [
     {
       "name": "Array",

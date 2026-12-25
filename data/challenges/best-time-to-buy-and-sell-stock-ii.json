@@ -34,6 +34,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Compare holding a share from price 2 to 7 with taking both rises in `[2, 4, 7]`.",
+    "Any gain across several days is a sum of daily price changes. Which changes would you prefer to skip?",
+    "Add each positive difference between consecutive prices. Adjacent profitable days can be combined into one trade, so you never need two shares."
+  ],
   "solutions": [
     {
       "name": "Recursion",

@@ -30,6 +30,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Two prefix sums differ by the sum of the values between them. What difference do you need?",
+    "If the sum so far is `s`, each earlier prefix equal to `s - k` gives a valid starting point.",
+    "Start with one occurrence of prefix zero. Add the frequency of `s - k` before recording `s` so an empty subarray never counts, even when `k = 0`."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

@@ -33,6 +33,11 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Two identical names may refer to different people. What does a shared email prove?",
+    "Treat emails as vertices. Within an account, connect its first email to all the others. Shared addresses connect accounts transitively.",
+    "Traverse each unseen component once. Collect its unique addresses, sort them, and prepend the name associated with one of its emails. Include single-address accounts."
+  ],
   "solutions": [
     {
       "name": "Depth First Search",

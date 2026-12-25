@@ -30,6 +30,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Smashing two stones leaves a difference. What if you wrote a final weight as the difference between two groups of original stones?",
+    "The closer one group's sum is to half the total, the smaller the difference. Which sums up to half can you form?",
+    "Start with only zero reachable. For each weight, update sums downward so you cannot reuse a stone. If `s` is the largest reachable sum at most half of `S`, the gap is `S - 2 * s`."
+  ],
   "solutions": [
     {
       "name": "Recursion",

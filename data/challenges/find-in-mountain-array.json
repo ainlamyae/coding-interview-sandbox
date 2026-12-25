@@ -36,6 +36,11 @@
   "starterCode": "# \"\"\"\n# This is MountainArray's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n#class MountainArray:\n#    def get(self, index: int) -> int:\n#    def length(self) -> int:\n\nclass Solution:\n    def findInMountainArray(self, target: int, mountainArr: 'MountainArray') -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "MAX_GETS = 100\n\n\ndef run(ns, method, args):\n    values, target = args\n    if method is None:\n        raise NameError(\"Define class Solution with method findInMountainArray\")\n    data = tuple(values)\n    calls = [0]\n\n    class MountainArray:\n        def get(self, index: int) -> int:\n            calls[0] += 1\n            if calls[0] > MAX_GETS:\n                raise RuntimeError(\"MountainArray.get was called more than %d times\" % MAX_GETS)\n            if not isinstance(index, int) or index < 0 or index >= len(data):\n                raise IndexError(\"MountainArray.get: index %r is out of range\" % (index,))\n            return data[index]\n\n        def length(self) -> int:\n            return len(data)\n\n    old = ns.get(\"MountainArray\")\n    ns[\"MountainArray\"] = MountainArray\n    try:\n        return method(target, MountainArray())\n    finally:\n        if old is None:\n            ns.pop(\"MountainArray\", None)\n        else:\n            ns[\"MountainArray\"] = old\n",
+  "hints": [
+    "At a position before the last index, what do the values there and one step to the right tell you about the peak?",
+    "Find the peak by binary search. On a rising slope the peak is farther right. On a falling slope it may be the current index.",
+    "Search the increasing side including the peak first, since you need the smallest index. Only then search the decreasing side with reversed comparisons. Reuse each fetched value within its iteration."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

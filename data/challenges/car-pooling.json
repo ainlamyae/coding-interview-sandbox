@@ -34,6 +34,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "The passenger count changes only at pickups and drop-offs. What happens when both occur at the same location?",
+    "Record each trip as a positive change at its start and a negative change at its end.",
+    "Accumulate the net changes in location order. Check capacity after applying each stop's combined change so seats freed there can be reused."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

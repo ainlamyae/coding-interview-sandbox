@@ -39,6 +39,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findMaximizedCapital(self, k: int, w: int, profits: List[int], capital: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Among projects you can already start, which choice gives the most options for the next round?",
+    "Sort projects by required capital. As your capital grows, push every newly affordable profit into a max-heap.",
+    "For up to `k` rounds, take the largest available profit and add it to capital. The capital requirement only determines eligibility. Stop early if the heap is empty."
+  ],
   "solutions": [
     {
       "name": "Two Heaps",

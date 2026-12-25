@@ -29,6 +29,10 @@
   ],
   "starterCode": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Create a helper function that returns the sum of the squares of a number's digits. Then, simulate the given process. If we reach `1`, return `true`. However, we may get stuck in a cycle if a number is processed more than once. What data structure can be used to detect if a number has already been processed?",
+    "We can use a hash set to detect if a number has already been processed. At each step, we update `n` with the return value of the helper function. If the result is `1`, we return `true`. If `n` is already in the set, we return `false`. Otherwise, we add `n` to the hash set and continue."
+  ],
   "solutions": [
     {
       "name": "Hash Set",

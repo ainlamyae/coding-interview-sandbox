@@ -34,6 +34,11 @@
   ],
   "starterCode": "class Solution:\n    def canReach(self, s: str, minJump: int, maxJump: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which earlier indices are close enough to jump to position `i` but far enough to meet the minimum jump?",
+    "You only need to know whether at least one reachable index lies in `[i - maxJump, i - minJump]`.",
+    "Mark index zero reachable. For each next index, add the flag entering the range and subtract the one leaving it, ignoring negative indices. A zero character is reachable if the count is positive."
+  ],
   "solutions": [
     {
       "name": "Brute Force (Memoization)",

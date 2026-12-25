@@ -33,6 +33,11 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def removeDuplicates(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    (nums,) = args\n    if method is None:\n        raise NameError(\"Define class Solution with method removeDuplicates\")\n    k = method(nums)\n    if not isinstance(k, int) or isinstance(k, bool):\n        raise TypeError(\"removeDuplicates must return an int k, got %r\" % (k,))\n    if k < 0 or k > len(nums):\n        raise ValueError(\"k = %d is outside 0..%d (the length of nums)\" % (k, len(nums)))\n    # the judge checks k and the first k elements of nums, in order\n    return [k, list(nums[:k])]\n",
+  "hints": [
+    "Where do equal values appear in a sorted array?",
+    "Maintain a prefix with just one copy of each value seen so far.",
+    "Keep a write index. Write a value only if the prefix is empty or its last value differs. Advance the write index on each write and return it at the end."
+  ],
   "solutions": [
     {
       "name": "Sorted Set",

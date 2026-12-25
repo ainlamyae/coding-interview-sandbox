@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document ID | CIS-VM-001 |
-| Version | 1.9 |
+| Version | 2.0 |
 | Date | 2026-12-26 |
 | Status | Draft for review |
 | Product | Coding Interview Sandbox |
@@ -184,6 +184,7 @@ Priority: M = must, S = should.
 | FR-31 | On a phone the coding page shall show one pane at a time with Run and Submit always in reach, and every page shall fit the screen's width. | SN-10 | S |
 | FR-32 | An assessment shall offer Finish, which tests the final code, ends the assessment and shows a report to download: problem, result, time used, submissions, cheat count, and code. The report shall state that it is made in the browser and can be changed. | SN-10 | S |
 | FR-33 | An assessment shall count every time the window is left and every try to copy, cut or paste, show the total while coding, and list each with its time in the report. The copied or pasted text shall not be kept. | SN-10 | S |
+| FR-34 | The practice coding page shall show the problem's hints under its description, each closed until it is clicked. An assessment shall not show them. | SN-10 | S |
 
 ### 3.4 Non-functional requirements
 
@@ -469,6 +470,7 @@ The file is named by the problem's LeetCode slug, `data/challenges/<slug>.json`,
 | `starterCode` | string | yes | Initial editor content; must compile and must fail at least one case |
 | `timeLimitMs` | integer | no | Per-case limit, default 5000 |
 | `testcases` | object[] | yes | `{args: any[], expected: any, hidden: boolean}`: 2 to 5 sample cases and at least 10 hidden ones |
+| `hints` | string[] | no | Hints shown under the description in practice, in order; code between backticks (FR-34) |
 | `solutions` | object[] | no | `{name, time, space, code, note?}`, in menu order: a unique name, the time and space complexity, the Python code, and a note such as `may exceed the time limit` (FR-27) |
 | `compare` | string | no | `exact` (default), `unordered`, `unordered-deep` or `float` |
 | `types` | object | no | `{args: [...], return: ...}` with `ListNode`, `TreeNode` or `Node`: converts LeetCode's arrays to and from those classes; `float` keeps a whole-number argument a float, which JavaScript would otherwise send as an integer |
@@ -765,7 +767,7 @@ The assessment wheel's pool (`data/assessment.json`) is the six original challen
 │   └── challenges/
 │       ├── <slug>.json   one file per challenge: statement, tests and solutions
 │       └── images/       the statements' images, <slug>-<n>
-├── tools/{validate.py, offline.py}
+├── tools/{validate.py, hints.py, offline.py}
 ├── tests/browser.mjs
 └── docs/V-MODEL.md
 ```
@@ -894,6 +896,7 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-43 | Styles and panes | Phone layout | At 390, 360 and 844 px (sideways) with touch, open every page; switch panes; choose a solution; Submit; open Ask AI | Nothing wider than the screen; every button in reach; one pane at a time; Submit shows the result | FR-31 | Verified (automated, emulated phone) |
 | IT-44 | Report | Finish | A wrong Submit, leave the window, correct the code, Finish twice, download, reload, Back | Report and file show the final result, one submission, one absence and the code; a reload keeps it; Back opens the rules; a second assessment gets another address and the first still shows the first report | FR-32 | Verified (automated) |
 | IT-45 | Cheat count | Leaving, copy, cut, paste | Leave the window; press Ctrl+V, Ctrl+C and Ctrl+X, held down; copy and paste by event outside the code; use other shortcuts; Finish | Each blocked and counted once, others not counted; the report has the total, the count of each kind and a line per try; practice counts nothing | FR-33 | Verified (automated) |
+| IT-46 | Hints | Open and close | Open a practice problem; open and close a hint; read every challenge file; open an assessment | All hints closed at first; only the clicked one opens, with the file's text; every file has hints; none in the assessment | FR-34 | Verified (automated) |
 
 Exit criterion: all integration tests pass; every message type in section 4.7.1 has been exercised.
 
@@ -1068,6 +1071,7 @@ The following checks have been performed by static analysis of the files, by scr
 | FR-31 | DD-22 | M-02, M-03 `showPane` | n/a | IT-43 | n/a | n/a |
 | FR-32 | DD-23 | M-15, M-03 `run`, `startCheatWatch` | n/a | IT-44 | n/a | n/a |
 | FR-33 | 4.6.4 | M-03 `startCheatWatch`, `block`, M-15 | n/a | IT-45 | n/a | n/a |
+| FR-34 | 4.6.1 | M-03 `renderDescription`, M-07, M-11 | n/a | IT-46 | n/a | n/a |
 | NFR-01 | DD-01, 4.9 | all | n/a | n/a | ST-30 | AT-08 |
 | NFR-02 | 4.10 | M-02, M-03 | n/a | n/a | ST-23 | AT-02 |
 | NFR-03 | 4.10 | M-05 | n/a | IT-01 | ST-20, ST-22 | AT-02 |
@@ -1180,6 +1184,7 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 2.0 | 2026-12-26 | Hints in practice (FR-34, IT-46): 816 NeetCode hints added to the 250 challenge files by `tools/hints.py`, checked by `tools/validate.py` |
 | 1.9 | 2026-12-26 | Copy, cut and paste tries added to leaving the window as one cheat count (FR-33, IT-45), `focus-watch.js` renamed `cheat-watch.js`; every report has its own address |
 | 1.8 | 2026-12-26 | Search and difficulty filters (FR-30, M-14, IT-42); phone layout (FR-31, DD-22, IT-43); assessment report (FR-32, DD-23, M-15, IT-44) |
 | 1.7 | 2026-12-26 | `app.js` split into ES modules in `core/`, `coding/` and `modes/`, the worker in `workers/` (DD-21, section 5.1); browser tests in `tests/browser.mjs`; Python cheat sheet in practice (FR-29, M-13, IT-41) |

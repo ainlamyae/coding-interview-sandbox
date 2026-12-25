@@ -38,6 +38,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def calPoints(self, operations: List[str]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "When a score is canceled, what information do you need to recover the previous record?",
+    "Keep only scores that still count, in the order they were recorded.",
+    "Use a stack. A number adds a score, `C` removes the latest, `D` appends twice the latest, and `+` appends the sum of the latest two. Sum the surviving scores."
+  ],
   "solutions": [
     {
       "name": "Stack - I",

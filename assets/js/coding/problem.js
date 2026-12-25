@@ -78,6 +78,9 @@ export function renderDescription() {
   });
   h += `<h3>Constraints:</h3><ul>${state.problem.constraints.map((c) => `<li>${inline(c)}</li>`).join("")}</ul>`;
   if (state.problem.followUp) h += `<p style="margin-top:16px"><b>Follow up:</b> ${inline(state.problem.followUp)}</p>`;
+  // practice only, each closed until it is clicked
+  if (practising()) h += `<div class="hints">` + (state.problem.hints || []).map((hint, i) =>
+    `<details><summary>Hint ${i + 1}</summary><p>${inline(hint)}</p></details>`).join("") + `</div>`;
   $("desc").innerHTML = h;
 }
 

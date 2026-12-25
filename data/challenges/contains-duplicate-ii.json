@@ -34,6 +34,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If a value has appeared at several indices, which previous occurrence is closest to the current one?",
+    "Keep the latest index for each value you have seen.",
+    "Check the gap to the stored index before replacing it. A gap of exactly `k` qualifies, but comparing an index with itself would give a false match."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

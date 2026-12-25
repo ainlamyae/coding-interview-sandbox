@@ -31,6 +31,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def isValidSudoku(self, board: List[List[str]]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which data structure would you prefer to use for checking duplicates?",
+    "You can use a hash set for every row and column to check duplicates. But how can you efficiently check for the squares?",
+    "We can find the index of each square by the equation `(row / 3) * 3 + (col / 3)`. Then we use hash set for `O(1)` lookups while inserting the number into its row, column and square it belongs to. We use separate hash maps for rows, columns, and squares."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

@@ -36,6 +36,11 @@
   "compare": "unordered",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which vertices are farthest from the middle of a long path? What happens to the middle if you trim both ends?",
+    "In a tree, remove all current leaves together. New leaves belong to the next round.",
+    "Track degrees and process one queue layer at a time until at most two vertices remain. Return those centers. Handle the one-vertex tree before collecting degree-one leaves."
+  ],
   "solutions": [
     {
       "name": "Brute Force (DFS)",

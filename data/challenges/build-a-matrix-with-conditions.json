@@ -37,6 +37,11 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def buildMatrix(self, k: int, rowConditions: List[List[int]], colConditions: List[List[int]]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
   "checker": "def check(args, result, expected):\n    k, rows, cols = args\n    if not isinstance(result, list):\n        return False\n    if expected == []:\n        return result == []\n    if len(result) != k:\n        return False\n    rp, cp = {}, {}\n    for i, row in enumerate(result):\n        if not isinstance(row, list) or len(row) != k:\n            return False\n        for j, x in enumerate(row):\n            if type(x) is not int:\n                return False\n            if x == 0:\n                continue\n            if x < 1 or x > k or x in rp:\n                return False\n            rp[x] = i\n            cp[x] = j\n    if len(rp) != k:\n        return False\n    return all(rp[a] < rp[b] for a, b in rows) and all(cp[a] < cp[b] for a, b in cols)\n",
+  "hints": [
+    "Do the row conditions constrain which column a value must occupy?",
+    "Build two directed graphs over all values from 1 through `k`. One orders rows and the other orders columns.",
+    "Topologically sort each graph. If either order misses a value, a cycle makes the task impossible. Otherwise put each value at its row rank and column rank in a zero-filled matrix."
+  ],
   "solutions": [
     {
       "name": "Topological Sort (DFS)",

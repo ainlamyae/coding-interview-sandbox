@@ -29,6 +29,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def lemonadeChange(self, bills: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which bills can actually be used to make change for future customers?",
+    "A ten-dollar payment needs one five. A twenty needs either a ten and a five or three fives.",
+    "Prefer giving a ten and a five when possible. Saving fives preserves the ability to serve later tens. Track just the two useful bill counts and fail when neither way can pay the change."
+  ],
   "solutions": [
     {
       "name": "Iteration - I",

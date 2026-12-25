@@ -30,6 +30,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Which two pieces of information determine all the legal choices on a turn?",
+    "Store the most stones the current player can get starting at index `i` with limit parameter `M`. Precompute the number of stones in each suffix.",
+    "For each legal `X`, subtract the opponent's best result at `(i + X, max(M, X))` from the entire current suffix sum. Maximize this difference. Take all remaining piles when they fit."
+  ],
   "solutions": [
     {
       "name": "Dynamic Programming (Top-Down)",

@@ -37,6 +37,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def maxTurbulenceSize(self, arr: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Write down the signs of consecutive comparisons. Where can the alternating run continue?",
+    "Track two lengths for subarrays ending here, one ending in a rise and the other in a fall.",
+    "On a rise, extend the previous falling length and reset the falling length to one. Reverse the roles on a fall. Equal values reset both to one. Keep the largest length seen."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

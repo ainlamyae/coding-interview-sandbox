@@ -43,6 +43,11 @@
   },
   "starterCode": "from typing import List, Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Preorder visits a parent before its descendants. Which node should appear first?",
+    "After recording a node, finish its entire left subtree before visiting the right one.",
+    "With an explicit stack, push the right child first and the left child second. Skip missing children. This way the next pop visits the left child whenever it exists."
+  ],
   "solutions": [
     {
       "name": "Depth First Search",

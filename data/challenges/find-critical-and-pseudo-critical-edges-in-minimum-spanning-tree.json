@@ -37,6 +37,11 @@
   "checker": "def check(args, result, expected):\n    if not isinstance(result, list) or len(result) != 2:\n        return False\n    for got, want in zip(result, expected):\n        if not isinstance(got, list) or any(type(x) is not int for x in got):\n            return False\n        if sorted(got) != sorted(want):\n            return False\n    return True\n",
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def findCriticalAndPseudoCriticalEdges(self, n: int, edges: List[List[int]]) -> List[List[int]]:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "First find the weight of a minimum spanning tree. What would prove that every optimal tree needs a particular edge?",
+    "Run Kruskal's algorithm while skipping that edge. Disconnection or a higher weight means the edge is critical.",
+    "For each noncritical edge, try taking it first in a fresh union-find, then finish in sorted order. Matching the baseline makes it pseudo-critical. Keep original edge indices."
+  ],
   "solutions": [
     {
       "name": "Kruskal's Algorithm - I",

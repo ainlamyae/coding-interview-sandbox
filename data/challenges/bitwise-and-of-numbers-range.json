@@ -31,6 +31,11 @@
   ],
   "starterCode": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "A bit survives the AND only if it stays set throughout the entire interval. Look at the endpoints in binary.",
+    "At the highest position where the endpoints differ, the range crosses a boundary where all lower bits become zero.",
+    "Shift both endpoints right together until they agree. Count the shifts and move the common prefix left by that count to restore the original positions."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

@@ -38,6 +38,12 @@
   ],
   "starterCode": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If the sum of the characters in `s1` and `s2` does not equal `s3`, we return `false`. Think in terms of recursion and visualize it as a decision tree, where we explore different combinations of portions from both strings. Can you determine the possible decisions at each recursion step?",
+    "We recursively iterate through the strings using indices `i`, `j`, and `k` for `s1`, `s2`, and `s3`, respectively. At each step, we extend the current path in two directions based on whether the `k`-th character of `s3` matches the current character of `s1` or `s2`. If any path returns `true`, we immediately return `true`. If `k` goes out of bounds, it means we have successfully formed the interleaved string, so we return `true`.",
+    "This approach is exponential. Can you think of a way to optimize it? Since `k` depends on `i` and `j`, it can be treated as a constant, as we can derive `k` using `i + j`.",
+    "We can use memoization to cache the results of recursive calls and avoid redundant computations. Treating `i` and `j` as states, we can use a hash map or a `2D` array to store the results."
+  ],
   "solutions": [
     {
       "name": "Recursion",

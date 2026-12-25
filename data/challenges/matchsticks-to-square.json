@@ -29,6 +29,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Four sides must be equal. Which total lengths or individual stick lengths make that impossible?",
+    "Sort the sticks longest first. Try placing each into a side with enough remaining room.",
+    "Track four side totals and undo a placement when it fails. If two sides have the same current total, trying the stick in both explores equivalent cases."
+  ],
   "solutions": [
     {
       "name": "Backtracking (Brute Force)",

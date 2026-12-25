@@ -34,6 +34,11 @@
   ],
   "starterCode": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If both strings repeat the same block, does swapping their order in a concatenation change anything?",
+    "Compare the two concatenation orders. A mismatch rules out every shared repeating block.",
+    "When the orders match, the strings repeat a common unit. The longest valid block length must divide both lengths. Take the prefix of length `gcd(m, n)`."
+  ],
   "solutions": [
     {
       "name": "Iteration",

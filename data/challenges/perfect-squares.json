@@ -27,6 +27,11 @@
   ],
   "starterCode": "class Solution:\n    def numSquares(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If the final square you use is 9, what smaller total must the other squares cover?",
+    "Store the fewest squares needed for each total from zero through `n`. The entry for zero is zero.",
+    "For a total `t`, try each positive square `s <= t`. The candidate cost is `1 + dp[t - s]`. Keep the minimum so a greedy choice cannot trap you."
+  ],
   "solutions": [
     {
       "name": "Recursion",

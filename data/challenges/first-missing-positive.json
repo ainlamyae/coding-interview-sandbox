@@ -33,6 +33,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "In an array of length `n`, could the smallest missing positive exceed `n + 1`?",
+    "Give each value from 1 through `n` a home at index `value - 1`. Ignore values outside that range.",
+    "Swap misplaced values home until the current value is out of range or its home already contains it. This prevents duplicate loops. Scan for the first mismatch, or return `n + 1`."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

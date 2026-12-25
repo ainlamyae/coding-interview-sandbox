@@ -27,6 +27,11 @@
   ],
   "starterCode": "class Solution:\n    def tribonacci(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "How many previous terms do you need for one new Tribonacci number?",
+    "Start with `0, 1, 1`. Handle requests for those initial terms before entering the loop.",
+    "Compute the sum of all three values before changing any of them. Drop the oldest value, shift the other two forward, and put the sum in the newest slot."
+  ],
   "solutions": [
     {
       "name": "Recursion",

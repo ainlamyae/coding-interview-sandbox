@@ -31,6 +31,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def stoneGame(self, piles: List[int]) -> bool:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Color the piles by whether their original indices are even or odd. With an even number of piles, which colors appear at the two ends?",
+    "Alice can choose either color first. The two exposed ends then have the opposite color. What choices does Bob have?",
+    "Alice can keep taking her chosen color after every reply. Since the total is odd, one color has strictly more stones. Does the answer depend on which color wins?"
+  ],
   "solutions": [
     {
       "name": "Recursion",

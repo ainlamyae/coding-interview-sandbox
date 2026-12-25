@@ -30,6 +30,11 @@
   ],
   "starterCode": "class MyHashSet:\n\n    def __init__(self):\n        pass\n\n    def add(self, key: int) -> None:\n        pass\n\n    def remove(self, key: int) -> None:\n        pass\n\n    def contains(self, key: int) -> bool:\n        pass\n\n\n# Your MyHashSet object will be instantiated and called as such:\n# obj = MyHashSet()\n# obj.add(key)\n# obj.remove(key)\n# param_3 = obj.contains(key)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "The keys are nonnegative and have a known maximum. Can a key itself tell you where to look?",
+    "Only one bit of information matters for each key. Adding the same key twice changes nothing.",
+    "Reserve a presence flag for every possible key, including zero and the maximum. Adding sets the flag, removing clears it, and lookup reads it."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

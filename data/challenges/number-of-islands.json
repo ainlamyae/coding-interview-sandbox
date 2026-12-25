@@ -28,6 +28,10 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "An island is a group of `1`'s in which every `1` is reachable from any other `1` in that group. Can you think of an algorithm that can find the number of groups by visiting a group only once? Maybe there is a recursive way of doing it.",
+    "We can use the Depth First Search (DFS) algorithm to traverse each group independently. We iterate through each cell of the grid. When we encounter a `1`, we perform a DFS starting at that cell and recursively visit every other `1` that is reachable. During this process, we mark the visited `1`'s as `0` to ensure we don't revisit them, as they belong to the same group. The number of groups corresponds to the number of islands."
+  ],
   "solutions": [
     {
       "name": "Depth First Search",

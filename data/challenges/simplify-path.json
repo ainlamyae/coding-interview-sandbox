@@ -24,6 +24,11 @@
   "params": ["path"],
   "starterCode": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Split at slashes. Which pieces change your location, and which leave it unchanged?",
+    "Keep a stack of directory names. Only an entire component equal to `..` means parent. A name like `...` is ordinary.",
+    "Ignore empty components and `.`, pop for `..` only when possible, and push all other names. Join with single slashes and include one leading slash."
+  ],
   "solutions": [
     {
       "name": "Stack - I",

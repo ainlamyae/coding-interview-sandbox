@@ -39,6 +39,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Think of a combination as a vertex. What are its eight possible one-turn neighbors?",
+    "All moves cost one turn. Explore reachable combinations in layers from `0000`, skipping deadends.",
+    "Reject a blocked start before checking for success. Generate both wraparound moves for each wheel, mark each state on enqueue, and stop when you reach the target or exhaust the queue."
+  ],
   "solutions": [
     {
       "name": "Breadth First Search - I",

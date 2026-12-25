@@ -36,6 +36,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass NumMatrix:\n\n    def __init__(self, matrix: List[List[int]]):\n        pass\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        pass\n\n\n# Your NumMatrix object will be instantiated and called as such:\n# obj = NumMatrix(matrix)\n# param_1 = obj.sumRegion(row1,col1,row2,col2)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "How could a running sum in one dimension extend to rectangles that start at the top left?",
+    "Build a table with an extra zero row and column. For each cell, add the totals above and to the left, then subtract their overlap and add the cell.",
+    "Start with the rectangle ending at the query's bottom right. Subtract the strips above and to the left of the query. Which corner did those strips subtract twice?"
+  ],
   "solutions": [
     {
       "name": "Brute Force",

@@ -35,6 +35,11 @@
   },
   "starterCode": "from typing import Optional\n\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def rob(self, root: Optional[TreeNode]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "If you rob a house, which choices become unavailable to its children?",
+    "For every subtree, return two totals. One requires robbing its root and the other requires skipping it.",
+    "Robbing adds the node's value to both children's skip totals. Skipping lets each child independently choose its better total. At the root take the larger result."
+  ],
   "solutions": [
     {
       "name": "Recursion",

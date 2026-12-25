@@ -32,6 +32,11 @@
   ],
   "starterCode": "class StockSpanner:\n\n    def __init__(self):\n        pass\n\n    def next(self, price: int) -> int:\n        pass\n\n\n# Your StockSpanner object will be instantiated and called as such:\n# obj = StockSpanner()\n# param_1 = obj.next(price)\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Looking backward from today, which price is the first one that would stop the span?",
+    "A previous price no higher than today's can contribute its entire span at once.",
+    "Keep a stack of price and span pairs. Start today's span at one, add the spans of all popped prices at or below today's price, then push the combined pair."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

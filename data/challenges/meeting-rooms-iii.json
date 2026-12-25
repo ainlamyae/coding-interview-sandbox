@@ -35,6 +35,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def mostBooked(self, n: int, meetings: List[List[int]]) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Sort by original start time. Which room do you prefer when several are free? What if every room is occupied?",
+    "Use a min-heap of free room numbers and another of busy rooms ordered by finish time, then room number. Release all rooms finishing by the meeting's start.",
+    "If no room is free, take the earliest finishing one and add the meeting's original duration to that finish time. Count uses per room and break final ties by the smallest index."
+  ],
   "solutions": [
     {
       "name": "Sorting + Brute Force",

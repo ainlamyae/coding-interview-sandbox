@@ -34,6 +34,11 @@
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def removeElement(self, nums: List[int], val: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
   "driver": "def run(ns, method, args):\n    nums, val = args\n    if method is None:\n        raise NameError(\"Define class Solution with method removeElement\")\n    n = len(nums)\n    k = method(nums, val)\n    if not isinstance(k, int) or isinstance(k, bool):\n        raise TypeError(\"removeElement must return an int k, got %r\" % (k,))\n    if k < 0 or k > len(nums):\n        raise ValueError(\"k = %d is outside 0..%d (the length of nums)\" % (k, len(nums)))\n    # the judge checks k and the first k elements of nums, in any order\n    return [k, sorted(nums[:k])]\n",
+  "hints": [
+    "Which part of the array will the judge actually read after you return?",
+    "Keep a separate index for the next available spot in the result prefix.",
+    "Scan the original values. Each time a value differs from `val`, copy it to the next free spot and advance that index. The final index is also the count."
+  ],
   "solutions": [
     {
       "name": "Brute Force",

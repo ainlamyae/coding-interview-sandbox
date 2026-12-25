@@ -29,6 +29,11 @@
   ],
   "starterCode": "from typing import List\n\n\nclass Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "How long could the prefix be if one word is only two letters long?",
+    "Compare the words one column at a time, starting with their first characters.",
+    "Use the first word as a reference. Stop before the first column where another word ends or differs. If all columns match, keep the whole first word."
+  ],
   "solutions": [
     {
       "name": "Horizontal Scanning",

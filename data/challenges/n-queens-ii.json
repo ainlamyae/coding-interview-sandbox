@@ -26,6 +26,11 @@
   ],
   "starterCode": "class Solution:\n    def totalNQueens(self, n: int) -> int:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Every row needs exactly one queen. Can you count solutions without storing an entire board?",
+    "Two squares share a diagonal if their row minus column or their row plus column agrees.",
+    "Track occupied columns and both diagonal families. Place a queen in a safe position, recurse to the next row, then undo all three marks. A completed placement contributes one."
+  ],
   "solutions": [
     {
       "name": "Backtracking",

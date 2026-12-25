@@ -35,6 +35,11 @@
   ],
   "starterCode": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        pass\n",
   "timeLimitMs": 5000,
+  "hints": [
+    "Read both words in columns. What happens when the shorter word runs out?",
+    "An index can still be valid for one word after it passes the end of the other.",
+    "For each index up to the longer length, append the first word's character if present and then the second's if present. Join the collected characters once."
+  ],
   "solutions": [
     {
       "name": "Two Pointers - I",
