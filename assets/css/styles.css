@@ -4,13 +4,14 @@
   --bg: #1a1a1a; --panel: #262626; --surface: #303030; --control: #4a4a4a;
   --text: #eff1f6; --muted: #9a9a9a;
   --green: #2cbb5d; --red: #ef4743; --accent: #ffa116; --blue: #3b82f6;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");   /* the only arrow sign: down; turned for Back and the hints */
   --text-s: 12px; --text-m: 14px; --text-l: 16px;   /* the only three font sizes */
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: var(--text-m)/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; }
 /* the pages before the coding view: one at a time, laid out as the coding view's panels are,
-   with a header bar like its tabs: ← Back at the top left, the title, and the page's main
+   with a header bar like its tabs: ‹ Back at the top left, the title, and the page's main
    button at the top right */
 #gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; padding: 8px 8px 32px; }
 #gate[hidden], #gate [hidden] { display: none; }
@@ -22,8 +23,6 @@ body { background: var(--bg); color: var(--text); font: var(--text-m)/1.6 -apple
 .box-head .hint { color: var(--muted); margin-right: 6px; }
 .box-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
 .box-body.center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-a.btn { text-decoration: none; display: inline-flex; align-items: center; }
-a.btn[hidden] { display: none; }   /* e.g. the coding page's ← Back, which an assessment hides */
 .gatebox ul { margin: 12px 0 16px; }
 .gatebox li { margin-bottom: 8px; }
 /* practice: the roadmap, as large as its page allows. Its text sizes are in the map's own units and scale with it. */
@@ -64,8 +63,8 @@ button.row-link { padding: 0; border: 0; font: inherit; cursor: pointer; }
 #report th, #report td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--surface); text-align: left; vertical-align: top; }
 #report th { color: var(--muted); font-weight: 400; }
 #report .verdict { font-size: inherit; }
-/* mode selector: a rotary knob with Off, Assessment and Practice around its top */
-.dial { position: relative; width: 360px; height: 270px; margin: 0 auto; --cy: 175px; }
+/* mode selector: a rotary knob with Off on its left, Assessment on top and Practice at the bottom */
+.dial { position: relative; width: 360px; height: 330px; margin: 0 auto; --cy: 165px; }
 .dial-label, .dial-tick { position: absolute; left: 50%; top: var(--cy); }
 .dial-label { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-132px) rotate(calc(-1 * var(--a)));
   background: none; border: 0; padding: 4px 8px; border-radius: 6px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
@@ -92,7 +91,6 @@ main { flex: 1; min-height: 0; display: flex; padding: 8px 8px 32px; gap: 0; }
 #phoneTabs { display: none; }
 /* in a narrow pane the notes in the editor's bar give way, not its buttons */
 #editorBar .status, #editorBar .away { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#editorBar .btn { flex: none; white-space: nowrap; }
 .gutter { flex: none; background: transparent; }
 .gutter.v { width: 8px; cursor: col-resize; }
 .gutter.h { height: 8px; cursor: row-resize; }
@@ -102,7 +100,7 @@ main { flex: 1; min-height: 0; display: flex; padding: 8px 8px 32px; gap: 0; }
 .tab.active { color: var(--text); font-weight: 600; }
 .tabs .spacer { flex: 1; }
 .scroll { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
-#desc { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#desc.locked { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #desc[hidden], #cheatSheet[hidden], #cheatBtn[hidden] { display: none; }
 #cheatSheet h3 { margin: 18px 0 6px; }
 #cheatSheet h3:first-child { margin-top: 0; }
@@ -122,7 +120,10 @@ h3 { font-size: var(--text-m); margin: 20px 0 8px; }
 .hints { margin-top: 24px; }
 .hints details { border-top: 1px solid var(--control); }
 .hints details:last-child { border-bottom: 1px solid var(--control); }
-.hints summary { padding: 10px 4px; font-weight: 600; cursor: pointer; }
+.hints summary { display: flex; align-items: center; gap: 8px; padding: 10px 4px; font-weight: 600; cursor: pointer; list-style: none; }
+.hints summary::-webkit-details-marker { display: none; }
+.hints summary::before { transform: rotate(-90deg); }
+.hints details[open] > summary::before { transform: none; }
 .hints summary:hover { background: var(--surface); }
 .hints summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .hints p { margin: 0; padding: 0 4px 12px 20px; }
@@ -144,20 +145,25 @@ li { margin-bottom: 4px; }
 .CodeMirror pre.CodeMirror-line.ig-9 { background-size: 36ch 100%; }  .CodeMirror pre.CodeMirror-line.ig-10 { background-size: 40ch 100%; }
 .CodeMirror pre.CodeMirror-line.ig-11 { background-size: 44ch 100%; } .CodeMirror pre.CodeMirror-line.ig-12 { background-size: 48ch 100%; }
 textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: var(--text); border: 0; padding: 12px; font: var(--text-m)/1.5 monospace; resize: none; outline: none; }
-.btn { border: 0; border-radius: 6px; padding: 5px 16px; font: inherit; font-weight: 600; cursor: pointer; color: var(--text); background: var(--control); }
+/* Every action in a bar is a filled box of one height, the main one green; tabs, the timer and notes have no box. */
+.btn { display: inline-flex; align-items: center; justify-content: center; flex: none; height: 28px; padding: 0 12px;
+  border: 0; border-radius: 6px; font: inherit; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; color: var(--text); background: var(--control); }
+.btn[hidden] { display: none; }
+.box-head .field { height: 28px; }
 .btn:hover { filter: brightness(1.15); }
+/* a button that opens a menu, and a select: the same arrow at the right */
+.btn.dropdown { appearance: none; padding-right: 24px; background: var(--control) var(--arrow) no-repeat right 9px center; }
+.btn.back::before, .hints summary::before { content: ""; flex: none; width: 10px; height: 6px; background: var(--arrow); }
+.btn.back { padding-left: 9px; }
+.btn.back::before { margin-right: 5px; transform: rotate(90deg); }
 .btn.primary { background: var(--green); color: var(--text); }
 .btn:disabled, .btn.busy { opacity: .5; cursor: wait; }
-.btn.ghost { background: none; color: var(--muted); font-weight: 400; }
 /* practice: the solutions menu, at the right of the editor's bar; it narrows before the buttons do */
-#solutionSelect { flex: 0 1 130px; width: 130px; min-width: 60px; padding: 5px 8px; border: 0; border-radius: 6px; font: inherit; color: var(--text); background: var(--control); cursor: pointer; text-overflow: ellipsis; }
-#solutionSelect[hidden] { display: none; }
-#solutionSelect:hover { filter: brightness(1.15); }
-#solutionSelect:focus-visible { outline: 2px solid var(--blue); }
+#solutionSelect { flex: 0 1 96px; width: 96px; min-width: 60px; text-overflow: ellipsis; }
+#solutionSelect option { font-weight: 400; }
+.btn:focus-visible { outline: 2px solid var(--blue); }
 /* practice: the "Ask AI" menu; fixed, because the editor's panel cuts off what overflows it */
-#aiBtn { flex: none; padding: 5px 10px; font-weight: 400; white-space: nowrap; }
-#finishBtn { flex: none; white-space: nowrap; }
-#finishBtn[hidden], #aiBtn[hidden], #aiMenu[hidden] { display: none; }
+#aiMenu[hidden] { display: none; }
 #aiMenu { position: fixed; z-index: 50; width: 180px; padding: 6px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 16px rgba(0,0,0,.5); }
 #aiMenu a { display: flex; justify-content: space-between; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
 #aiMenu a:hover, #aiMenu a:focus-visible { background: var(--control); outline: none; }
@@ -179,18 +185,16 @@ textarea#fallback { width: 100%; height: 100%; background: var(--panel); color: 
 #wheelPointer { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid var(--text); filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
 #wheelResult { text-align: center; margin-top: 16px; font-size: var(--text-l); font-weight: 600; color: var(--accent); min-height: 36px; }
 
-/* marker board: a transparent sheet over the coding page, all but the bar with ← Back, the marker,
+/* marker board: a transparent sheet over the coding page, all but the bar with ‹ Back, the marker,
    the link buttons and the drawing tools; the bar is always one row: its icons
    shrink in a narrow pane, and in a very narrow one the row scrolls sideways */
 #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 300; cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 2px var(--accent); }
-#problemBar { flex-wrap: nowrap; gap: 2px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
-#problemBar .btn { flex: none; white-space: nowrap; }
+#problemBar { flex-wrap: nowrap; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
 #problemBar.drawing { position: relative; z-index: 301; }   /* above the board, only while it is open */
 #problemBar .row-link { flex: 0 1 27px; min-width: 18px; }
 #problemBar .marker { flex: 0 1 24px; min-width: 18px; }
 #problemBar .links, #boardTools { display: contents; }
 #board[hidden], #boardTools[hidden], #descTab[hidden], #problemBar.drawing #cheatBtn { display: none; }
-#problemBar .btn { padding: 3px 8px; }
 #problemBar button:disabled { opacity: .5; cursor: default; }
 #boardBtn[aria-pressed="true"], #cheatBtn[aria-pressed="true"], #boardTools [aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: -2px; }
 .marker { width: 24px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
@@ -232,13 +236,15 @@ html:-webkit-full-screen main { padding-bottom: 8px; }
   #editorBar .away { margin: 0; }
   #editorBar .timer { margin-left: auto; }
   #editorBar .spacer { order: 1; flex: 0 0 100%; height: 0; }   /* the second row starts here */
-  #editorBar .spacer ~ .btn:not(#resetBtn), #solutionSelect { order: 2; min-height: 36px; }
+  #editorBar .spacer ~ .btn:not(#resetBtn) { order: 2; }
   #editorBar #runBtn, #editorBar #submitBtn, #editorBar #finishBtn { flex: 1 0 auto; }
-  #solutionSelect { flex: 1 1 60px; }
-  .CodeMirror, textarea#fallback, .field, #solutionSelect { font-size: var(--text-l); }
+  #solutionSelect { flex: 1 1 104px; }
+  .CodeMirror, textarea#fallback, .field, #editorBar .btn { font-size: var(--text-l); }
 
   .box-head { height: auto; min-height: 44px; padding: 4px 8px; }
-  .box-head .btn { flex: none; white-space: nowrap; padding: 5px 10px; }
+  .btn, .box-head .field { height: 36px; }   /* easier to tap */
+  #problemBar { padding: 0 8px; }
+  #problemBar .btn { height: 28px; }   /* as its icons */
   .box-head h2 { line-height: 1.3; }
   .box-head .spacer { flex: 1 0 0; }
   #categorySummary { display: none; }

@@ -118,7 +118,7 @@ async function openTab(check) {
     choose: (value) => t.eval(`(() => { const s = $("#solutionSelect"); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event("change")); return true; })()`),
     code: () => t.eval("cm.getValue()"),
     type: (code) => t.eval(`(cm.setValue(${JSON.stringify(code)}), true)`),
-    python: () => t.until(`$("#pyStatus").textContent === "Python 3 ready"`, 60000),
+    python: () => t.until(`$("#pyStatus").textContent === ""`, 60000),
     async run(button) {
       await t.click(button);
       await t.until(`!!$("#bottom .verdict") && !$("#runBtn").classList.contains("busy")`, 20000);
@@ -178,7 +178,7 @@ const GROUPS = {
     const length = await t.eval("history.length");
     await t.click("#problemBack");
     await t.until(`shown("#categoryBox")`);
-    t.check("← Back returns to the list without adding history", await t.eval("history.length") === length);
+    t.check("‹ Back returns to the list without adding history", await t.eval("history.length") === length);
     await t.eval("(history.back(), true)");
     await t.until(`shown("#practiceBox")`);
     await t.eval("(history.forward(), true)");
@@ -193,7 +193,7 @@ const GROUPS = {
     await t.problem(97, "Interleaving String");
     await t.click("#problemBack");
     await t.until(`shown("#categoryBox")`);
-    t.check("← Back after a direct link opens the problem's category", await t.eval(`location.search.includes("2-d-dynamic-programming")`));
+    t.check("‹ Back after a direct link opens the problem's category", await t.eval(`location.search.includes("2-d-dynamic-programming")`));
   },
 
   async editor(t) {
@@ -203,7 +203,7 @@ const GROUPS = {
     await t.until(`$$("#desc img").length > 0 && $$("#desc img").every((i) => i.naturalWidth)`);
     t.check("the editor starts with the starter code", await t.code() === p.starterCode);
     t.check("the bar's order is Reset, Run, Submit, Ask AI, solutions", await t.eval(`["resetBtn", "runBtn", "submitBtn", "aiBtn", "solutionSelect"].every((id, i, a) => !i || $("#" + a[i - 1]).getBoundingClientRect().right <= $("#" + id).getBoundingClientRect().left)`));
-    t.check("the solutions menu lists My code and every solution", await t.eval(`$("#solutionSelect").options.length`) === code.length + 1);
+    t.check("the solutions menu lists My Code and every solution", await t.eval(`$("#solutionSelect").options.length`) === code.length + 1);
     t.check("indent guides are drawn", await t.eval(`$$(".CodeMirror-line.ig-1, .ig-1").length > 0`));
     const mine = "# mine\nx = 1\n";
     await t.type(mine);
@@ -217,7 +217,7 @@ const GROUPS = {
     t.check("a second click restores the solution", await t.code() === code[1] && await t.eval(`$("#resetBtn").textContent`) === "Reset");
     await t.choose("0");
     await t.choose("");
-    t.check("My code brings your code back", await t.code() === mine);
+    t.check("My Code brings your code back", await t.code() === mine);
     await t.choose("2");
     await t.problem(97, p.title);
     t.check("your code is there after a reload", await t.code() === mine);
@@ -232,7 +232,10 @@ const GROUPS = {
     await t.mouse(hx, hy, [hx, hy + 30], [hx, hy + 60]);
     t.check("dragging the lower divider resizes the editor", Math.abs(await t.eval(`$("#editorPane").offsetHeight`) - height - 60) < 12);
     t.check("the timer runs", await t.eval(`/^\\d\\d:\\d\\d$/.test($("#timer").textContent) && !!localStorage.getItem("practice-start:interleaving-string")`));
-    t.check("the statement cannot be copied", await t.eval(`!$("#desc").dispatchEvent(new Event("copy", { bubbles: true, cancelable: true }))`));
+    const [sx, sy] = await t.eval(`((r) => [r.x + 2, r.y + 8])($("#desc p").getBoundingClientRect())`);
+    await t.mouse(sx, sy, [sx + 60, sy], [sx + 150, sy]);
+    t.check("practice lets you select the statement", (await t.eval("getSelection().toString()")).trim().length > 3);
+    t.check("practice lets you copy and right-click it", await t.eval(`["copy", "contextmenu", "dragstart"].every((e) => $("#desc p").dispatchEvent(new Event(e, { bubbles: true, cancelable: true })))`));
     t.check("the editor allows paste in practice", await t.eval(`cm.getWrapperElement().dispatchEvent(new Event("contextmenu", { bubbles: false, cancelable: true }))`));
   },
 
@@ -380,7 +383,7 @@ const GROUPS = {
     await t.until(`!shown("#gate") && $("#desc h1")?.textContent === ${JSON.stringify(list[0])}`);
     await t.click("#problemBack");
     await t.until(`shown("#searchList")`);
-    t.check("← Back returns to the same results", JSON.stringify(await names()) === JSON.stringify(list) && await t.eval(`$("#searchBox").value`) === "tree");
+    t.check("‹ Back returns to the same results", JSON.stringify(await names()) === JSON.stringify(list) && await t.eval(`$("#searchBox").value`) === "tree");
     await t.eval("(setTimeout(() => location.reload()), true)"); await sleep(400);
     await t.until(`shown("#searchList") && $$("#searchList .row-name").length === ${list.length}`);
     t.check("a reload shows the same results", true);
@@ -579,12 +582,15 @@ const GROUPS = {
     t.check("its timer runs", await t.eval(`!!localStorage.getItem("start:task-scheduler")`));
     await t.eval(`(window.dispatchEvent(new Event("blur")), window.dispatchEvent(new Event("focus")), true)`);
     t.check("leaving the window and the paste are counted", await t.eval(`shown("#awayNote") && $("#awayNote").textContent === "Cheat count: 2"`));
+    const [sx, sy] = await t.eval(`((r) => [r.x + 2, r.y + 8])($("#desc p").getBoundingClientRect())`);
+    await t.mouse(sx, sy, [sx + 60, sy], [sx + 150, sy]);
+    t.check("an assessment's statement cannot be selected or copied", await t.eval(`getSelection().toString() === "" && getComputedStyle($("#desc p")).userSelect === "none" && ["copy", "contextmenu", "dragstart", "selectstart"].every((e) => !$("#desc p").dispatchEvent(new Event(e, { bubbles: true, cancelable: true })))`));
     await t.python();
     await t.type(challenge("task-scheduler").solutions.at(-1).code);
     t.check("Submit works", (await t.run("#submitBtn")).startsWith("Accepted"));
     await t.click("#problemBack");
     await t.until(`shown("#rules")`);
-    t.check("← Back returns to the rules", await t.page() === "code-rules");
+    t.check("‹ Back returns to the rules", await t.page() === "code-rules");
   },
 
   async samePage(t) {   // practice and assessment of one problem without a reload between them

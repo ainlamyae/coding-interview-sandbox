@@ -82,8 +82,9 @@ export function renderDescription() {
   if (practising()) h += `<div class="hints">` + (state.problem.hints || []).map((hint, i) =>
     `<details><summary>Hint ${i + 1}</summary><p>${inline(hint)}</p></details>`).join("") + `</div>`;
   $("desc").innerHTML = h;
+  $("desc").classList.toggle("locked", !practising());
 }
 
-/* ---------- the problem text cannot be selected, copied or dragged ---------- */
+/* ---------- in an assessment the problem text cannot be selected, copied or dragged ---------- */
 ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach((t) =>
-  $("left").addEventListener(t, (e) => e.preventDefault()));
+  $("left").addEventListener(t, (e) => { if (!practising()) e.preventDefault(); }));

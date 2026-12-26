@@ -5,7 +5,7 @@ import { $ } from "../core/utils.js";
 
 export const TITLE = "Coding Interview Sandbox";
 const HOME_TITLE = document.title;
-// page -> its screen in the gate, its title, and the page its ← Back opens
+// page -> its screen in the gate, its title, and the page its ‹ Back opens
 const PAGES = {
   mode:     { box: "modeBox",     title: () => HOME_TITLE },
   "code-rules":     { box: "rules",       title: () => "Code Assessment Rules – " + TITLE,     up: () => href("mode") },
@@ -30,7 +30,7 @@ export function setCanonical(indexed, hidden) {
 }
 
 let shownPage = null;
-// Shows one screen of the gate, with its address, title and ← Back, and moves the focus to its title.
+// Shows one screen of the gate, with its address, title and ‹ Back, and moves the focus to its title.
 export function showGate(page, params, titleArg) {
   Board.close();
   replaceAddress(href(page, params));
@@ -49,7 +49,7 @@ export function showGate(page, params, titleArg) {
   }
   shownPage = name;
 }
-// The coding page takes over: in practice the gate is kept for ← Back, in an assessment it is removed.
+// The coding page takes over: in practice the gate is kept for ‹ Back, in an assessment it is removed.
 export function hideGate() {
   $("gate").hidden = true;
   shownPage = "code-problem";
@@ -57,7 +57,7 @@ export function hideGate() {
 export function hideGatePages() { for (const k in PAGES) $(PAGES[k].box).hidden = true; }
 export function removeGate() { $("gate").remove(); }
 
-// Every page's ← Back: a link to the page before, so it can also open in a new tab.
+// Every page's ‹ Back: a link to the page before, so it can also open in a new tab.
 document.querySelectorAll(".gatebox .back").forEach((a) => a.addEventListener("click", (e) => {
   if (!plainClick(e)) return;
   e.preventDefault();

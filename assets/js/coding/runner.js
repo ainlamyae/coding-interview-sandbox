@@ -16,7 +16,7 @@ export function startWorker() {
   const w = worker;
   readyPromise = new Promise((resolve, reject) => {
     w.onmessage = (ev) => {
-      if (ev.data.type === "ready") { $("pyStatus").textContent = "Python 3 ready"; resolve(); }
+      if (ev.data.type === "ready") { $("pyStatus").textContent = ""; resolve(); }   // only loading and failure are shown
       else if (ev.data.type === "fatal") { $("pyStatus").textContent = "Python failed to load"; reject(new Error(ev.data.message)); }
       else if (onMsg) onMsg(ev.data);
     };

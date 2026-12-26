@@ -64,7 +64,7 @@ async function showWheelAt(name) {
 async function beginAssessment() {
   state.assessing = true;   // from here, Back and Forward reload the page (see the popstate listener)
   state.practiceProblem = null;   // practice may have run in this tab first
-  // ← Back opens the page before: the wheel, or the rules for a challenge named in the link
+  // ‹ Back opens the page before: the wheel, or the rules for a challenge named in the link
   const up = state.preloaded === keptPick() ? href("code-selection", { challenge: state.preloaded }) : href("code-rules", { challenge: state.preloaded });
   $("problemBack").hidden = false;
   $("problemBack").setAttribute("href", up);

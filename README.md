@@ -49,27 +49,27 @@ Everything is static files. Python runs in the candidate's browser through [Pyod
 - **Real Python 3:** the candidate's code runs in a Web Worker, so an endless loop is stopped and reported as Time Limit Exceeded.
 - **Run and Submit:** Run tests the sample cases. Submit also runs the hidden cases.
 - **Clear verdicts:** Accepted, Wrong Answer, Runtime Error, Time Limit Exceeded and Compile Error, with input, output, expected value and stdout.
-- **Two modes, four steps each:** Assessment goes dial → rules → wheel → coding, then a report; Practice goes dial → roadmap → problem list → coding. Every page after the dial has **← Back** at its top left, in the same place as in the coding view.
-- **Mode selector:** the site opens on a rotary dial with three positions: Off, Assessment and Practice. Turn it by clicking a label, clicking the knob, dragging it or with the arrow keys; Continue (or Enter) opens the chosen mode. Off chooses nothing.
+- **Two modes, four steps each:** Assessment goes dial → rules → wheel → coding, then a report; Practice goes dial → roadmap → problem list → coding. Every page after the dial has **‹ Back** at its top left, in the same place as in the coding view.
+- **Mode selector:** the site opens on a rotary dial with three positions: Off on the left, Assessment on top and Practice at the bottom. Turn it by clicking a label, clicking the knob, dragging it or with the arrow keys; Continue (or Enter) opens the chosen mode. Off chooses nothing.
 - **Practice roadmap:** the NeetCode 250 as NeetCode's map of 18 categories, each with its number of problems (250 in all: Easy 60, Medium 155, Hard 35). No progress is kept.
 - **Search and filters:** the search box on the roadmap page finds any of the 250 problems by name or LeetCode number, e.g. `two sum` or `1863`. All, Easy, Medium and Hard narrow the results and every category list. The search is part of the address, so Back and a reload return to it.
 - **Phone layout:** on a phone or in a narrow window (900 px or less) the coding page shows one pane at a time, Problem, Code or Result, with Run and Submit always at the bottom; the roadmap becomes a list of categories.
 - **Assessment report:** **Finish**, beside Submit in an assessment, tests the final code and opens a report: problem, result, time used, every submission, the cheat count, and the code. **Download report** saves it as one HTML file to send or print. Every report has its own address, which always shows that report in the browser that took the assessment. It is sent nowhere.
 - **Cheat count:** in an assessment, every time the candidate leaves the window, and every try to copy, cut or paste (keys or menus, anywhere on the page), is counted. The total is shown in red in the editor's bar, and the report lists each one with its time. Copy and paste are also blocked. What was copied or pasted is not kept.
 - **Problem lists:** a category opens its problems with the columns of the ledger's LeetCode tracker: #, Problem, Difficulty, Duration (the length of NeetCode's video) and the links 🎥 YouTube video, 📄 NeetCode page and 🔗 LeetCode problem.
-- **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and copy and paste allowed. All 250 problems have a statement, tests and solutions.
-- **Solutions menu:** 874 NeetCode solutions, usually two to five per problem. In practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity; a note marks the ones that may exceed a limit on the largest tests. Your own code is kept: **My code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
+- **Practice coding:** a problem opens in the same coding view as the assessment, with its links, a count-up timer, and selecting, copying and pasting allowed everywhere, the statement included. All 250 problems have a statement, tests and solutions.
+- **Solutions menu:** 874 NeetCode solutions, usually two to five per problem. In practice, a menu at the right of the editor's bar opens any of the problem's solutions (Brute Force, Depth First Search, Dynamic Programming and so on) in the editor, to read, change and run. Hover for its time and space complexity; a note marks the ones that may exceed a limit on the largest tests. Your own code is kept: **My Code** brings it back. Changes made to a solution are not saved, and Reset restores its original text. The menu is not shown in an assessment.
 - **Hints:** in practice, NeetCode's hints for the problem (two to five) are under its description, each closed until it is clicked. They are not shown in an assessment.
 - **Ask AI:** in practice, a menu beside Submit opens ChatGPT, Claude, Gemini, Perplexity, Grok, Copilot or DeepSeek in a new tab with a question made of the problem and the code in the editor. No API key is needed; you use your own account on that site. The question is also copied, because some sites (marked **paste**) cannot take it from a link: paste it there with Ctrl+V. The menu is not shown in an assessment.
 - **Cheat sheet:** in practice, 📘 beside the marker shows a Python cheat sheet over the problem text: syntax, built-ins, data structures, common patterns, pitfalls and Big-O. The editor stays usable. Click 📘 again, Description, or press Esc to close it. The button is not shown in an assessment.
 - **Marker board:** 🖍️ in the coding page's top bar, at the right end after the other buttons, in both modes, lays a transparent sheet over the page to draw on the problem. Its tools open beside it: four marker colors, Eraser, Undo (Ctrl+Z), Clear and Done (or Esc). Marks on the problem text scroll with it. Each problem keeps its marks until the page is reloaded; they are not saved.
 - **Assessment gate:** a rules page the candidate must accept, then the coding page in full-screen mode.
 - **Stays in full screen:** clicking Run or Submit does not take the page out of full screen. If the browser (for example Safari on macOS) leaves full screen anyway, the page asks for it again straight away, with no message.
-- **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ← Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ← Back, also while it spins.
+- **Challenge wheel:** an assessment without a challenge name spins a wheel that picks one at random. A reload, or ‹ Back from the coding page, returns to the wheel stopped on the same pick; agreeing to the rules again spins again. The wheel page always shows ‹ Back, also while it spins.
 - **Fixed challenge links:** `?challenge=<id>` (the LeetCode number) opens one specific challenge, with no wheel; a link naming the challenge still works and is rewritten to its number.
 - **Page in the address, with working Back and Forward:** every step has its own address and history entry, and its own tab title. See [Addresses](#addresses).
 - **Challenge bank:** each challenge is one JSON file with its statement, tests and solutions, and its images are in the folder beside it. Adding one needs no code change.
-- **Protected statement:** the problem text cannot be selected, copied or dragged.
+- **Protected statement:** in an assessment the problem text cannot be selected, copied or dragged. Practice allows all of it.
 - **Works offline:** one script downloads the editor, Python and the videos, and runs the app with no Internet. See [Offline use](#offline-use).
 - **Search-ready:** meta tags, Open Graph and Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, favicon set and a web manifest.
 
@@ -170,7 +170,7 @@ Every step of both modes has an address of its own:
 | 4 | `?page=code-assessment&challenge=<id>` | `?page=code-problem&problem=<LeetCode number>`, e.g. `1` (Two Sum) |
 | 5 | `?page=code-report&challenge=<id>&report=<time>` (one report, e.g. `20261226-132530`) | |
 
-- Each step is a new history entry, so the browser's Back and Forward move through the steps. **← Back** at the top left does the same: it is the browser's Back when the page was opened from the step before, and opens that step otherwise (after a link was opened directly).
+- Each step is a new history entry, so the browser's Back and Forward move through the steps. **‹ Back** at the top left does the same: it is the browser's Back when the page was opened from the step before, and opens that step otherwise (after a link was opened directly).
 - Roadmap boxes and problem names are links: Ctrl-click or the middle button opens them in a new tab, and their address can be copied.
 - A reload, or an address opened directly, shows the same page. An address that cannot be shown as it is changes in place to the nearest one: an unknown page opens the dial, an unknown category or problem the roadmap.
 - The roadmap also takes `&search=<text>`, and the search and a category take `&difficulty=<Easy, Medium or Hard>`.
@@ -296,7 +296,7 @@ The harness gives the candidate's code what LeetCode's Python 3 has in scope: `t
 │   │   │   ├── timer.js        timer
 │   │   │   └── panes.js        resizable panes, and one at a time on a phone
 │   │   ├── modes/              the pages before the coding page
-│   │   │   ├── gate.js         shows one page at a time, with its title and ← Back
+│   │   │   ├── gate.js         shows one page at a time, with its title and ‹ Back
 │   │   │   ├── home.js, dial.js            mode dial
 │   │   │   ├── assessment.js, wheel.js     rules, challenge wheel, start
 │   │   │   ├── cheat-watch.js              cheat count: leaving the window, copy, cut and paste

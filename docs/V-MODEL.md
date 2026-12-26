@@ -46,7 +46,7 @@ The System has two modes, chosen on a rotary dial, and each mode has four pages:
 | 1 | Mode selector | Mode selector |
 | 2 | Rules and agreement (consent) | Roadmap of the NeetCode 250 categories |
 | 3 | Challenge wheel (random selection) | Problem list of one category |
-| 4 | Coding page: full screen, timed; ← Back returns to the wheel or the rules | Coding page: timed, with links to the problem's video, NeetCode and LeetCode pages, and a menu of solutions |
+| 4 | Coding page: full screen, timed; ‹ Back returns to the wheel or the rules | Coding page: timed, with links to the problem's video, NeetCode and LeetCode pages, and a menu of solutions |
 
 Section 4.4.1 describes the pages, their addresses and how the browser's history moves between them.
 
@@ -163,7 +163,7 @@ Priority: M = must, S = should.
 | FR-10 | The System shall request full-screen mode when the candidate confirms the rules, and shall keep it during the assessment: Run and Submit shall not take the page out of full screen, and if the browser leaves full screen the System shall request it again without showing a message. | SN-04 | S |
 | FR-11 | The System shall show a count-up timer on both coding pages: in an assessment from when its coding page opens, in practice from when the problem is first opened. Each challenge and each practice problem keeps its own start time, which survives a reload and Back and Forward, and restarts when it is older than 12 hours. | SN-05 | M |
 | FR-12 | The System shall present resizable panes with a default width of 40% for the description and 60% for the code area. | SN-01 | M |
-| FR-13 | The System shall prevent selecting, copying, cutting, dragging or opening the context menu on the problem statement in both modes. During an assessment it shall also block copy, cut, paste and drop in the editor; practice shall allow them. | SN-04 | S |
+| FR-13 | During an assessment, the System shall prevent selecting, copying, cutting, dragging or opening the context menu on the problem statement, and shall block copy, cut, paste and drop in the editor. Practice shall allow all of these. | SN-04 | S |
 | FR-14 | The System shall load challenges from JSON files: the wheel's pool from `data/assessment.json`, and the practice problems from `data/manifest.json` and `data/categories.json`, so that adding a challenge requires no code change. | SN-07 | M |
 | FR-15 | The System shall judge an answer as LeetCode does for the problem: exactly, as a list in any order, as a list of lists in any order, as a number within 1e-5, or by a checker for problems with several right answers. | SN-03, SN-07 | S |
 | FR-16 | The System shall allow the candidate to restore the starter code after confirmation. | SN-02 | S |
@@ -173,11 +173,11 @@ Priority: M = must, S = should.
 | FR-20 | The roadmap page shall show one box per category with its name and number of problems, curves from each category to the ones that follow it, and the number of problems by difficulty. A box shall open its category's problem list. No progress shall be kept. | SN-10 | S |
 | FR-21 | The problem-list page shall show the category's problems in study order, with number, title, difficulty, video length and buttons for the video, NeetCode page and LeetCode page. A click on a row or its title shall open the problem's coding page; the buttons shall open their page in a new tab. | SN-10 | S |
 | FR-22 | The practice coding page shall show the problem's statement with its video, NeetCode and LeetCode buttons, its editor, timer, Run and Submit. A problem without a challenge file shall show its title, buttons and an editor, with Run and Submit disabled. | SN-10 | S |
-| FR-23 | Every page except the mode selector shall show **← Back** at the top left, opening the page one step up (coding to list, list to roadmap, roadmap and rules to the mode selector, the assessment's coding page to the wheel, or to the rules for a challenge named in the link, reloading the page). When that page is the one before in the browser's history, ← Back shall act as the browser's Back, so both lead to the same place. All pages shall share the coding page's header bar: ← Back and the title at the top left, the page's main button at the top right. | SN-11 | S |
+| FR-23 | Every page except the mode selector shall show **‹ Back** at the top left, opening the page one step up (coding to list, list to roadmap, roadmap and rules to the mode selector, the assessment's coding page to the wheel, or to the rules for a challenge named in the link, reloading the page). When that page is the one before in the browser's history, ‹ Back shall act as the browser's Back, so both lead to the same place. All pages shall share the coding page's header bar: ‹ Back and the title at the top left, the page's main button at the top right. | SN-11 | S |
 | FR-24 | All practice data (difficulty order, link buttons, categories with their map positions, and problems with their category, difficulty, video length and video) shall be read from `data/manifest.json` and `data/categories.json`, so that a category, problem or link type is added by editing those files alone. | SN-07, SN-10 | M |
 | FR-25 | The System shall accept solutions in LeetCode's Python 3 form for every kind of NeetCode 250 problem: linked lists, binary trees and graphs given as LeetCode's arrays; methods that change an argument in place; class-design problems given as lists of operations; and interactive APIs. | SN-01, SN-10 | M |
-| FR-26 | The coding page shall have one bar with ← Back, the Description tab and, at its right end, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
-| FR-27 | The practice coding page shall offer a menu of the problem's solutions, by name with time and space complexity. Choosing one shall show its code in the editor, where it can be changed and run; the user's own code shall be kept and shall return on choosing My code. An assessment shall not show the menu. | SN-10 | S |
+| FR-26 | The coding page shall have one bar with ‹ Back, the Description tab and, at its right end, the problem's link buttons, a marker button and, while drawing, the marker tools. The marker lays a transparent board over the page, with four marker colors, an eraser, undo, clear and Done. While it is open, nothing but that bar can be clicked or typed in. Marks started on the problem text shall scroll with it. Done shall return to the normal page and keep the problem's marks until the page is reloaded. | SN-10 | S |
+| FR-27 | The practice coding page shall offer a menu of the problem's solutions, by name with time and space complexity. Choosing one shall show its code in the editor, where it can be changed and run; the user's own code shall be kept and shall return on choosing My Code. An assessment shall not show the menu. | SN-10 | S |
 | FR-28 | The practice coding page shall offer a menu of AI sites. Choosing one shall open that site in a new tab with a question made of the problem and the code in the editor, and copy the question to the clipboard. It shall need no API key, and an assessment shall not show the menu. | SN-10 | S |
 | FR-29 | The practice coding page shall show a Python cheat sheet over the problem text while a button is on, with the editor still usable. An assessment shall not show the button. | SN-10 | S |
 | FR-30 | The roadmap page shall find problems of every category by name or LeetCode number, and the results and each category list shall be narrowed by difficulty. Back and a reload shall return to the same results. | SN-10 | S |
@@ -292,7 +292,7 @@ Architectural style: client-side single-page application with an address-driven 
 | DD-09 | Timer based on a stored start timestamp | Survives reload and tab throttling | `setInterval` counter |
 | DD-10 | Plain JavaScript, no build step | Smallest toolchain; files are served as written (NFR-07) | Framework and bundler |
 | DD-11 | The address is the state: one `render()` shows whatever page the address names | Reload, Back, Forward, bookmarks and shared links all take the same path, so they cannot disagree | Separate code paths for clicks and for history |
-| DD-12 | A new history entry for each page opened, recording the address it was opened from; ← Back calls the browser's Back when that address is the page above | Both Backs lead to the same place and ← Back does not grow the history; after a deep link it still opens the page above | Replace-only addresses (Back left the site); ← Back always pushing (history grows in loops) |
+| DD-12 | A new history entry for each page opened, recording the address it was opened from; ‹ Back calls the browser's Back when that address is the page above | Both Backs lead to the same place and ‹ Back does not grow the history; after a deep link it still opens the page above | Replace-only addresses (Back left the site); ‹ Back always pushing (history grows in loops) |
 | DD-13 | Query parameters (`?page=…`), not paths or hashes | GitHub Pages serves one `index.html` for them with no server rules; addresses stay readable | Path routing (needs server rewrites); hash routing |
 | DD-14 | Every page link is a real `<a href>` handled by one click listener | Ctrl-click, middle-click and "open in new tab" work, as on any site | Buttons with click handlers |
 | DD-15 | All practice data in two files read at start-up: the manifest (problems) and categories (the roadmap) | Categories, problems and links change without code changes (FR-24) | Data inside the scripts |
@@ -330,15 +330,15 @@ flowchart LR
     M -->|dial at Practice, Continue| R
     R -->|category box| L
     L -->|problem row| PC
-    C -. "← Back" .-> M
-    R -. "← Back" .-> M
-    L -. "← Back" .-> R
-    PC -. "← Back" .-> L
+    C -. "‹ Back" .-> M
+    R -. "‹ Back" .-> M
+    L -. "‹ Back" .-> R
+    PC -. "‹ Back" .-> L
 ```
 
-**Pages.** Every page before a coding page is a box on the gate. All gate boxes share one size and style, and all but the mode selector have **← Back** at the top left next to their title. The coding pages share one layout: statement on the left, editor, Run and Submit, and tests on the right, with the timer at the top right.
+**Pages.** Every page before a coding page is a box on the gate. All gate boxes share one size and style, and all but the mode selector have **‹ Back** at the top left next to their title. The coding pages share one layout: statement on the left, editor, Run and Submit, and tests on the right, with the timer at the top right.
 
-| Mode | Step | Page | Address | Tab title | ← Back opens |
+| Mode | Step | Page | Address | Tab title | ‹ Back opens |
 | --- | --- | --- | --- | --- | --- |
 | Both | 1 | Mode selector | `?page=mode` | Coding Interview Sandbox | none (first page) |
 | Assessment | 2 | Rules and agreement | `?page=code-rules`, or `?page=code-rules&challenge=<id>` for a fixed challenge | Assessment Rules – Coding Interview Sandbox | Mode selector |
@@ -359,7 +359,7 @@ flowchart LR
 | A category or problem not in the manifest | Roadmap | Nearest valid page |
 | Extra or misspelled parameters | The same page without them | One address per page |
 
-**History.** Opening a page adds a history entry that records the address it was opened from (DD-12). ← Back on a page whose recorded address is the page above calls the browser's Back, so both Backs lead to the same place and the history does not grow. After a deep link or a reload with no such record, ← Back opens the page above as a new entry. The page-to-page moves inside an assessment (rules to wheel to coding) also add entries; Back or Forward during an assessment reloads the page at that address, which ends full screen and the timer and shows the rules again with the same pick (DD-18).
+**History.** Opening a page adds a history entry that records the address it was opened from (DD-12). ‹ Back on a page whose recorded address is the page above calls the browser's Back, so both Backs lead to the same place and the history does not grow. After a deep link or a reload with no such record, ‹ Back opens the page above as a new entry. The page-to-page moves inside an assessment (rules to wheel to coding) also add entries; Back or Forward during an assessment reloads the page at that address, which ends full screen and the timer and shows the rules again with the same pick (DD-18).
 
 **What is kept per page.** The problem list keeps its scroll position when it is reached with Back. A practice coding page keeps its results when it is reached with Back then Forward. Each coding page keeps its code and its timer per problem (section 4.6.4). The wheel's pick is kept for the browser tab (DD-08).
 
@@ -405,13 +405,13 @@ sequenceDiagram
     C->>A: click a category box
     A->>A: push ?page=code-category&category=slug; list its problems
     C->>A: click a problem
-    A->>A: push ?page=code-problem&problem=id; show ← Back; start this problem's timer
+    A->>A: push ?page=code-problem&problem=id; show ‹ Back; start this problem's timer
     alt its file exists
         A->>S: fetch data/challenges/slug.json; show statement, tests, Run and Submit
     else no file yet
         A->>A: show title, links and editor; Run and Submit disabled
     end
-    C->>A: ← Back (or the browser's Back)
+    C->>A: ‹ Back (or the browser's Back)
     A->>A: history.back(); the list shows again at its scroll position
 ```
 
@@ -511,7 +511,7 @@ Rules checked by `tools/validate.py --data`, which only reads: every category ha
 | `localStorage` | `submits:<name>` | JSON list of `{at, status, passed, total}` | An assessment's submissions, for its report |
 | `sessionStorage` | `assessment-pick` | challenge name | The wheel's pick, kept for the browser tab |
 | `localStorage` | `report:<name>:<time>` | JSON | One finished assessment's report |
-| History entry | `state.prev` | address | The address a page was opened from, for ← Back |
+| History entry | `state.prev` | address | The address a page was opened from, for ‹ Back |
 
 A timer start is ignored when older than 12 hours or in the future. All storage access is wrapped in `try/catch`, so the page works when storage is blocked.
 
@@ -556,7 +556,7 @@ A timer start is ignored when older than 12 hours or in the future. All storage 
 | Script injection through challenge text or results | All text is HTML-escaped before it is rendered; only backtick and bold markers are converted afterwards |
 | Path traversal through `?challenge=` | The name must match `^[A-Za-z0-9_-]+$` and is used only inside `data/challenges/<name>.json` |
 | Malicious or runaway candidate code | Runs in WebAssembly inside a Web Worker in the candidate's own browser; terminated at the time limit |
-| Copying of the problem text | Selection, copy, cut, drag and context menu are blocked on the statement panel |
+| Copying of the problem text | Selection, copy, cut, drag and context menu are blocked on the statement panel during an assessment |
 | Reading hidden tests | Not prevented: tests are static files (see section 13) |
 | Reading the answers | Not prevented: an assessment hides the solutions menu, but the solutions are in the challenge files and in practice (DD-19) |
 | Re-rolling the random question | The pick is kept in the address and for the tab; Back cannot reach the wheel again (DD-08) |
@@ -655,16 +655,16 @@ flowchart LR
 | Gate handler (`confirmBtn`) | Confirm, full screen, the wheel unless a challenge is fixed or kept, remove the gate, push the coding address, start the timer | FR-07, FR-09, FR-10 |
 | `href(page, params)`, `readAddress()` | Build an address with only the parameters a page uses, in a fixed order; read the address | FR-18 |
 | `pushAddress(url)`, `replaceAddress(url)`, `go(url, replace)` | Add a history entry recording the address before, or replace the current one; then `render()` | FR-18 |
-| `backTo(parent)` | ← Back: the browser's Back when the page was opened from `parent`, otherwise open `parent` as a new entry | FR-23 |
+| `backTo(parent)` | ‹ Back: the browser's Back when the page was opened from `parent`, otherwise open `parent` as a new entry | FR-23 |
 | Click listener for `a[data-nav]` | Open page links in place on a plain left click; leave Ctrl, Cmd, Shift and middle clicks to the browser | FR-18, FR-21 |
-| `PAGES`, `showGate(page, params, title)` | Per gate page: its box, tab title and page above. Show one box, set the address, title and ← Back target, move the focus to the title on a page change | FR-18, FR-23 |
+| `PAGES`, `showGate(page, params, title)` | Per gate page: its box, tab title and page above. Show one box, set the address, title and ‹ Back target, move the focus to the title on a page change | FR-18, FR-23 |
 | `addRoutes(pages)`, `render()` | Each mode registers its pages; show the page the address names, correcting addresses that cannot be shown (section 4.4.1) | FR-07, FR-18 |
 | `popstate` listener | Back or Forward: `render()`, or reload the page during an assessment | FR-18 |
 | `initDial` callback, `chooseMode()` | Enable Continue except at Off; open the rules or the roadmap | FR-19 |
 | `drawPractice()`, `countBy(list)` | Draw the roadmap with links to the categories; summarise problems by the manifest's difficulties | FR-20, FR-24 |
 | `showCategory(c)` | Show a category's problem list with its columns and link buttons; keep its scroll when it is shown again | FR-21, FR-24 |
 | `problemLinks(p)` | Build a problem's link buttons from the manifest's `links` | FR-21, FR-22, FR-24 |
-| `showPracticeProblem(p)` | Show a practice coding page: address, title, ← Back to its list, timer; load its challenge file or a stub; keep results when the same problem is shown again | FR-11, FR-22, FR-23 |
+| `showPracticeProblem(p)` | Show a practice coding page: address, title, ‹ Back to its list, timer; load its challenge file or a stub; keep results when the same problem is shown again | FR-11, FR-22, FR-23 |
 
 ### 5.3 M-04 Wheel: design
 
@@ -703,7 +703,7 @@ flowchart LR
 
 ### 5.7 M-09 Dial, M-10 Roadmap and M-11 Tools: design
 
-- **Dial.** `initDial(knob, labels, angles, onChange)` places the labels at the given angles (−60°, 0°, 60°) and turns the knob by a CSS variable. A label click selects it; a knob click steps to the next position; a drag with pointer capture follows the pointer and snaps to the nearest position on release; arrow keys, Home and End step. It sets `aria-valuenow` and `aria-valuetext`. It returns an object whose `value` is the current position.
+- **Dial.** `initDial(knob, labels, angles, onChange)` places the labels at the given angles (−90° Off, 0° Assessment, 180° Practice) and turns the knob by a CSS variable. A label click selects it; a knob click steps to the next position; a drag with pointer capture follows the pointer and snaps to the nearest position on release; an arrow key selects the position on its side, or steps when there is none; Home and End select the first and last. It sets `aria-valuenow` and `aria-valuetext`. It returns an object whose `value` is the current position.
 - **Roadmap.** `loadPractice()` fetches the manifest and the categories into `PRACTICE`. `problemsIn`, `categoryBySlug`, `categoryOf` and `problemBySlug` are lookups. `drawRoadmap(svg, hrefOf)` sets the SVG's view box to fit every category, draws a Bézier curve from each category in `after` to the category, then for each category a link containing a rounded box (wider for names over 21 characters), its name and its problem count. Vertical positions are scaled by 0.55 to fit the screen.
 - **`tools/validate.py <file> <reference.py> [wrong.py …]`.** Checks the file's shape (section 4.6.1 and the rules above), then runs every case through the harness with the reference (each case within a fifth of the time limit), the starter code and each wrong solution. Prints `OK` or each problem found, and exits with an error status on failure.
 - **`tools/validate.py --data`.** Checks the manifest, categories and pool against each other and the challenge files (section 4.6.3), including that each problem's `id`, `title` and `difficulty` match its file, that every image exists and that every solution is complete and compiles; it does not run the solutions. It reads only and prints one `FAIL` line per problem found.
@@ -851,7 +851,7 @@ Level: interaction between modules and with external services. Pairs with module
 
 | ID | Interface under test | Objective | Procedure | Expected result | Req. | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| IT-01 | Page and worker | Start-up handshake | Load the page; watch status text | "Loading Python…" then "Python ready"; `ready` received | NFR-03 | Planned |
+| IT-01 | Page and worker | Start-up handshake | Load the page; watch status text | "Loading Python…", then no text once `ready` is received | NFR-03 | Planned |
 | IT-02 | Page and harness file | Harness delivery | Block `harness.py`; load page | Status "Python failed to load"; page does not crash | NFR-09 | Planned |
 | IT-03 | Page, worker, harness | Successful run | Correct solution; **Run** | Per-case messages then `done`; verdict Accepted | FR-03 | Planned |
 | IT-04 | Page, worker | Compile error path | Syntax error; **Run** | `compile_error`; verdict Compile Error; no case rows | FR-05 | Planned |
@@ -868,28 +868,28 @@ Level: interaction between modules and with external services. Pairs with module
 | IT-15 | Page and CDN | CodeMirror unavailable | Block the CodeMirror host | Plain text-area fallback; Run still works | FR-02 | Planned |
 | IT-16 | Page and CDN | Pyodide unavailable | Block jsDelivr | "Python failed to load"; Run reports a clear error | NFR-09 | Planned |
 | IT-17 | Page and challenge data | Index consistency | Compare `assessment.json` with the files | Every listed name has a file; every file is listed | FR-14 | Verified (static) |
-| IT-18 | Router and history, assessment | Assessment addresses | Open the site; dial to Assessment; Continue; ← Back; browser Forward; I Agree and Begin; wait for the wheel; Begin | Addresses `page=mode`, `page=code-rules`, back to `page=mode`, forward to `page=code-rules`, then `page=code-selection`, `page=code-selection&challenge=<id>`, `page=code-assessment&challenge=<id>` | FR-18, FR-23 | Verified (automated) |
+| IT-18 | Router and history, assessment | Assessment addresses | Open the site; dial to Assessment; Continue; ‹ Back; browser Forward; I Agree and Begin; wait for the wheel; Begin | Addresses `page=mode`, `page=code-rules`, back to `page=mode`, forward to `page=code-rules`, then `page=code-selection`, `page=code-selection&challenge=<id>`, `page=code-assessment&challenge=<id>` | FR-18, FR-23 | Verified (automated) |
 | IT-19 | Router | No skipping the rules | Open `?page=code-assessment&challenge=621` and `?page=code-selection` | Rules page each time, with the named challenge kept; address replaced, not added | FR-07, FR-18 | Verified (automated) |
 | IT-20 | Mode dial | Open on the dial | Open the site with no parameter | Dial at Off; Continue disabled; address `page=mode` | FR-19 | Planned |
 | IT-21 | Mode dial | Choose a mode | Turn to Assessment by click, drag and arrow keys; Continue. Repeat with Practice | Rules page (`page=code-rules`); roadmap (`page=code-practice`) | FR-19 | Planned |
 | IT-22 | Roadmap and manifest | Roadmap from data | Open `?page=code-practice` | 18 category boxes with counts summing to 250; summary "250 problems · Easy 60 · Medium 155 · Hard 35"; no progress bars | FR-20, FR-24 | Planned |
 | IT-23 | Router and history, practice | Four practice pages | Dial to Practice; Continue; click a category; click a problem; then browser Back three times and Forward three times | Addresses `page=code-practice`, `page=code-category&category=<slug>`, `page=code-problem&problem=<id>`; Back and Forward show each page again | FR-18, FR-21, FR-22 | Verified (automated) |
-| IT-24 | ← Back and history | Both Backs agree | On each practice page and on the rules page, click ← Back, and compare with the browser's Back | Same page reached; `history.length` unchanged by ← Back | FR-23 | Verified (automated) |
-| IT-25 | ← Back after a deep link | Page above when there is no history | Open `?page=code-problem&problem=70` (Climbing Stairs) in a new tab; click ← Back; then the browser's Back | ← Back opens 1-D Dynamic Programming's list; Back returns to the problem | FR-23 | Verified (automated) |
+| IT-24 | ‹ Back and history | Both Backs agree | On each practice page and on the rules page, click ‹ Back, and compare with the browser's Back | Same page reached; `history.length` unchanged by ‹ Back | FR-23 | Verified (automated) |
+| IT-25 | ‹ Back after a deep link | Page above when there is no history | Open `?page=code-problem&problem=70` (Climbing Stairs) in a new tab; click ‹ Back; then the browser's Back | ‹ Back opens 1-D Dynamic Programming's list; Back returns to the problem | FR-23 | Verified (automated) |
 | IT-26 | Router | Address correction | Open an unknown page, an unknown category, an unknown problem, and a page with extra parameters | Mode selector; roadmap; roadmap; the same page without the extra parameters; each by replacement | FR-18 | Verified (automated) |
 | IT-27 | Problem list | Scroll kept | Scroll a long list; open a problem; Back | The list shows at the same scroll position | FR-21 | Verified (automated) |
 | IT-28 | Wheel and session storage | Pick not re-rolled | After the wheel stops: reload; Back during the coding page | The same challenge each time, without spinning | FR-08, FR-18 | Verified (automated) |
 | IT-29 | Timer and storage | Timers per page | Open the assessment; separately open two practice problems, switching between them | Assessment timer runs from Begin; each practice problem counts from its first opening and keeps counting while another is shown | FR-11 | Verified (automated) |
 | IT-30 | Practice coding, worker | Practice runs | Open a practice problem with a file; Run and Submit with a correct solution and with the starter code | Accepted on all cases; starter Wrong Answer; links shown | FR-22 | Verified (automated) |
 | IT-31 | Practice coding | Stub | Open a problem that has no challenge file | Title, difficulty, links and editor; Run and Submit disabled; "No test cases" note | FR-22 | Verified (automated) |
-| IT-32 | Assessment coding | Integrity | On the assessment coding page | ← Back to the wheel; no external links; timer running | FR-23, FR-13 | Verified (automated) |
+| IT-32 | Assessment coding | Integrity | On the assessment coding page | ‹ Back to the wheel; no external links; timer running | FR-23, FR-13 | Verified (automated) |
 | IT-33 | Manifest | Data-driven change | Add a category and a problem to a copy of the manifest; reload | New box on the roadmap with its curve; new row in its list with its links; no code changed | FR-24 | Planned |
 | IT-34 | Manifest | Manifest unavailable | Block `data/manifest.json` | Mode selector and assessment work; roadmap empty; no crash | FR-24, NFR-09 | Planned |
 | IT-35 | Pages and titles | Tab titles | Visit each of the seven pages | Tab titles as in section 4.4.1 | FR-18 | Planned |
 | IT-36 | Wheel and session storage | New tab spins | After IT-28, open the site in a new tab and start an assessment | The wheel spins again | FR-08 | Planned |
 | IT-37 | Editor clipboard | Paste by mode | Paste into the editor in practice, then during an assessment | Pasted in practice; blocked in the assessment | FR-13 | Planned |
 | IT-38 | Marker board | Draw on a problem | Open the board; draw on the text and on the editor; scroll; erase; Undo; Clear; Ctrl+Z; Done; type in the editor; open another problem and come back | Marks on the text scroll with it; each step undone once; the page works again after Done; each problem shows its own marks | FR-26 | Verified (automated) |
-| IT-39 | Solutions menu | Own code kept | In practice, type code; open a solution; Run; change it; Reset; choose My code; reload; open the same problem as an assessment | Solution shown and Accepted; Reset restores it; own code returns, also after the reload; no menu in the assessment | FR-27 | Verified (automated) |
+| IT-39 | Solutions menu | Own code kept | In practice, type code; open a solution; Run; change it; Reset; choose My Code; reload; open the same problem as an assessment | Solution shown and Accepted; Reset restores it; own code returns, also after the reload; no menu in the assessment | FR-27 | Verified (automated) |
 | IT-40 | Ask AI menu | Question and links | In practice, open the menu with starter code, own code and a solution shown; choose a site; open an assessment | Question fits each case; the address decodes to it; the clipboard holds it; the site opens in a new tab; no menu in the assessment | FR-28 | Verified (automated); that each site shows the question is Planned |
 | IT-41 | Cheat sheet | Open and close | In practice, open the cheat sheet; type in the editor; close it with its button, Esc, Description and the marker; open another problem; open an assessment | Every section and row of `data/cheatsheet.json` is shown; the editor stays usable; the problem text returns at the same scroll position; no button in the assessment | FR-29 | Verified (automated) |
 | IT-42 | Search and lists | Search and filter | Search by name, number, with other spacing and capitals; filter; open a result and go Back; reload; clear; type and open a problem at once | Matching problems in place of the map; same results after Back and reload; the map returns | FR-30 | Verified (automated) |
@@ -923,15 +923,15 @@ Level: the complete System in a real browser, against the system requirements an
 | ST-11 | Submit, accepted | Correct solution; **Submit** | Accepted; "n / n testcases passed" and runtime | FR-04 | Planned |
 | ST-12 | New-challenge check | For each challenge: submit a correct solution, then a wrong one | Correct is Accepted; wrong is rejected | FR-14 | Planned |
 | ST-13 | Unordered answer | Top K Frequent Elements: return the answer in reverse order | Accepted | FR-15 | Planned |
-| ST-14 | Statement protection | Select with mouse, Ctrl+A, Ctrl+C, right-click, drag on the statement | No selection, no copy, no menu | FR-13 | Planned |
+| ST-14 | Statement protection | In an assessment, then in practice: select with mouse, Ctrl+A, Ctrl+C, right-click, drag on the statement | Assessment: no selection, no copy, no menu. Practice: all work | FR-13 | Planned |
 | ST-31 | Indent guides | Type a nested block (`def`, `for`, `if`) with a blank line inside it; indent and dedent lines | A thin line at each indent level, continued across the blank line; lines update as indentation changes | FR-02 | Planned |
 | ST-32 | Full screen kept | Safari (macOS) and Chrome: accept the rules, then click Run and Submit several times and press Cmd/Ctrl+Enter | The page stays in full screen; no message is shown | FR-10 | Planned |
 | ST-15 | Shortcut | Press Ctrl+Enter (Windows, Linux) and Cmd+Enter (macOS) in the editor | Run starts | FR-03 | Planned |
 | ST-16 | Copyright notice | View in a normal window, then full screen | Shown with a link and no underline; hidden in full screen | FR-17 | Planned |
 | ST-17 | Verdict order | Cause each verdict type | Verdict text is shown first in the result panel | NFR-09 | Planned |
-| ST-33 | Practice end to end | From the dial: Practice, a category, a problem; solve it; ← Back to the list; open another; browser Back twice | Each page as in section 4.4.1; code and timer kept per problem; Back returns through the same pages | FR-18 to FR-23 | Planned |
-| ST-34 | Consistent pages | Visit every gate page | The coding page's header bar on all; ← Back at the top left of every page but the dial; no hint lines on the dial | FR-19, FR-23 | Planned |
-| ST-35 | New-tab links | Ctrl-click and middle-click a roadmap box, a problem title and ← Back | Each opens in a new tab at the right address; the current tab is unchanged | FR-18, FR-21 | Planned |
+| ST-33 | Practice end to end | From the dial: Practice, a category, a problem; solve it; ‹ Back to the list; open another; browser Back twice | Each page as in section 4.4.1; code and timer kept per problem; Back returns through the same pages | FR-18 to FR-23 | Planned |
+| ST-34 | Consistent pages | Visit every gate page | The coding page's header bar on all; ‹ Back at the top left of every page but the dial; no hint lines on the dial | FR-19, FR-23 | Planned |
+| ST-35 | New-tab links | Ctrl-click and middle-click a roadmap box, a problem title and ‹ Back | Each opens in a new tab at the right address; the current tab is unchanged | FR-18, FR-21 | Planned |
 | ST-36 | Practice link buttons | Click 🎥, 📄 and 🔗 on a list row and on a coding page | The video, NeetCode page and LeetCode page open in new tabs; the current page is unchanged | FR-21, FR-22 | Planned |
 | ST-37 | NeetCode 250 coverage | Open every problem in the manifest | Every problem shows a statement, tests and solutions; Submit with its reference solution is Accepted | FR-22, FR-25 | Planned |
 
@@ -1019,7 +1019,7 @@ The following checks have been performed by static analysis of the files, by scr
 | Independent cross-check | Task Scheduler formula compared with a heap-based simulation on 3 000 random small inputs | Agreed |
 | Input bounds | Generation scripts asserted the stated constraints; Graph Valid Tree and Course Schedule checked for duplicate pairs; Top K checked for a unique answer | Pass |
 | Cross-browser review | Code review of vendor-specific APIs; added `webkit` full screen fallback and Cmd+Enter | Done |
-| Navigation (v1.1) | Headless Chrome, 32 checks: both modes' pages, Back and Forward, ← Back without growing history, reload, deep links, address corrections, scroll kept, the wheel's pick kept, assessment integrity (IT-18, IT-19, IT-23 to IT-28, IT-32) | All passed; no JavaScript errors |
+| Navigation (v1.1) | Headless Chrome, 32 checks: both modes' pages, Back and Forward, ‹ Back without growing history, reload, deep links, address corrections, scroll kept, the wheel's pick kept, assessment integrity (IT-18, IT-19, IT-23 to IT-28, IT-32) | All passed; no JavaScript errors |
 | Timers (v1.1) | Headless Chrome: assessment timer after Begin, also after visiting practice in the same tab; practice timer per problem (3.5 s gives `00:03`; a second problem starts at `00:01`; the first reads `00:05` on return) (IT-29) | Passed |
 | Runs in the page (v1.1) | Headless Chrome with Pyodide: a practice problem's reference solution Run 3/3 and Submit 22/22 Accepted; starter code Wrong Answer 0/22; a stub page shows links and disables Run (IT-30, IT-31) | Passed |
 | Manifest as data source (v1.1) | The navigation run above repeated after moving all practice data to `data/manifest.json`; screenshots of a problem list and a coding page | All passed; lists, durations and link buttons drawn from the manifest |
@@ -1190,8 +1190,8 @@ Defect severity: **High** (a requirement cannot be met or data is wrongly judged
 | 1.7 | 2026-12-26 | `app.js` split into ES modules in `core/`, `coding/` and `modes/`, the worker in `workers/` (DD-21, section 5.1); browser tests in `tests/browser.mjs`; Python cheat sheet in practice (FR-29, M-13, IT-41) |
 | 1.6 | 2026-12-26 | Ask AI menu in practice (FR-28, DD-20, IT-40), its sites listed in `data/manifest.json` |
 | 1.5 | 2026-12-26 | Document reviewed against the current files: solutions, images, `float`, `tools/offline.py` and the complete challenge bank described; `challenges/` moved to `data/challenges/`, and the statements' images from `assets/img/` to `data/challenges/images/` |
-| 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ← Back, link and marker buttons at the right of the bar |
+| 1.4 | 2026-12-26 | `"float"` in `types` keeps whole-number inputs floats, so Pow(x, n) is judged correctly; Solutions menu in practice (FR-27, DD-19, UT-30, IT-39): 874 NeetCode solutions in the challenge files, checked by `tools/validate.py`; Description tab beside ‹ Back, link and marker buttons at the right of the bar |
 | 1.3 | 2026-12-25 | Marker board on the coding page (FR-26, M-12); Title and difficulty of a problem on one row, its link buttons in the bar above; Images in 75 problem statements, saved in `assets/img` and written `![alt](assets/img/<file>)` in `description` and `explanation`; `tools/validate.py --data` checks that they exist; NFR-11 and R-12 changed to allow them, stating that they belong to LeetCode |
 | 1.2 | 2026-12-18 | Every page of a mode named after it (`code-rules`, `code-selection`, `code-assessment`, `code-practice`, `code-category`, `code-problem`), with no redirects from earlier names; problems and challenges named by LeetCode number in addresses; practice data split into `data/manifest.json`, `data/categories.json` and `data/assessment.json`; `tools/validate.py --data` replaces `tools/build_manifest.py`; release number (`?v=`) on every file the page loads; sitemap of every practice page, assessment challenges `noindex`; pages laid out like the coding view, with no countdown |
-| 1.1 | 2026-12-18 | Two modes of four pages each (section 4.4.1): mode dial, practice roadmap, problem lists and practice coding page; addresses and browser history for every page; ← Back on every page; practice timer; all practice data in `data/manifest.json`; harness for every LeetCode problem kind; `tools/validate.py` and `tools/build_manifest.py`; NeetCode 250 challenge bank in progress. New SN-10, SN-11, FR-21 to FR-25, NFR-12, DD-11 to DD-18, M-11, UT-21 to UT-29, IT-23 to IT-37, ST-33 to ST-37, AT-10, AT-11, R-12 to R-16 |
+| 1.1 | 2026-12-18 | Two modes of four pages each (section 4.4.1): mode dial, practice roadmap, problem lists and practice coding page; addresses and browser history for every page; ‹ Back on every page; practice timer; all practice data in `data/manifest.json`; harness for every LeetCode problem kind; `tools/validate.py` and `tools/build_manifest.py`; NeetCode 250 challenge bank in progress. New SN-10, SN-11, FR-21 to FR-25, NFR-12, DD-11 to DD-18, M-11, UT-21 to UT-29, IT-23 to IT-37, ST-33 to ST-37, AT-10, AT-11, R-12 to R-16 |
 | 1.0 | 2026-11-24 | Initial V-model documentation |

@@ -39,7 +39,7 @@ async function showPracticeProblem(p) {
   setCanonical(true);
   listChallenges().then((pool) => { if (state.practiceProblem === p && pool.includes(p.slug)) setCanonical(true, true); }, () => {});
   hideGate();
-  // ← Back: the list or search results it was opened from; after a direct link, its category
+  // ‹ Back: the list or search results it was opened from; after a direct link, its category
   const from = history.state && history.state.prev;
   const up = /^\?page=code-(practice|category)\b/.test(from || "") ? from
     : categoryOf(p) ? href("code-category", { category: categoryOf(p).slug }) : href("code-practice");

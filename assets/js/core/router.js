@@ -8,7 +8,7 @@
    The roadmap also takes &search=<text>, and it and a category &difficulty=<name>: what they show.
    Every page of a mode starts with the mode's name, so another mode can add its own pages.
 
-   Each step is a new history entry, so the browser's Back and Forward, the ← Back at the top left
+   Each step is a new history entry, so the browser's Back and Forward, the ‹ Back at the top left
    of every page, a reload, and a copied address all land on the same screen. render() is the one
    place that turns the address into a screen. An address it cannot show as it is, it rewrites in
    place to the nearest one it can: an unknown page opens the dial, an unknown category or problem
@@ -33,7 +33,7 @@ export function readAddress() {
   return { page: q.get("page"), category: q.get("category"), problem: q.get("problem"), search: q.get("search"),
     difficulty: q.get("difficulty"), challenge: keyToChallenge(q.get("challenge")), report: q.get("report") };
 }
-// A new history entry remembers the address it was opened from, for ← Back.
+// A new history entry remembers the address it was opened from, for ‹ Back.
 export function pushAddress(url) {
   if (url !== location.search) history.pushState({ prev: location.search }, "", url + location.hash);
 }
@@ -45,7 +45,7 @@ export function go(url, replace) {
   if (replace) replaceAddress(url); else pushAddress(url);
   render();
 }
-// ← Back: the browser's Back when this page was opened from `parent`, so both Backs leave the
+// ‹ Back: the browser's Back when this page was opened from `parent`, so both Backs leave the
 // same history; after an address was opened directly, it opens `parent` as a new entry.
 // During an assessment the pages before it are gone, so the page is loaded again at `parent`.
 export function backTo(parent) {
